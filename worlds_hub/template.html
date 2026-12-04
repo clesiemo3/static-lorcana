@@ -124,8 +124,12 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .h2h-bar .spacer { flex: 1; }
 .h2h-meet { margin: -4px 0 14px; color: var(--muted); font-size: .9rem; }
 .h2h-meet b { color: var(--text); }
-.h2h { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
-@media (max-width: 900px) { .h2h { grid-template-columns: minmax(0, 1fr); } }
+.h2h { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; align-items: start; }
+/* Each side shares the same four rows (header, stats bar, curve, cards), so
+   a side whose stats wrap onto two lines doesn't push its cards out of line. */
+.h2h > .card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+.h2h > .card > * { align-self: start; min-width: 0; }
+@media (max-width: 900px) { .h2h { grid-template-columns: minmax(0, 1fr); row-gap: 16px; } .h2h > .card { grid-row: auto; display: block; } }
 .h2h-head { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
 .h2h-head img.avatar, .h2h-head span.avatar { width: 64px; height: 64px; }
 .h2h-head h2 { font-family: Cinzel, Georgia, serif; font-size: 1.35rem; margin: 0; line-height: 1.15; }
