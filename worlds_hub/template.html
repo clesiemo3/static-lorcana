@@ -163,9 +163,32 @@ dialog#lb::backdrop { background: rgba(8,5,15,.72); }
 footer { margin-top: 36px; color: var(--muted); font-size: .82rem; }
 .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 8px; font-size: .9rem; opacity: 0; transition: opacity .2s; pointer-events: none; }
 .toast.on { opacity: 1; }
+/* Twitch: nothing from Twitch loads until "Watch live" is clicked. */
+.watch { margin-left: auto; align-self: center; display: inline-flex; align-items: center; gap: 6px; background: var(--accent-soft); color: var(--accent); border: 0; border-radius: 999px; padding: 5px 12px; font-size: .85rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.watch[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+.tv { position: fixed; right: 16px; bottom: 16px; z-index: 50; width: min(420px, calc(100vw - 32px)); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,.28); overflow: hidden; }
+.tv-bar { display: flex; align-items: center; gap: 6px; padding: 4px 6px 4px 12px; font-size: .82rem; font-weight: 600; }
+.tv-bar span { flex: 1; color: var(--muted); }
+.tv-bar { cursor: grab; touch-action: none; user-select: none; }
+.tv.drag { transition: none; opacity: .85; } .tv.drag .tv-bar { cursor: grabbing; } .tv.drag iframe { pointer-events: none; }
+.tv.c-tl, .tv.c-tr { top: 16px; bottom: auto; } .tv.c-tl, .tv.c-bl { left: 16px; right: auto; }
+.tv-bar button { background: none; border: 0; border-radius: 6px; width: 30px; height: 28px; cursor: pointer; color: var(--muted); font-size: 1rem; }
+.tv-bar button:hover { background: var(--surface-2); color: var(--text); }
+.tv-frame { aspect-ratio: 16/9; background: #000; }
+.tv-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.tv.min .tv-frame { height: 0; aspect-ratio: auto; }
+/* On phones the player sits above the page instead of covering it. */
+@media (max-width: 640px) { .tv, .tv.c-tl, .tv.c-tr, .tv.c-bl { position: sticky; top: 0; left: auto; right: auto; bottom: auto; width: 100%; border-radius: 0; border-width: 0 0 1px; } }
 </style>
 </head>
 <body>
+<div class="tv" id="tv" hidden>
+  <div class="tv-frame" id="tvframe"></div>
+  <div class="tv-bar" title="Drag to another corner"><span>twitch.tv/disneylorcana</span>
+    <button id="tvmin" title="Minimize (keeps playing)" aria-label="Minimize player">▁</button>
+    <button id="tvclose" title="Close (stops the stream)" aria-label="Close player">✕</button>
+  </div>
+</div>
 <div class="wrap">
   <a class="back" href="../">← All tools</a>
   <header class="top">
@@ -181,6 +204,7 @@ footer { margin-top: 36px; color: var(--muted); font-size: .82rem; }
     <button class="tab" role="tab" data-tab="standings">Standings &amp; players</button>
     <button class="tab" role="tab" data-tab="top8">Top 8</button>
     <button class="tab" role="tab" data-tab="meta">Meta</button>
+    <button class="watch" id="watch" aria-pressed="false" hidden>▶ Watch live</button>
   </div>
 
   <section id="view-standings" class="layout">
@@ -532,6 +556,60 @@ document.addEventListener('keydown', ev => {
 let tt; function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 1600); }
 window.addEventListener('hashchange', () => { if ($('#lb').open) $('#lb').close(); readHash(); render(); });
 readHash(); render();
+
+// Twitch player. The button shows from a few hours before the event until a
+// day after it (or anytime with ?watch); the iframe is only created on click,
+// and closing removes it, so the stream never autoplays or runs unseen.
+const TWITCH = 'disneylorcana';
+const SHOW = [Date.parse('2026-12-04T14:00:00Z'), Date.parse('2026-12-08T10:00:00Z')];
+const watch = $('#watch'), tv = $('#tv');
+watch.hidden = !(new URLSearchParams(location.search).has('watch') || (Date.now() >= SHOW[0] && Date.now() <= SHOW[1]));
+function setTv(open) {
+  if (open) {
+    const src = `https://player.twitch.tv/?channel=${TWITCH}&parent=${encodeURIComponent(location.hostname)}&autoplay=true&muted=false`;
+    $('#tvframe').innerHTML = `<iframe src="${src}" title="Disney Lorcana on Twitch" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+    tv.classList.remove('min');
+  } else {
+    $('#tvframe').innerHTML = '';
+  }
+  tv.hidden = !open;
+  watch.setAttribute('aria-pressed', open);
+  watch.textContent = open ? '■ Close stream' : '▶ Watch live';
+}
+watch.addEventListener('click', () => setTv(tv.hidden));
+$('#tvclose').addEventListener('click', () => setTv(false));
+// Drag the bar to move the player; on release it snaps to the nearest corner
+// (kept for this visit only). Phones keep it at the top of the page instead.
+const bar = tv.querySelector('.tv-bar');
+bar.addEventListener('pointerdown', ev => {
+  if (ev.target.closest('button') || matchMedia('(max-width: 640px)').matches) return;
+  const r = tv.getBoundingClientRect(), dx = ev.clientX - r.left, dy = ev.clientY - r.top;
+  bar.setPointerCapture(ev.pointerId);
+  tv.classList.add('drag');
+  const move = e => {
+    tv.style.left = Math.max(0, Math.min(innerWidth - r.width, e.clientX - dx)) + 'px';
+    tv.style.top = Math.max(0, Math.min(innerHeight - tv.offsetHeight, e.clientY - dy)) + 'px';
+    tv.style.right = tv.style.bottom = 'auto';
+  };
+  const up = e => {
+    bar.removeEventListener('pointermove', move);
+    bar.removeEventListener('pointerup', up);
+    bar.removeEventListener('pointercancel', up);
+    tv.classList.remove('drag', 'c-tl', 'c-tr', 'c-bl');
+    const b = tv.getBoundingClientRect();
+    const corner = (b.top + b.height / 2 < innerHeight / 2 ? 't' : 'b') + (b.left + b.width / 2 < innerWidth / 2 ? 'l' : 'r');
+    tv.style.left = tv.style.top = tv.style.right = tv.style.bottom = '';
+    if (corner !== 'br') tv.classList.add('c-' + corner);
+  };
+  bar.addEventListener('pointermove', move);
+  bar.addEventListener('pointerup', up);
+  bar.addEventListener('pointercancel', up);
+});
+$('#tvmin').addEventListener('click', () => {
+  const min = tv.classList.toggle('min');
+  $('#tvmin').textContent = min ? '▢' : '▁';
+  $('#tvmin').title = min ? 'Restore' : 'Minimize (keeps playing)';
+});
 })();
 </script>
 </body>
