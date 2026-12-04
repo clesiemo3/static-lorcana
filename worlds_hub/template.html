@@ -33,7 +33,7 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
 a { color: var(--accent); }
 button { font: inherit; color: inherit; }
-.wrap { max-width: 1280px; margin: 0 auto; padding: 20px 16px 64px; }
+.wrap { max-width: 1680px; margin: 0 auto; padding: 20px 16px 64px; }
 .back { font-size: .9rem; text-decoration: none; }
 header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin: 10px 0 18px; }
 .kicker { color: var(--gold); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
@@ -56,6 +56,18 @@ a.btn { color: inherit; text-decoration: none; }
 .stand-head { display: flex; gap: 10px; align-items: center; padding: 12px 12px 8px; }
 .stand-list { max-height: calc(100vh - 210px); overflow-y: auto; padding: 0 6px 8px; }
 @media (max-width: 980px) { .stand-list { max-height: 420px; } }
+.railbtn { flex: none; width: 34px; height: 36px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--muted); cursor: pointer; font-size: 1rem; }
+.railbtn:hover { color: var(--text); }
+@media (max-width: 980px) { .railbtn { display: none; } }
+/* Collapsed list (desktop only): a column of photos with rank badges. */
+@media (min-width: 981px) {
+  .layout.rail { grid-template-columns: 72px minmax(0, 1fr); }
+  .rail .stand-head { padding: 10px 0 6px; justify-content: center; }
+  .rail .search, .rail .who, .rail .rec { display: none; }
+  .rail .stand-list { padding: 0 6px 8px; scrollbar-width: none; }
+  .rail .row { grid-template-columns: 1fr; justify-items: center; padding: 5px 0; position: relative; }
+  .rail .row .rank { position: absolute; top: 1px; left: 0; min-width: 20px; padding: 0 4px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: .7rem; line-height: 18px; z-index: 1; }
+}
 .row { display: grid; grid-template-columns: 30px 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 8px; border-radius: 10px; cursor: pointer; border: 1px solid transparent; width: 100%; text-align: left; background: none; }
 .row:hover { background: var(--surface-2); }
 .row[aria-current="true"] { background: var(--accent-soft); border-color: var(--accent); }
@@ -215,7 +227,7 @@ footer { margin-top: 36px; color: var(--muted); font-size: .82rem; }
 
   <section id="view-standings" class="layout">
     <div class="card">
-      <div class="stand-head"><input class="search" id="search" type="search" placeholder="Find a player…" aria-label="Find a player"></div>
+      <div class="stand-head"><input class="search" id="search" type="search" placeholder="Find a player…" aria-label="Find a player"><button class="railbtn" id="railbtn"></button></div>
       <div class="stand-list" id="standings" role="list"></div>
     </div>
     <div class="card pad" id="player"></div>
@@ -349,7 +361,7 @@ function renderStandings() {
   const q = state.q.trim().toLowerCase();
   const rows = ranked.filter(p => !q || [p.name, p.native, p.handle, p.display].join(' ').toLowerCase().includes(q));
   $('#standings').innerHTML = rows.map(p => `
-    <button class="row" role="listitem" data-player="${esc(p.id)}" aria-current="${p.id === state.player}">
+    <button class="row" role="listitem" data-player="${esc(p.id)}" aria-current="${p.id === state.player}" title="${esc(`${p.rank ? '#' + p.rank + ' ' : ''}${p.name} · ${p.st?.record || recStr(p.swiss)}`)}">
       <span class="rank ${p.top8 ? 'top8' : ''}">${p.rank ?? '–'}</span>
       ${avatar(p)}
       <span class="who"><b>${esc(p.name)}</b><span>${esc(p.handle || '')}</span></span>
@@ -564,6 +576,20 @@ document.addEventListener('keydown', ev => {
 let tt; function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 1600); }
 window.addEventListener('hashchange', () => { if ($('#lb').open) $('#lb').close(); readHash(); render(); });
 readHash(); render();
+
+// Collapse the player list to a photo column (desktop), remembered between visits.
+function setRail(on) {
+  $('#view-standings').classList.toggle('rail', on);
+  const b = $('#railbtn');
+  b.textContent = on ? '»' : '«';
+  b.title = on ? 'Show the full player list' : 'Collapse the player list to photos';
+  b.setAttribute('aria-label', b.title);
+  if (on && state.q) { state.q = ''; $('#search').value = ''; renderStandings(); }
+  try { localStorage.setItem('worlds-rail', on ? '1' : ''); } catch (e) {}
+}
+let railOn = false; try { railOn = localStorage.getItem('worlds-rail') === '1'; } catch (e) {}
+setRail(railOn);
+$('#railbtn').addEventListener('click', () => setRail(!$('#view-standings').classList.contains('rail')));
 
 // Twitch player. The button shows from a few hours before the event until a
 // day after it (or anytime with ?watch); the iframe is only created on click,
