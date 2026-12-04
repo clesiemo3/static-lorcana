@@ -39,6 +39,8 @@ header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-cont
 .kicker { color: var(--gold); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
 h1 { font-family: Cinzel, Georgia, serif; font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.1; margin: 4px 0 6px; letter-spacing: .01em; }
 .sub { color: var(--muted); font-size: .92rem; margin: 0; }
+.ph-links { font-size: .86rem; margin: 6px 0 0; color: var(--muted); } .ph-links a { font-weight: 600; text-decoration: none; margin-right: 10px; } .ph-links a:hover { text-decoration: underline; }
+a.btn { color: inherit; text-decoration: none; }
 .status { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: .88rem; box-shadow: var(--shadow); }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
 .dot.live { background: #e0322b; box-shadow: 0 0 0 0 rgba(224,50,43,.6); animation: pulse 1.8s infinite; }
@@ -196,6 +198,10 @@ footer { margin-top: 36px; color: var(--muted); font-size: .82rem; }
       <div class="kicker">Disney Lorcana · Aulani, Hawaiʻi · Dec 4–6, 2026</div>
       <h1>World Championship Hub</h1>
       <p class="sub">38 players · Super Sealed, Core and Infinity · <span id="phaseline"></span></p>
+      <p class="ph-links">On Play Hub:
+        <a href="https://tcg.ravensburgerplay.com/events/1294131" target="_blank" rel="noopener">Main event &amp; Core ↗</a>
+        <a href="https://tcg.ravensburgerplay.com/events/1298647" target="_blank" rel="noopener">Super Sealed ↗</a>
+        <a href="https://tcg.ravensburgerplay.com/events/1294133" target="_blank" rel="noopener">Infinity ↗</a></p>
     </div>
     <div class="status"><span class="dot" id="livedot"></span><span id="statustext"></span></div>
   </header>
@@ -396,6 +402,7 @@ function renderPlayer() {
 }
 
 function renderDeck(deck, fmt) {
+  const deckId = byId.get(state.player)?.decks?.[fmt];
   const entries = deck.cards.map(e => ({ ...e, c: card(e.key) }));
   const total = entries.reduce((a, e) => a + e.qty, 0);
   const inkable = entries.filter(e => e.c.inkable).reduce((a, e) => a + e.qty, 0);
@@ -420,6 +427,7 @@ function renderDeck(deck, fmt) {
         <button class="btn" data-view="visual" aria-pressed="${state.view === 'visual'}">Cards</button>
         <button class="btn" data-view="list" aria-pressed="${state.view === 'list'}">List</button>
         <button class="btn" data-copy="${esc(fmt)}">Copy list</button>
+        ${deckId ? `<a class="btn" href="https://tcg.ravensburgerplay.com/decks/${encodeURIComponent(deckId)}" target="_blank" rel="noopener" title="This decklist on Play Hub">Play Hub ↗</a>` : ''}
       </div>
     </div>
     <div class="curve" aria-label="Cost curve">${Array.from({ length: 10 }, (_, i) => i).filter(i => i > 0 || curve[0]).map(i => `
