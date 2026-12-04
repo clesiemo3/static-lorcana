@@ -117,6 +117,23 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .fmt.infinity { background: color-mix(in srgb, var(--sapphire) 15%, transparent); color: var(--sapphire); }
 .empty { color: var(--muted); font-size: .9rem; padding: 10px 0; }
 /* decks */
+/* Head to head */
+.h2h-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 14px; margin-bottom: 14px; }
+.h2h-bar select { font: inherit; font-weight: 600; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); min-width: 0; max-width: 260px; }
+.h2h-bar .vs { font-family: Cinzel, Georgia, serif; font-weight: 700; color: var(--muted); }
+.h2h-bar .spacer { flex: 1; }
+.h2h-meet { margin: -4px 0 14px; color: var(--muted); font-size: .9rem; }
+.h2h-meet b { color: var(--text); }
+.h2h { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .h2h { grid-template-columns: minmax(0, 1fr); } }
+.h2h-head { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+.h2h-head img.avatar, .h2h-head span.avatar { width: 64px; height: 64px; }
+.h2h-head h2 { font-family: Cinzel, Georgia, serif; font-size: 1.35rem; margin: 0; line-height: 1.15; }
+.h2h-head .meta { color: var(--muted); font-size: .86rem; }
+.h2h .grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+.h2h .listview { columns: 2 220px; }
+.li.shared .nm { font-weight: 700; }
+.vsbtn { padding: 2px 8px; font-size: .78rem; }
 .decktabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 12px; }
 .pill { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 6px 12px; cursor: pointer; font-weight: 600; font-size: .88rem; display: inline-flex; gap: 8px; align-items: center; }
 .pill[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
@@ -222,6 +239,7 @@ footer { margin-top: 36px; color: var(--muted); font-size: .82rem; }
     <button class="tab" role="tab" data-tab="standings">Standings &amp; players</button>
     <button class="tab" role="tab" data-tab="top8">Top 8</button>
     <button class="tab" role="tab" data-tab="meta">Meta</button>
+    <button class="tab" role="tab" data-tab="h2h">Head to head</button>
     <button class="watch" id="watch" aria-pressed="false" hidden>▶ Watch live</button>
   </div>
 
@@ -234,6 +252,7 @@ footer { margin-top: 36px; color: var(--muted); font-size: .82rem; }
   </section>
   <section id="view-top8" hidden><div class="card pad" id="top8"></div></section>
   <section id="view-meta" hidden><div id="meta"></div></section>
+  <section id="view-h2h" hidden><div id="h2h"></div></section>
 
   <footer>
     Standings, matches and decklists from Ravensburger Play Hub
@@ -335,10 +354,13 @@ const upd = new Date(D.updated);
 $('#updated').textContent = `Updated ${upd.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}.`;
 
 // ---- state & routing --------------------------------------------------------
-const state = { tab: 'standings', player: null, deck: 'core', view: 'visual', q: '' };
+const state = { tab: 'standings', player: null, deck: 'core', view: 'visual', q: '', a: null, b: null, hfmt: null };
 function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
-  state.tab = ['standings', 'top8', 'meta'].includes(h.get('tab')) ? h.get('tab') : 'standings';
+  state.tab = ['standings', 'top8', 'meta', 'h2h'].includes(h.get('tab')) ? h.get('tab') : 'standings';
+  if (byId.has(h.get('a'))) state.a = h.get('a');
+  if (byId.has(h.get('b'))) state.b = h.get('b');
+  if (FMT_KEYS.includes(h.get('fmt'))) state.hfmt = h.get('fmt');
   state.player = byId.has(h.get('player')) ? h.get('player') : (state.player || ranked[0]?.id);
   state.deck = FMT_KEYS.includes(h.get('deck')) ? h.get('deck') : state.deck;
 }
@@ -347,6 +369,7 @@ function writeHash() {
   if (state.tab !== 'standings') h.set('tab', state.tab);
   if (state.player) h.set('player', state.player);
   if (state.deck !== 'core') h.set('deck', state.deck);
+  if (state.tab === 'h2h') { h.set('a', state.a); h.set('b', state.b); h.set('fmt', state.hfmt); }
   history.replaceState(null, '', '#' + h.toString());
 }
 try { state.view = localStorage.getItem('worlds-view') || 'visual'; } catch (e) {}
@@ -383,12 +406,13 @@ function renderPlayer() {
   const deck = D.decks[p.decks?.[state.deck]];
   const fmtStats = FMT_KEYS.map(f => `<div class="stat"><div class="l">${FORMATS[f]}</div><div class="v">${recStr(p.byFmt[f])} ${inkDots(p.inks[f])}</div></div>`).join('');
   const rounds = p.results.length ? `<table>
-      <thead><tr><th>Rd</th><th>Format</th><th>Opponent</th><th class="num">Result</th></tr></thead>
+      <thead><tr><th>Rd</th><th>Format</th><th>Opponent</th><th class="num">Result</th><th></th></tr></thead>
       <tbody>${p.results.map(x => `<tr>
         <td>${x.phase === 3 ? 'T8' : x.round}</td>
         <td><span class="fmt ${x.format}">${FORMATS[x.format] || ''}</span></td>
         <td>${oppCell(x)}</td>
         <td class="num"><span class="res ${x.r}">${x.r === 'P' ? '…' : x.r}</span>${x.g && x.g[0] != null && !x.bye && x.r !== 'P' ? ` <small>${x.g[0]}-${x.g[1]}</small>` : ''}</td>
+        <td class="num">${byUid.get(x.opp) ? `<button class="btn vsbtn" data-h2h="${esc(p.id)}|${esc(byUid.get(x.opp).id)}|${x.format}" title="Compare both decklists side by side">Head to head</button>` : ''}</td>
       </tr>`).join('')}</tbody></table>`
     : '<p class="empty">No rounds played yet. Round 1 (Super Sealed) starts Friday at 8:00 AM HST.</p>';
   $('#player').innerHTML = `
@@ -413,8 +437,10 @@ function renderPlayer() {
     ${rounds}`;
 }
 
-function renderDeck(deck, fmt) {
-  const deckId = byId.get(state.player)?.decks?.[fmt];
+function renderDeck(deck, fmt, opt = {}) {
+  const pid = opt.pid || state.player;
+  const deckId = byId.get(pid)?.decks?.[fmt];
+  const shared = opt.shared || new Set();
   const entries = deck.cards.map(e => ({ ...e, c: card(e.key) }));
   const total = entries.reduce((a, e) => a + e.qty, 0);
   const inkable = entries.filter(e => e.c.inkable).reduce((a, e) => a + e.qty, 0);
@@ -428,7 +454,7 @@ function renderDeck(deck, fmt) {
     ? `<div class="grid">${sorted.map(e => `<button class="cardimg" data-card="${esc(e.key)}" data-fmt="${fmt}" title="${esc(fullName(e.c))}">
         <img src="${esc(e.c.thumb || e.c.full || '')}" alt="${esc(fullName(e.c))}" loading="lazy"><span class="q">×${e.qty}</span></button>`).join('')}</div>`
     : `<div class="listview">${TYPE_ORDER.filter(t => types[t]).map(t => `<div class="grp"><h4>${t}s · ${types[t]}</h4>
-        ${sorted.filter(e => typeKey(e.c) === t).map(e => `<button class="li" data-card="${esc(e.key)}" data-fmt="${fmt}">
+        ${sorted.filter(e => typeKey(e.c) === t).map(e => `<button class="li${shared.has(e.key) ? ' shared' : ''}" data-card="${esc(e.key)}" data-fmt="${fmt}">
           <span class="qq">${e.qty}</span><span class="c ${e.c.inkable ? 'inkable' : ''}" title="${e.c.inkable ? 'Inkable' : 'Uninkable'}">${e.c.cost ?? ''}</span>
           <span class="nm">${esc(e.c.name)}${e.c.version ? ` <small>· ${esc(e.c.version)}</small>` : ''}</span>${inkDots(inksOf(e.c))}</button>`).join('')}</div>`).join('')}</div>`;
   return `
@@ -436,9 +462,9 @@ function renderDeck(deck, fmt) {
       <div class="deckmeta"><span><b>${total}</b> cards</span><span><b>${inkable}</b> inkable</span><span>avg cost <b>${avg.toFixed(2)}</b></span>
         ${TYPE_ORDER.filter(t => types[t]).map(t => `<span>${t}s <b>${types[t]}</b></span>`).join('')}</div>
       <div class="tools">
-        <button class="btn" data-view="visual" aria-pressed="${state.view === 'visual'}">Cards</button>
-        <button class="btn" data-view="list" aria-pressed="${state.view === 'list'}">List</button>
-        <button class="btn" data-copy="${esc(fmt)}">Copy list</button>
+        ${opt.noView ? '' : `<button class="btn" data-view="visual" aria-pressed="${state.view === 'visual'}">Cards</button>
+        <button class="btn" data-view="list" aria-pressed="${state.view === 'list'}">List</button>`}
+        <button class="btn" data-copy="${esc(fmt)}" data-pid="${esc(pid)}">Copy list</button>
         ${deckId ? `<a class="btn" href="https://tcg.ravensburgerplay.com/decks/${encodeURIComponent(deckId)}" target="_blank" rel="noopener" title="This decklist on Play Hub">Play Hub ↗</a>` : ''}
       </div>
     </div>
@@ -504,14 +530,60 @@ function renderMeta() {
   }).join('')}</div>`;
 }
 
+// ---- head to head -----------------------------------------------------------------
+function renderH2H() {
+  // Defaults: the selected player against their latest opponent, in the format being played now.
+  state.a ||= state.player || ranked[0]?.id;
+  if (!state.b || state.b === state.a) {
+    const last = [...(byId.get(state.a)?.results || [])].reverse().find(x => byUid.get(x.opp));
+    state.b = last ? byUid.get(last.opp).id : ranked.find(p => p.id !== state.a)?.id;
+  }
+  state.hfmt ||= curFmt || state.deck || 'core';
+  const A = byId.get(state.a), B = byId.get(state.b), f = state.hfmt;
+  const opts = sel => ranked.map(p => `<option value="${esc(p.id)}"${p.id === sel ? ' selected' : ''}>${p.rank ? p.rank + '. ' : ''}${esc(p.name)}</option>`).join('');
+  const meets = A.results.filter(x => x.opp === B.user_id);
+  const meetTxt = meets.map(x => {
+    const rd = x.phase === 3 ? 'Top 8' : `Round ${x.round}`;
+    const res = x.r === 'P' ? 'in progress' : x.r === 'D' ? 'draw' : `${esc((x.r === 'W' ? A : B).name)} won${x.g?.[0] != null ? ` ${Math.max(...x.g)}-${Math.min(...x.g)}` : ''}`;
+    return `<b>${rd}</b> (${FORMATS[x.format] || ''}): ${res}`;
+  }).join(' · ');
+  const dA = D.decks[A.decks?.[f]], dB = D.decks[B.decks?.[f]];
+  const keys = d => new Set((d?.cards || []).map(e => e.key));
+  const kA = keys(dA), kB = keys(dB), shared = new Set([...kA].filter(k => kB.has(k)));
+  const side = (P, d) => `<div class="card pad">
+    <div class="h2h-head">${avatar(P)}<div>
+      <h2><button class="linkish" data-player="${esc(P.id)}" data-deck="${f}" style="font:inherit">${esc(P.name)}</button></h2>
+      <div class="meta">${P.rank ? `#${P.rank} · ` : ''}${P.st?.record || recStr(P.swiss)} overall · ${FORMATS[f]} ${recStr(P.byFmt[f])} ${inkDots(P.inks[f], true)}</div>
+    </div></div>
+    ${d ? renderDeck(d, f, { pid: P.id, noView: true, shared }) : '<p class="empty">No decklist submitted.</p>'}</div>`;
+  $('#h2h').innerHTML = `
+    <div class="card h2h-bar">
+      <select id="h2h-a" aria-label="Left player">${opts(state.a)}</select>
+      <button class="btn" id="h2h-swap" title="Swap sides">⇄</button>
+      <select id="h2h-b" aria-label="Right player">${opts(state.b)}</select>
+      <span class="spacer"></span>
+      ${FMT_KEYS.map(k => `<button class="pill" data-hfmt="${k}" aria-pressed="${k === f}">${FORMATS[k]}</button>`).join('')}
+      <button class="btn" data-view="visual" aria-pressed="${state.view === 'visual'}">Cards</button>
+      <button class="btn" data-view="list" aria-pressed="${state.view === 'list'}">List</button>
+    </div>
+    ${meetTxt ? `<p class="h2h-meet">${meetTxt}</p>` : ''}
+    ${shared.size ? `<p class="h2h-meet">${shared.size} card${shared.size === 1 ? '' : 's'} in common${state.view === 'list' ? ' (bold)' : ''}.</p>` : ''}
+    <div class="h2h">${side(A, dA)}${side(B, dB)}</div>`;
+  $('#h2h-a').onchange = e => go({ a: e.target.value });
+  $('#h2h-b').onchange = e => go({ b: e.target.value });
+  $('#h2h-swap').onclick = () => go({ a: state.b, b: state.a });
+}
+
 function render() {
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.tab === state.tab));
   $('#view-standings').hidden = state.tab !== 'standings';
   $('#view-top8').hidden = state.tab !== 'top8';
   $('#view-meta').hidden = state.tab !== 'meta';
+  $('#view-h2h').hidden = state.tab !== 'h2h';
   if (state.tab === 'standings') { renderStandings(); renderPlayer(); }
   if (state.tab === 'top8') renderTop8();
   if (state.tab === 'meta') renderMeta();
+  if (state.tab === 'h2h') { renderH2H(); writeHash(); }
 }
 
 // ---- lightbox -------------------------------------------------------------------
@@ -541,9 +613,15 @@ document.addEventListener('click', ev => {
   if (t.classList.contains('tab')) return go({ tab: t.dataset.tab });
   if (t.classList.contains('close')) return $('#lb').close();
   if (t.dataset.card) return openCard(t.dataset.card, t.dataset.fmt);
+  if (t.dataset.h2h) {
+    const [a, b, hfmt] = t.dataset.h2h.split('|');
+    go({ tab: 'h2h', a, b, hfmt: FMT_KEYS.includes(hfmt) ? hfmt : state.hfmt });
+    return window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  if (t.dataset.hfmt) return go({ hfmt: t.dataset.hfmt });
   if (t.dataset.view) { try { localStorage.setItem('worlds-view', t.dataset.view); } catch (e) {} return go({ view: t.dataset.view }); }
   if (t.dataset.copy) {
-    const p = byId.get(state.player); const d = D.decks[p.decks[t.dataset.copy]];
+    const p = byId.get(t.dataset.pid || state.player); const d = D.decks[p.decks[t.dataset.copy]];
     const txt = d.cards.map(e => `${e.qty} ${fullName(card(e.key))}`).join('\n');
     navigator.clipboard?.writeText(txt).then(() => toast('Decklist copied'), () => toast('Couldn’t copy'));
     return;
