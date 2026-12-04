@@ -339,7 +339,12 @@ for (const p of players) {
 const hasStandings = Object.keys(D.standings).length > 0;
 const ranked = [...players].sort((a, b) =>
   (a.st?.rank ?? 1e9) - (b.st?.rank ?? 1e9) || b.points - a.points || a.name.localeCompare(b.name));
-ranked.forEach((p, i) => { p.rank = p.st?.rank ?? (hasStandings || D.matches.length ? i + 1 : null); });
+// Until Play Hub generates standings, rank by match points with ties sharing a
+// rank (1 + players with more points), and show no rank before any result.
+const anyResult = D.matches.some(m => m.winner != null || m.bye || m.id_draw || m.double_loss || m.status === 'COMPLETE');
+ranked.forEach(p => {
+  p.rank = p.st?.rank ?? (anyResult ? 1 + players.filter(q => q.points > p.points).length : null);
+});
 
 // ---- status ---------------------------------------------------------------
 const swissPhases = D.phases.slice(0, 3);

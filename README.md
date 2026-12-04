@@ -128,8 +128,11 @@ Published tools are in `tools/`; drafts are in `draft_tools/`.
     events. Decks come from Play Hub's deckbuilder API; cards are matched to
     [lorcanaJSON](https://lorcanajson.org) for images. Decks and cards already
     in `data.json` are kept, so reruns only refresh rounds and standings.
-  - While the event runs, the deploy workflow refreshes every 15 minutes
-    (`update.py --if-live`), so standings stay current without commits.
+  - While the event runs, `.github/workflows/worlds-refresh.yml` starts the
+    deploy workflow every 10 minutes (`update.py --if-live`), so standings stay
+    current without commits. Start it once with
+    `gh workflow run worlds-refresh.yml`; it keeps itself going and stops after
+    the event. GitHub's own scheduled runs were too late to rely on.
   - Which main-event phase is which format is `PHASE_FORMATS` in `update.py`.
   - `players.toml` holds full names (Play Hub only shows "First L") and the
     photo ids. Photos in `worlds_hub/photos/` are cut from
