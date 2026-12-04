@@ -334,16 +334,24 @@ for (const p of players) {
   p.top8 = rs.some(x => x.phase === 3);
   const s = D.standings[String(p.user_id)];
   p.st = s || null;
-  p.points = s?.points ?? (p.swiss.W * 3 + p.swiss.D);
+  p.record = recStr(p.swiss);
+  p.points = p.swiss.W * 3 + p.swiss.D;
 }
-const hasStandings = Object.keys(D.standings).length > 0;
-const ranked = [...players].sort((a, b) =>
-  (a.st?.rank ?? 1e9) - (b.st?.rank ?? 1e9) || b.points - a.points || a.name.localeCompare(b.name));
+// Play Hub only generates standings when a round closes. Once any result in a
+// later round is in, its ranks are out of date, so rank by points from the
+// match results instead until the next standings arrive.
+const SR = D.standings_round;
+const done = m => m.winner != null || m.bye || m.id_draw || m.double_loss || m.status === 'COMPLETE';
+const newerResults = !!SR && D.matches.some(m => done(m) && (m.phase > SR.phase || (m.phase === SR.phase && m.round > SR.round)));
+const officialRanks = Object.keys(D.standings).length > 0 && !!SR && !newerResults;
+const ranked = [...players].sort((a, b) => officialRanks
+  ? (a.st?.rank ?? 1e9) - (b.st?.rank ?? 1e9)
+  : b.points - a.points || (b.st?.omw ?? 0) - (a.st?.omw ?? 0) || a.name.localeCompare(b.name));
 // Until Play Hub generates standings, rank by match points with ties sharing a
 // rank (1 + players with more points), and show no rank before any result.
-const anyResult = D.matches.some(m => m.winner != null || m.bye || m.id_draw || m.double_loss || m.status === 'COMPLETE');
+const anyResult = D.matches.some(done);
 ranked.forEach(p => {
-  p.rank = p.st?.rank ?? (anyResult ? 1 + players.filter(q => q.points > p.points).length : null);
+  p.rank = officialRanks && p.st?.rank ? p.st.rank : (anyResult ? 1 + players.filter(q => q.points > p.points).length : null);
 });
 
 // ---- status ---------------------------------------------------------------
@@ -393,11 +401,11 @@ function renderStandings() {
   const q = state.q.trim().toLowerCase();
   const rows = ranked.filter(p => !q || [p.name, p.native, p.handle, p.display].join(' ').toLowerCase().includes(q));
   $('#standings').innerHTML = rows.map(p => `
-    <button class="row" role="listitem" data-player="${esc(p.id)}" aria-current="${p.id === state.player}" title="${esc(`${p.rank ? '#' + p.rank + ' ' : ''}${p.name} · ${p.st?.record || recStr(p.swiss)}`)}">
+    <button class="row" role="listitem" data-player="${esc(p.id)}" aria-current="${p.id === state.player}" title="${esc(`${p.rank ? '#' + p.rank + ' ' : ''}${p.name} · ${p.record}`)}">
       <span class="rank ${p.top8 ? 'top8' : ''}">${p.rank ?? '–'}</span>
       ${avatar(p)}
       <span class="who"><b>${esc(p.name)}</b><span>${esc(p.handle || '')}</span></span>
-      <span class="rec"><b>${p.st?.record || recStr(p.swiss)}</b>
+      <span class="rec"><b>${p.record}</b>
         <span class="deckinks">${FMT_KEYS.map(f => inkDots(p.inks[f])).join('')}</span></span>
     </button>`).join('') || '<p class="empty pad">No players match.</p>';
 }
@@ -432,7 +440,7 @@ function renderPlayer() {
         <div class="handle">${esc(p.handle || '')}${p.display && p.display !== p.name ? ` · Play Hub: ${esc(p.display)}` : ''}${p.name_guess ? '<span class="guess" title="Matched to Play Hub by surname initial only">name match unconfirmed</span>' : ''}</div>
         <div class="stats">
           <div class="stat"><div class="l">Rank</div><div class="v">${p.rank ?? '–'}<small> / ${players.length}</small></div></div>
-          <div class="stat"><div class="l">Record</div><div class="v">${p.st?.record || recStr(p.swiss)}</div></div>
+          <div class="stat"><div class="l">Record</div><div class="v">${p.record}</div></div>
           <div class="stat"><div class="l">Points</div><div class="v">${p.points}</div></div>
           <div class="stat"><div class="l">OMW</div><div class="v">${pct(p.st?.omw)}</div></div>
           ${fmtStats}
@@ -488,7 +496,7 @@ function renderTop8() {
   if (!ms.length) {
     const cut = ranked.slice(0, 8);
     $('#top8').innerHTML = `<p class="empty">The top 8 (Core Constructed, single elimination) is played Saturday after 11 Swiss rounds${playedRounds ? `; ${plannedSwiss - playedRounds} Swiss round${plannedSwiss - playedRounds === 1 ? '' : 's'} to go` : ''}.</p>
-      ${playedRounds ? `<h3 class="sec">Current top 8</h3><div class="chips">${cut.map(p => `<button class="chip" data-player="${esc(p.id)}">${avatar(p)} ${p.rank}. ${esc(p.name)} · ${p.st?.record || recStr(p.swiss)}</button>`).join('')}</div>` : ''}`;
+      ${playedRounds ? `<h3 class="sec">Current top 8</h3><div class="chips">${cut.map(p => `<button class="chip" data-player="${esc(p.id)}">${avatar(p)} ${p.rank}. ${esc(p.name)} · ${p.record}</button>`).join('')}</div>` : ''}`;
     return;
   }
   const rounds = [...new Set(ms.map(m => m.round_id))];
@@ -562,7 +570,7 @@ function renderH2H() {
   const side = (P, d) => `<div class="card pad">
     <div class="h2h-head">${avatar(P)}<div>
       <h2><button class="linkish" data-player="${esc(P.id)}" data-deck="${f}" style="font:inherit">${esc(P.name)}</button></h2>
-      <div class="meta">${P.rank ? `#${P.rank} · ` : ''}${P.st?.record || recStr(P.swiss)} overall · ${FORMATS[f]} ${recStr(P.byFmt[f])} ${inkDots(P.inks[f], true)}</div>
+      <div class="meta">${P.rank ? `#${P.rank} · ` : ''}${P.record} overall · ${FORMATS[f]} ${recStr(P.byFmt[f])} ${inkDots(P.inks[f], true)}</div>
     </div></div>
     ${d ? renderDeck(d, f, { pid: P.id, noView: true, shared }) : '<p class="empty">No decklist submitted.</p>'}</div>`;
   $('#h2h').innerHTML = `

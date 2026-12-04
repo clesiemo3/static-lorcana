@@ -117,9 +117,10 @@ def card_info(c: dict) -> dict:
     }
 
 
-def fetch_rounds(client: Client, event: dict, log) -> tuple[list, list, dict]:
-    """Return (phases, matches, standings by user id from the latest round)."""
-    phases, matches, latest = [], [], None
+def fetch_rounds(client: Client, event: dict, log) -> tuple[list, list, dict, dict | None]:
+    """Return (phases, matches, standings by user id from the latest round with
+    standings, and which round that was as {phase, round, id})."""
+    phases, matches, latest, latest_at = [], [], None, None
     for i, ph in enumerate(sorted(event.get("tournament_phases", []), key=lambda p: p["order_in_phases"])):
         fmt = PHASE_FORMATS[i] if i < len(PHASE_FORMATS) else None
         rounds = []
@@ -145,6 +146,7 @@ def fetch_rounds(client: Client, event: dict, log) -> tuple[list, list, dict]:
                 })
             if rd.get("standings_status") == "GENERATED":
                 latest = rd
+                latest_at = {"phase": i, "round": rd.get("round_number"), "id": rd["id"]}
         phases.append({"name": ph.get("phase_name"), "format": fmt, "type": ph.get("round_type"),
                        "status": ph.get("status"), "rounds": rounds,
                        "planned_rounds": ph.get("number_of_rounds"), "cut": ph.get("rank_required_to_enter_phase")})
@@ -159,7 +161,7 @@ def fetch_rounds(client: Client, event: dict, log) -> tuple[list, list, dict]:
                 "omw": s.get("opponent_match_win_percentage"), "gw": s.get("game_win_percentage"),
                 "ogw": s.get("opponent_game_win_percentage"), "status": ues.get("registration_status"),
             }
-    return phases, matches, standings
+    return phases, matches, standings, latest_at
 
 
 def main() -> None:
@@ -178,7 +180,7 @@ def main() -> None:
 
     log(f"Main event {MAIN_EVENT}")
     event = client.event(MAIN_EVENT)
-    phases, matches, standings = fetch_rounds(client, event, log)
+    phases, matches, standings, standings_at = fetch_rounds(client, event, log)
 
     regs: dict[int, dict] = {}
     for fmt, ev_id in DECK_EVENTS.items():
@@ -229,6 +231,9 @@ def main() -> None:
                   "players": event.get("starting_player_count"), "deck_events": DECK_EVENTS},
         "phases": phases,
         "standings": {str(k): v for k, v in standings.items()},
+        # Play Hub only generates standings once a round closes, so results in
+        # the round being played are newer than these; the page checks this.
+        "standings_round": standings_at,
         "matches": matches,
         "players": sorted(regs.values(), key=lambda p: p["user_id"]),
         "decks": decks,
