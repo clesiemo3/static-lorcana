@@ -1,0 +1,206 @@
+# The 38 World Championship 2026 players, in the order of onemorelore.au's
+# Instagram announcement (https://www.instagram.com/p/DgXlYyoGQp0/), which is
+# also the order of the portrait tiles in its slides 9–15. crop_photos.py
+# relies on that order to name photos/<id>.jpg.
+#
+# user_id is the Play Hub user id (from the events' registrations). Play Hub
+# only shows "First L", so `name` is the full name from the announcement.
+# `guess = true` marks a pairing made only by surname initial: those players go
+# by a nickname in the announcement and their Play Hub name doesn't confirm it.
+
+[[player]]
+id = "nishioka"
+name = "Nishioka"
+native = "ニシオカ"
+user_id = 595851
+
+[[player]]
+id = "hayao"
+name = "Hayao"
+native = "はやお"
+user_id = 603373
+
+[[player]]
+id = "musshi-mouse"
+name = "Musshi Mouse"
+native = "むっしーマウス"
+user_id = 603406
+
+[[player]]
+id = "jordan-verity"
+name = "Jordan Verity"
+user_id = 38899
+
+[[player]]
+id = "carlos-franco"
+name = "Carlos Franco"
+user_id = 23822
+
+[[player]]
+id = "frank-karsten"
+name = "Frank Karsten"
+user_id = 37302
+
+[[player]]
+id = "joseph-quigley"
+name = "Joseph Quigley"
+user_id = 20329
+
+[[player]]
+id = "shane-downey"
+name = "Shane Downey"
+user_id = 7644
+
+[[player]]
+id = "alessandro-cavo"
+name = "Alessandro Cavo"
+user_id = 41871
+
+[[player]]
+id = "konstantin-schall"
+name = "Konstantin Schall"
+user_id = 29008
+
+[[player]]
+id = "edmond-chiu"
+name = "Edmond Chiu"
+user_id = 15193
+
+[[player]]
+id = "florian-bertin"
+name = "Florian Bertin"
+user_id = 20766
+
+[[player]]
+id = "alessandro-danesi"
+name = "Alessandro Danesi"
+user_id = 22772
+
+[[player]]
+id = "luke-goodwin"
+name = "Luke Goodwin"
+user_id = 6809
+
+[[player]]
+id = "jacob-frank"
+name = "Jacob Frank"
+user_id = 30715
+
+[[player]]
+id = "bryan-pereira"
+name = "Bryan Pereira"
+user_id = 7157
+
+[[player]]
+id = "dylan-brown"
+name = "Dylan Brown"
+user_id = 74838
+
+[[player]]
+id = "manuel-alcaino"
+name = "Manuel Alcaino"
+user_id = 265940
+
+[[player]]
+id = "sky-duntz"
+name = "Sky Duntz"
+user_id = 39634
+
+[[player]]
+id = "chris-oyola"
+name = "Chris Oyola"
+user_id = 7566
+
+[[player]]
+id = "michele-carretta"
+name = "Michele Carretta"
+user_id = 29739
+
+[[player]]
+id = "jonathan-lam"
+name = "Jonathan Lam"
+user_id = 8999
+
+[[player]]
+id = "daniele-stella"
+name = "Daniele Stella"
+user_id = 227959
+
+[[player]]
+id = "ruizhe-guo"
+name = "Ruizhe Guo"
+user_id = 242285
+
+[[player]]
+id = "lukas-marcellin"
+name = "Lukas Marcellin"
+user_id = 11933
+
+[[player]]
+id = "martin-schlusche"
+name = "Martin Schlusche"
+user_id = 18546
+
+[[player]]
+id = "wojciech-zlomek"
+name = "Wojciech Zlomek"
+user_id = 30812
+
+[[player]]
+id = "clement-fusade"
+name = "Clément Fusade"
+user_id = 29320
+
+[[player]]
+id = "fabrice-bailleux"
+name = "Fabrice Bailleux"
+user_id = 31078
+
+[[player]]
+id = "james-gray"
+name = "James Gray"
+user_id = 42490
+
+[[player]]
+id = "david-solberg"
+name = "David Solberg"
+user_id = 42681
+
+[[player]]
+id = "harvey-parker-acheson"
+name = "Harvey Parker Acheson"
+user_id = 41843
+
+[[player]]
+id = "dillon-leduc"
+name = "Dillon Leduc"
+user_id = 7337
+
+[[player]]
+id = "pierre-marc-duguay"
+name = "Pierre-Marc Duguay"
+user_id = 8730
+
+[[player]]
+id = "zhuzhao"
+name = "Zhuzhao"
+native = "竹沼贤者"
+user_id = 603407
+guess = true
+
+[[player]]
+id = "zan-syed"
+name = "Zan Syed"
+user_id = 41528
+
+[[player]]
+id = "zhen-ji"
+name = "Zhen Ji"
+native = "甄姬"
+user_id = 242283
+guess = true
+
+[[player]]
+id = "juancho-morales"
+name = "Juancho Morales"
+user_id = 41853

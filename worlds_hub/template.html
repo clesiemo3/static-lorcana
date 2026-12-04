@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worlds 2026 Hub</title>
+<meta name="description" content="Disney Lorcana World Championship 2026: live standings, every player's record, and all three of their decklists (Super Sealed, Core and Infinity) with card images.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f3ee; --surface: #ffffff; --surface-2: #f1ece4; --text: #1d1a24; --muted: #6a6474;
+  --border: #e3dcd0; --accent: #5b3fa0; --accent-soft: #ece5f8; --gold: #a8780f; --gold-soft: #fbf1d8;
+  --win: #237a45; --loss: #b3261e; --draw: #8a6d12; --shadow: 0 1px 2px rgba(20,10,40,.06), 0 4px 16px rgba(20,10,40,.06);
+  --amber: #e9a400; --amethyst: #81408f; --emerald: #2f8c43; --ruby: #cf1236; --sapphire: #0b8bc4; --steel: #8a98a6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #110e1a; --surface: #1b1727; --surface-2: #241f33; --text: #eeeaf5; --muted: #a49db3;
+    --border: #322b45; --accent: #b99cf0; --accent-soft: #2b2340; --gold: #f0c35a; --gold-soft: #33290f;
+    --win: #5fcf8a; --loss: #ff7a70; --draw: #e5c35c; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #110e1a; --surface: #1b1727; --surface-2: #241f33; --text: #eeeaf5; --muted: #a49db3;
+  --border: #322b45; --accent: #b99cf0; --accent-soft: #2b2340; --gold: #f0c35a; --gold-soft: #33290f;
+  --win: #5fcf8a; --loss: #ff7a70; --draw: #e5c35c; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); }
+button { font: inherit; color: inherit; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 20px 16px 64px; }
+.back { font-size: .9rem; text-decoration: none; }
+header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin: 10px 0 18px; }
+.kicker { color: var(--gold); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
+h1 { font-family: Cinzel, Georgia, serif; font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.1; margin: 4px 0 6px; letter-spacing: .01em; }
+.sub { color: var(--muted); font-size: .92rem; margin: 0; }
+.status { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: .88rem; box-shadow: var(--shadow); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.dot.live { background: #e0322b; box-shadow: 0 0 0 0 rgba(224,50,43,.6); animation: pulse 1.8s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(224,50,43,0); } 100% { box-shadow: 0 0 0 0 rgba(224,50,43,0); } }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 16px; overflow-x: auto; }
+.tab { background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 14px; cursor: pointer; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.tab[aria-selected="true"] { color: var(--text); border-color: var(--accent); }
+.layout { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 980px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+.pad { padding: 16px; }
+.search { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; }
+.stand-head { display: flex; gap: 10px; align-items: center; padding: 12px 12px 8px; }
+.stand-list { max-height: calc(100vh - 210px); overflow-y: auto; padding: 0 6px 8px; }
+@media (max-width: 980px) { .stand-list { max-height: 420px; } }
+.row { display: grid; grid-template-columns: 30px 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 8px; border-radius: 10px; cursor: pointer; border: 1px solid transparent; width: 100%; text-align: left; background: none; }
+.row:hover { background: var(--surface-2); }
+.row[aria-current="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.rank { font-weight: 700; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+.rank.top8 { color: var(--gold); }
+.avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; background: var(--surface-2); display: grid; place-items: center; font-size: .8rem; font-weight: 700; color: var(--muted); }
+.who { min-width: 0; }
+.who b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.who span { display: block; font-size: .8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rec { text-align: right; font-variant-numeric: tabular-nums; }
+.rec b { display: block; font-weight: 700; }
+.inks { display: inline-flex; gap: 3px; vertical-align: middle; }
+.ink { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,.15); }
+.ink.lg { width: 18px; height: 18px; }
+.ink.Amber { background: var(--amber); } .ink.Amethyst { background: var(--amethyst); } .ink.Emerald { background: var(--emerald); }
+.ink.Ruby { background: var(--ruby); } .ink.Sapphire { background: var(--sapphire); } .ink.Steel { background: var(--steel); }
+.deckinks { display: flex; gap: 6px; justify-content: flex-end; margin-top: 2px; }
+.deckinks .inks { gap: 1px; } .deckinks .ink { width: 9px; height: 9px; }
+/* player panel */
+.hero { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px; }
+@media (max-width: 560px) { .hero { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; } }
+.hero img.photo { width: 100%; aspect-ratio: 360/498; object-fit: cover; border-radius: 12px; display: block; }
+.hero .nophoto { width: 100%; aspect-ratio: 3/4; border-radius: 12px; background: var(--surface-2); display: grid; place-items: center; font-size: 2rem; color: var(--muted); }
+.hero h2 { font-family: Cinzel, Georgia, serif; font-size: clamp(1.3rem, 3vw, 1.9rem); margin: 0; line-height: 1.15; }
+.handle { color: var(--muted); font-size: .9rem; margin: 2px 0 10px; }
+.guess { font-size: .78rem; color: var(--muted); background: var(--surface-2); border-radius: 6px; padding: 2px 6px; margin-left: 6px; vertical-align: middle; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; }
+.stat { background: var(--surface-2); border-radius: 10px; padding: 8px 10px; }
+.stat .l { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+.stat .v { font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat .v small { font-size: .8rem; font-weight: 500; color: var(--muted); }
+h3.sec { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 22px 0 8px; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+th { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.res { font-weight: 700; display: inline-block; min-width: 22px; text-align: center; border-radius: 6px; padding: 1px 6px; font-size: .82rem; }
+.res.W { color: var(--win); background: color-mix(in srgb, var(--win) 14%, transparent); }
+.res.L { color: var(--loss); background: color-mix(in srgb, var(--loss) 14%, transparent); }
+.res.D { color: var(--draw); background: color-mix(in srgb, var(--draw) 16%, transparent); }
+.res.P { color: var(--muted); background: var(--surface-2); }
+.linkish { background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; text-align: left; font-weight: 500; }
+.linkish:hover { text-decoration: underline; }
+.fmt { font-size: .75rem; font-weight: 600; border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+.fmt.sealed { background: var(--gold-soft); color: var(--gold); }
+.fmt.core { background: var(--accent-soft); color: var(--accent); }
+.fmt.infinity { background: color-mix(in srgb, var(--sapphire) 15%, transparent); color: var(--sapphire); }
+.empty { color: var(--muted); font-size: .9rem; padding: 10px 0; }
+/* decks */
+.decktabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 12px; }
+.pill { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 6px 12px; cursor: pointer; font-weight: 600; font-size: .88rem; display: inline-flex; gap: 8px; align-items: center; }
+.pill[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.deckbar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.deckmeta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .88rem; color: var(--muted); }
+.deckmeta b { color: var(--text); }
+.tools { display: flex; gap: 6px; }
+.btn { border: 1px solid var(--border); background: var(--surface-2); border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: .84rem; font-weight: 600; }
+.btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.curve { display: flex; align-items: flex-end; gap: 4px; height: 70px; margin: 4px 0 18px; }
+.curve .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 2px; font-size: .7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.curve .bar { width: 100%; max-width: 34px; background: var(--accent); border-radius: 4px 4px 0 0; min-height: 2px; opacity: .85; }
+.curve .n { color: var(--text); font-weight: 600; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+.cardimg { position: relative; border: 0; padding: 0; background: none; cursor: zoom-in; border-radius: 6px; }
+.cardimg img { width: 100%; aspect-ratio: 734/1024; display: block; border-radius: 6px; background: var(--surface-2); box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.cardimg .q { position: absolute; top: 6px; right: 6px; background: rgba(15,10,25,.85); color: #fff; font-weight: 700; font-size: .8rem; border-radius: 6px; padding: 1px 6px; }
+.cardimg .q2 { position: absolute; bottom: 6px; left: 6px; right: 6px; background: rgba(15,10,25,.8); color: #fff; font-size: .72rem; border-radius: 6px; padding: 2px 6px; text-align: center; }
+.cardimg:hover img { outline: 2px solid var(--accent); }
+.listview { columns: 2 280px; column-gap: 24px; }
+.listview .grp { break-inside: avoid; margin-bottom: 12px; }
+.listview h4 { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 4px; }
+.li { display: grid; grid-template-columns: 22px 22px minmax(0, 1fr) 14px; gap: 6px; align-items: center; padding: 3px 4px; border-radius: 6px; cursor: zoom-in; background: none; border: 0; width: 100%; text-align: left; font-size: .9rem; }
+.li:hover { background: var(--surface-2); }
+.li .c { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: .72rem; font-weight: 700; background: var(--surface-2); border: 1.5px solid var(--muted); }
+.li .c.inkable { border-color: var(--gold); }
+.li .qq { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.li .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.li .nm small { color: var(--muted); }
+/* meta */
+.meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
+.barrow { display: grid; grid-template-columns: 64px minmax(0, 1fr) 70px; gap: 10px; align-items: center; padding: 5px 0; font-size: .88rem; cursor: pointer; border-radius: 6px; }
+.barrow:hover { background: var(--surface-2); }
+.barrow .track { height: 14px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+.barrow .fill { height: 100%; background: var(--accent); border-radius: 4px; }
+.barrow .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.barrow .num b { color: var(--text); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: var(--surface-2); border-radius: 999px; padding: 3px 10px 3px 3px; cursor: pointer; font-size: .84rem; }
+.chip img, .chip .avatar { width: 24px; height: 24px; font-size: .6rem; }
+.chip:hover { border-color: var(--accent); }
+/* top 8 */
+.bracket { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.bm { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.bm .bp { display: flex; justify-content: space-between; gap: 8px; padding: 7px 10px; cursor: pointer; }
+.bm .bp + .bp { border-top: 1px solid var(--border); }
+.bm .bp.won { font-weight: 700; background: color-mix(in srgb, var(--win) 10%, transparent); }
+/* lightbox */
+dialog#lb { border: 0; padding: 0; background: transparent; max-width: min(860px, 94vw); width: 100%; color: var(--text); }
+dialog#lb::backdrop { background: rgba(8,5,15,.72); }
+.lbx { background: var(--surface); border-radius: 16px; display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 18px; padding: 16px; position: relative; max-height: 92vh; overflow: auto; }
+@media (max-width: 640px) { .lbx { grid-template-columns: minmax(0, 1fr); } .lbx img { max-width: 300px; margin: 0 auto; } }
+.lbx img { width: 100%; border-radius: 12px; display: block; aspect-ratio: 734/1024; background: var(--surface-2); }
+.lbx h3 { margin: 0; font-size: 1.25rem; }
+.lbx .ver { color: var(--muted); margin-bottom: 8px; }
+.lbx .txt { white-space: pre-line; font-size: .9rem; background: var(--surface-2); border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
+.lbx .close { position: absolute; top: 8px; right: 10px; background: var(--surface-2); border: 0; border-radius: 50%; width: 32px; height: 32px; cursor: pointer; font-size: 1.1rem; }
+footer { margin-top: 36px; color: var(--muted); font-size: .82rem; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 8px; font-size: .9rem; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.on { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← All tools</a>
+  <header class="top">
+    <div>
+      <div class="kicker">Disney Lorcana · Aulani, Hawaiʻi · Dec 4–6, 2026</div>
+      <h1>World Championship Hub</h1>
+      <p class="sub">38 players · Super Sealed, Core and Infinity · <span id="phaseline"></span></p>
+    </div>
+    <div class="status"><span class="dot" id="livedot"></span><span id="statustext"></span></div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="standings">Standings &amp; players</button>
+    <button class="tab" role="tab" data-tab="top8">Top 8</button>
+    <button class="tab" role="tab" data-tab="meta">Meta</button>
+  </div>
+
+  <section id="view-standings" class="layout">
+    <div class="card">
+      <div class="stand-head"><input class="search" id="search" type="search" placeholder="Find a player…" aria-label="Find a player"></div>
+      <div class="stand-list" id="standings" role="list"></div>
+    </div>
+    <div class="card pad" id="player"></div>
+  </section>
+  <section id="view-top8" hidden><div class="card pad" id="top8"></div></section>
+  <section id="view-meta" hidden><div id="meta"></div></section>
+
+  <footer>
+    Standings, matches and decklists from Ravensburger Play Hub
+    (<a href="https://tcg.ravensburgerplay.com/events/1294131">Core &amp; main event</a>,
+    <a href="https://tcg.ravensburgerplay.com/events/1298647">Super Sealed</a>,
+    <a href="https://tcg.ravensburgerplay.com/events/1294133">Infinity</a>).
+    Card data and images via <a href="https://lorcanajson.org">LorcanaJSON</a>.
+    Player photos and full names from <a href="https://www.instagram.com/p/DgXlYyoGQp0/">onemorelore.au</a>.
+    <span id="updated"></span>
+  </footer>
+</div>
+
+<dialog id="lb"><div class="lbx" id="lbx"></div></dialog>
+<div class="toast" id="toast"></div>
+
+<script id="worlds-data" type="application/json">__WORLDS_JSON__</script>
+<script>
+(() => {
+const D = JSON.parse(document.getElementById('worlds-data').textContent);
+const FORMATS = { sealed: 'Super Sealed', core: 'Core', infinity: 'Infinity' };
+const FMT_KEYS = ['sealed', 'core', 'infinity'];
+const INK_ORDER = ['Amber', 'Amethyst', 'Emerald', 'Ruby', 'Sapphire', 'Steel'];
+const TYPE_ORDER = ['Character', 'Action', 'Song', 'Item', 'Location'];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const card = k => D.cards[k] || { name: k };
+const fullName = c => c.version ? `${c.name} - ${c.version}` : c.name;
+const inksOf = c => (c.ink || '').split('-').filter(Boolean);
+const pct = x => x == null ? '–' : (x * 100).toFixed(1) + '%';
+
+// ---- players, decks ------------------------------------------------------
+const players = D.players.map(p => ({ ...p }));
+const byUid = new Map(players.map(p => [p.user_id, p]));
+const byId = new Map(players.map(p => [p.id, p]));
+
+function deckInks(deck) {
+  const n = {};
+  for (const e of deck.cards) {
+    const ks = inksOf(card(e.key));
+    for (const i of ks) n[i] = (n[i] || 0) + e.qty / ks.length;
+  }
+  // Every ink in the list is one of the deck's inks: 3 for Super Sealed, 2 for constructed.
+  return Object.keys(n).sort((a, b) => INK_ORDER.indexOf(a) - INK_ORDER.indexOf(b));
+}
+for (const p of players) {
+  p.inks = {};
+  for (const f of FMT_KEYS) { const d = D.decks[p.decks?.[f]]; p.inks[f] = d ? deckInks(d) : []; }
+}
+const inkDots = (inks, lg) => `<span class="inks" title="${esc(inks.join(' / '))}">${inks.map(i => `<span class="ink ${i}${lg ? ' lg' : ''}"></span>`).join('')}</span>`;
+
+// ---- matches → per-player results ---------------------------------------
+const results = new Map(players.map(p => [p.user_id, []]));
+for (const m of D.matches) {
+  const [a, b] = m.players;
+  for (const [me, opp] of [[a, b], [b, a]]) {
+    if (me == null || !results.has(me)) continue;
+    let r;
+    if (m.bye) r = 'W';
+    else if (m.double_loss) r = 'L';
+    else if (m.winner === me) r = 'W';
+    else if (m.winner != null) r = 'L';
+    else if (m.status === 'COMPLETE' || m.id_draw) r = 'D';
+    else r = 'P';
+    const g = m.winner === me ? m.games : (m.winner != null ? [m.games?.[1], m.games?.[0]] : [m.games?.[0], m.games?.[0]]);
+    results.get(me).push({ ...m, opp: m.bye ? null : opp, r, g });
+  }
+}
+const recOf = rs => { const o = { W: 0, L: 0, D: 0 }; for (const x of rs) if (o[x.r] != null) o[x.r]++; return o; };
+const recStr = o => `${o.W}-${o.L}${o.D ? '-' + o.D : ''}`;
+for (const p of players) {
+  const rs = (results.get(p.user_id) || []).sort((x, y) => x.phase - y.phase || x.round - y.round);
+  p.results = rs;
+  p.swiss = recOf(rs.filter(x => x.phase < 3));
+  p.byFmt = Object.fromEntries(FMT_KEYS.map(f => [f, recOf(rs.filter(x => x.format === f && x.phase < 3))]));
+  p.top8 = rs.some(x => x.phase === 3);
+  const s = D.standings[String(p.user_id)];
+  p.st = s || null;
+  p.points = s?.points ?? (p.swiss.W * 3 + p.swiss.D);
+}
+const hasStandings = Object.keys(D.standings).length > 0;
+const ranked = [...players].sort((a, b) =>
+  (a.st?.rank ?? 1e9) - (b.st?.rank ?? 1e9) || b.points - a.points || a.name.localeCompare(b.name));
+ranked.forEach((p, i) => { p.rank = p.st?.rank ?? (hasStandings || D.matches.length ? i + 1 : null); });
+
+// ---- status ---------------------------------------------------------------
+const swissPhases = D.phases.slice(0, 3);
+const plannedSwiss = swissPhases.reduce((a, p) => a + (p.planned_rounds || 0), 0) || 11;
+const playedRounds = new Set(D.matches.filter(m => m.phase < 3).map(m => m.round_id)).size;
+const top8Started = D.matches.some(m => m.phase === 3);
+const curFmt = (() => { const last = D.matches[D.matches.length - 1]; return last ? last.format : null; })();
+const live = D.event.status === 'inProgress' || D.event.status === 'in_progress' || (D.matches.length && D.event.status !== 'complete');
+$('#livedot').classList.toggle('live', !!live);
+$('#statustext').textContent = D.event.status === 'complete' ? 'Final standings'
+  : top8Started ? 'Top 8 underway'
+  : playedRounds ? `Swiss round ${playedRounds} of ${plannedSwiss} · ${FORMATS[curFmt] || ''}`
+  : 'Starts Fri 8:00 AM HST';
+$('#phaseline').textContent = 'Fri: Super Sealed ×3, Core ×4 · Sat: Infinity ×4, Core top 8 · Sun: finals';
+const upd = new Date(D.updated);
+$('#updated').textContent = `Updated ${upd.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}.`;
+
+// ---- state & routing --------------------------------------------------------
+const state = { tab: 'standings', player: null, deck: 'core', view: 'visual', q: '' };
+function readHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  state.tab = ['standings', 'top8', 'meta'].includes(h.get('tab')) ? h.get('tab') : 'standings';
+  state.player = byId.has(h.get('player')) ? h.get('player') : (state.player || ranked[0]?.id);
+  state.deck = FMT_KEYS.includes(h.get('deck')) ? h.get('deck') : state.deck;
+}
+function writeHash() {
+  const h = new URLSearchParams();
+  if (state.tab !== 'standings') h.set('tab', state.tab);
+  if (state.player) h.set('player', state.player);
+  if (state.deck !== 'core') h.set('deck', state.deck);
+  history.replaceState(null, '', '#' + h.toString());
+}
+try { state.view = localStorage.getItem('worlds-view') || 'visual'; } catch (e) {}
+function go(patch) { Object.assign(state, patch); writeHash(); render(); }
+
+// ---- rendering --------------------------------------------------------------
+const avatar = (p, cls = 'avatar') => p.photo
+  ? `<img class="${cls}" src="${esc(p.photo)}" alt="" loading="lazy">`
+  : `<span class="${cls}">${esc((p.name || '?').split(/\s+/).map(w => w[0]).join('').slice(0, 2))}</span>`;
+
+function renderStandings() {
+  const q = state.q.trim().toLowerCase();
+  const rows = ranked.filter(p => !q || [p.name, p.native, p.handle, p.display].join(' ').toLowerCase().includes(q));
+  $('#standings').innerHTML = rows.map(p => `
+    <button class="row" role="listitem" data-player="${esc(p.id)}" aria-current="${p.id === state.player}">
+      <span class="rank ${p.top8 ? 'top8' : ''}">${p.rank ?? '–'}</span>
+      ${avatar(p)}
+      <span class="who"><b>${esc(p.name)}</b><span>${esc(p.handle || '')}</span></span>
+      <span class="rec"><b>${p.st?.record || recStr(p.swiss)}</b>
+        <span class="deckinks">${FMT_KEYS.map(f => inkDots(p.inks[f])).join('')}</span></span>
+    </button>`).join('') || '<p class="empty pad">No players match.</p>';
+}
+
+function oppCell(x) {
+  if (x.bye) return '<i>Bye</i>';
+  const o = byUid.get(x.opp);
+  if (!o) return 'Unknown';
+  return `<button class="linkish" data-player="${esc(o.id)}" data-deck="${x.format}">${esc(o.name)}</button> ${inkDots(o.inks[x.format] || [])}`;
+}
+
+function renderPlayer() {
+  const p = byId.get(state.player);
+  if (!p) { $('#player').innerHTML = '<p class="empty">Pick a player.</p>'; return; }
+  const deck = D.decks[p.decks?.[state.deck]];
+  const fmtStats = FMT_KEYS.map(f => `<div class="stat"><div class="l">${FORMATS[f]}</div><div class="v">${recStr(p.byFmt[f])} ${inkDots(p.inks[f])}</div></div>`).join('');
+  const rounds = p.results.length ? `<table>
+      <thead><tr><th>Rd</th><th>Format</th><th>Opponent</th><th class="num">Result</th></tr></thead>
+      <tbody>${p.results.map(x => `<tr>
+        <td>${x.phase === 3 ? 'T8' : x.round}</td>
+        <td><span class="fmt ${x.format}">${FORMATS[x.format] || ''}</span></td>
+        <td>${oppCell(x)}</td>
+        <td class="num"><span class="res ${x.r}">${x.r === 'P' ? '…' : x.r}</span>${x.g && x.g[0] != null && !x.bye && x.r !== 'P' ? ` <small>${x.g[0]}-${x.g[1]}</small>` : ''}</td>
+      </tr>`).join('')}</tbody></table>`
+    : '<p class="empty">No rounds played yet. Round 1 (Super Sealed) starts Friday at 8:00 AM HST.</p>';
+  $('#player').innerHTML = `
+    <div class="hero">
+      ${p.photo ? `<img class="photo" src="${esc(p.photo)}" alt="${esc(p.name)}">` : `<div class="nophoto">${esc(p.name[0])}</div>`}
+      <div>
+        <h2>${esc(p.name)}${p.native ? ` <small style="font-family:Inter;font-weight:500;font-size:.6em;color:var(--muted)">${esc(p.native)}</small>` : ''}</h2>
+        <div class="handle">${esc(p.handle || '')}${p.display && p.display !== p.name ? ` · Play Hub: ${esc(p.display)}` : ''}${p.name_guess ? '<span class="guess" title="Matched to Play Hub by surname initial only">name match unconfirmed</span>' : ''}</div>
+        <div class="stats">
+          <div class="stat"><div class="l">Rank</div><div class="v">${p.rank ?? '–'}<small> / ${players.length}</small></div></div>
+          <div class="stat"><div class="l">Record</div><div class="v">${p.st?.record || recStr(p.swiss)}</div></div>
+          <div class="stat"><div class="l">Points</div><div class="v">${p.points}</div></div>
+          <div class="stat"><div class="l">OMW</div><div class="v">${pct(p.st?.omw)}</div></div>
+          ${fmtStats}
+        </div>
+      </div>
+    </div>
+    <h3 class="sec">Decks</h3>
+    <div class="decktabs">${FMT_KEYS.map(f => `<button class="pill" data-deck="${f}" aria-pressed="${f === state.deck}">${inkDots(p.inks[f])} ${FORMATS[f]}</button>`).join('')}</div>
+    <div id="deck">${deck ? renderDeck(deck, state.deck) : '<p class="empty">No decklist submitted.</p>'}</div>
+    <h3 class="sec">Rounds</h3>
+    ${rounds}`;
+}
+
+function renderDeck(deck, fmt) {
+  const entries = deck.cards.map(e => ({ ...e, c: card(e.key) }));
+  const total = entries.reduce((a, e) => a + e.qty, 0);
+  const inkable = entries.filter(e => e.c.inkable).reduce((a, e) => a + e.qty, 0);
+  const avg = entries.reduce((a, e) => a + e.qty * (e.c.cost || 0), 0) / (total || 1);
+  const curve = {}; for (const e of entries) { const k = Math.min(e.c.cost ?? 0, 9); curve[k] = (curve[k] || 0) + e.qty; }
+  const maxC = Math.max(1, ...Object.values(curve));
+  const types = {}; for (const e of entries) { const t = typeKey(e.c); types[t] = (types[t] || 0) + e.qty; }
+  const sorted = entries.sort((a, b) => (a.c.cost ?? 99) - (b.c.cost ?? 99)
+    || INK_ORDER.indexOf(inksOf(a.c)[0]) - INK_ORDER.indexOf(inksOf(b.c)[0]) || fullName(a.c).localeCompare(fullName(b.c)));
+  const body = state.view === 'visual'
+    ? `<div class="grid">${sorted.map(e => `<button class="cardimg" data-card="${esc(e.key)}" data-fmt="${fmt}" title="${esc(fullName(e.c))}">
+        <img src="${esc(e.c.thumb || e.c.full || '')}" alt="${esc(fullName(e.c))}" loading="lazy"><span class="q">×${e.qty}</span></button>`).join('')}</div>`
+    : `<div class="listview">${TYPE_ORDER.filter(t => types[t]).map(t => `<div class="grp"><h4>${t}s · ${types[t]}</h4>
+        ${sorted.filter(e => typeKey(e.c) === t).map(e => `<button class="li" data-card="${esc(e.key)}" data-fmt="${fmt}">
+          <span class="qq">${e.qty}</span><span class="c ${e.c.inkable ? 'inkable' : ''}" title="${e.c.inkable ? 'Inkable' : 'Uninkable'}">${e.c.cost ?? ''}</span>
+          <span class="nm">${esc(e.c.name)}${e.c.version ? ` <small>· ${esc(e.c.version)}</small>` : ''}</span>${inkDots(inksOf(e.c))}</button>`).join('')}</div>`).join('')}</div>`;
+  return `
+    <div class="deckbar">
+      <div class="deckmeta"><span><b>${total}</b> cards</span><span><b>${inkable}</b> inkable</span><span>avg cost <b>${avg.toFixed(2)}</b></span>
+        ${TYPE_ORDER.filter(t => types[t]).map(t => `<span>${t}s <b>${types[t]}</b></span>`).join('')}</div>
+      <div class="tools">
+        <button class="btn" data-view="visual" aria-pressed="${state.view === 'visual'}">Cards</button>
+        <button class="btn" data-view="list" aria-pressed="${state.view === 'list'}">List</button>
+        <button class="btn" data-copy="${esc(fmt)}">Copy list</button>
+      </div>
+    </div>
+    <div class="curve" aria-label="Cost curve">${Array.from({ length: 10 }, (_, i) => i).filter(i => i > 0 || curve[0]).map(i => `
+      <div class="col"><span class="n">${curve[i] || ''}</span><div class="bar" style="height:${((curve[i] || 0) / maxC) * 52}px"></div><span>${i === 9 ? '9+' : i}</span></div>`).join('')}</div>
+    ${body}`;
+}
+const typeKey = c => (c.subtypes || []).includes('Song') ? 'Song' : (TYPE_ORDER.includes(c.type) ? c.type : 'Character');
+
+function renderTop8() {
+  const ms = D.matches.filter(m => m.phase === 3);
+  if (!ms.length) {
+    const cut = ranked.slice(0, 8);
+    $('#top8').innerHTML = `<p class="empty">The top 8 (Core Constructed, single elimination) is played Saturday after 11 Swiss rounds${playedRounds ? `; ${plannedSwiss - playedRounds} Swiss round${plannedSwiss - playedRounds === 1 ? '' : 's'} to go` : ''}.</p>
+      ${playedRounds ? `<h3 class="sec">Current top 8</h3><div class="chips">${cut.map(p => `<button class="chip" data-player="${esc(p.id)}">${avatar(p)} ${p.rank}. ${esc(p.name)} · ${p.st?.record || recStr(p.swiss)}</button>`).join('')}</div>` : ''}`;
+    return;
+  }
+  const rounds = [...new Set(ms.map(m => m.round_id))];
+  const names = ['Quarterfinals', 'Semifinals', 'Finals'];
+  $('#top8').innerHTML = rounds.map((rid, i) => `<h3 class="sec">${names[i] || 'Round ' + (i + 1)}</h3><div class="bracket">
+    ${ms.filter(m => m.round_id === rid).map(m => `<div class="bm">${m.players.map(uid => {
+      const p = byUid.get(uid); if (!p) return '';
+      return `<div class="bp ${m.winner === uid ? 'won' : ''}" data-player="${esc(p.id)}"><span>${p.rank ? `<span class="rank">${p.rank}</span> ` : ''}${esc(p.name)} ${inkDots(p.inks.core)}</span><span>${m.winner === uid ? (m.games?.[0] ?? '') : (m.winner != null ? (m.games?.[1] ?? '') : '')}</span></div>`;
+    }).join('')}</div>`).join('')}</div>`).join('');
+}
+
+function renderMeta() {
+  $('#meta').innerHTML = `<div class="meta-grid">${FMT_KEYS.map(f => {
+    // ink pairs, with match record vs. the field
+    const pairs = {};
+    for (const p of players) {
+      const k = p.inks[f].join('/') || 'Unknown';
+      const o = pairs[k] ||= { inks: p.inks[f], n: 0, W: 0, L: 0, D: 0, who: [] };
+      o.n++; o.who.push(p);
+      for (const x of p.results.filter(x => x.format === f && x.phase < 3)) {
+        const opp = byUid.get(x.opp);
+        if (x.bye || (opp && opp.inks[f].join('/') === k)) continue; // mirrors and byes don't count
+        if (o[x.r] != null) o[x.r]++;
+      }
+    }
+    const list = Object.values(pairs).sort((a, b) => b.n - a.n);
+    const max = list[0]?.n || 1;
+    // most played cards
+    const use = {};
+    for (const p of players) {
+      const d = D.decks[p.decks?.[f]]; if (!d) continue;
+      for (const e of d.cards) { const u = use[e.key] ||= { key: e.key, decks: 0, copies: 0 }; u.decks++; u.copies += e.qty; }
+    }
+    const top = Object.values(use).sort((a, b) => b.decks - a.decks || b.copies - a.copies).slice(0, f === 'sealed' ? 12 : 18);
+    return `<div class="card pad">
+      <h3 class="sec" style="margin-top:0"><span class="fmt ${f}">${FORMATS[f]}</span> ${f === 'sealed' ? 'ink trios' : 'ink pairs'}</h3>
+      ${list.map(o => `<div class="barrow" data-pair="${esc(f + '|' + o.inks.join('/'))}" title="${esc(o.who.map(p => p.name).join(', '))}">
+        <span>${inkDots(o.inks, true)}</span>
+        <span class="track"><span class="fill" style="display:block;width:${(o.n / max) * 100}%"></span></span>
+        <span class="num"><b>${o.n}</b>${o.W + o.L + o.D ? ` · ${recStr(o)}` : ''}</span></div>`).join('')}
+      <p class="empty" style="padding:4px 0 0">Records are non-mirror Swiss matches. Click a row to see its players.</p>
+      <div class="pairwho" data-for="${f}"></div>
+      <h3 class="sec">Most played</h3>
+      <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(84px,1fr))">${top.map(u => { const c = card(u.key); return `
+        <button class="cardimg" data-card="${esc(u.key)}" data-fmt="${f}" title="${esc(fullName(c))}">
+          <img src="${esc(c.thumb || '')}" alt="${esc(fullName(c))}" loading="lazy"><span class="q2">${u.decks} deck${u.decks === 1 ? '' : 's'}${f === 'sealed' ? '' : ` · ${(u.copies / u.decks).toFixed(1)}×`}</span></button>`; }).join('')}</div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function render() {
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.tab === state.tab));
+  $('#view-standings').hidden = state.tab !== 'standings';
+  $('#view-top8').hidden = state.tab !== 'top8';
+  $('#view-meta').hidden = state.tab !== 'meta';
+  if (state.tab === 'standings') { renderStandings(); renderPlayer(); }
+  if (state.tab === 'top8') renderTop8();
+  if (state.tab === 'meta') renderMeta();
+}
+
+// ---- lightbox -------------------------------------------------------------------
+function openCard(key, fmt) {
+  const c = card(key);
+  const who = players.map(p => {
+    const d = D.decks[p.decks?.[fmt]]; const e = d && d.cards.find(x => x.key === key);
+    return e ? { p, qty: e.qty } : null;
+  }).filter(Boolean).sort((a, b) => b.qty - a.qty || (a.p.rank ?? 99) - (b.p.rank ?? 99));
+  const stats = [c.type, c.cost != null ? `Cost ${c.cost}` : '', c.inkable ? 'Inkable' : 'Uninkable',
+    c.strength != null ? `${c.strength} ⚔ / ${c.willpower} ⛉` : '', c.lore ? `${c.lore} lore` : '', c.rarity,
+    c.set ? `Set ${c.set} #${c.num}` : ''].filter(Boolean).join(' · ');
+  $('#lbx').innerHTML = `<button class="close" aria-label="Close">×</button>
+    <img src="${esc(c.full || c.thumb || '')}" alt="${esc(fullName(c))}">
+    <div><h3>${esc(c.name)}</h3><div class="ver">${esc(c.version || '')}</div>
+      <div>${inkDots(inksOf(c), true)} <small style="color:var(--muted)">${esc(stats)}</small></div>
+      ${c.text ? `<div class="txt">${esc(c.text)}</div>` : ''}
+      <h3 class="sec">In ${who.length} ${FORMATS[fmt]} deck${who.length === 1 ? '' : 's'}</h3>
+      <div class="chips">${who.map(({ p, qty }) => `<button class="chip" data-player="${esc(p.id)}" data-deck="${fmt}">${avatar(p)} ${esc(p.name)} ×${qty}</button>`).join('')}</div></div>`;
+  $('#lb').showModal();
+}
+
+// ---- events -------------------------------------------------------------------------
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('button, [data-player], [data-pair]');
+  if (!t) return;
+  if (t.classList.contains('tab')) return go({ tab: t.dataset.tab });
+  if (t.classList.contains('close')) return $('#lb').close();
+  if (t.dataset.card) return openCard(t.dataset.card, t.dataset.fmt);
+  if (t.dataset.view) { try { localStorage.setItem('worlds-view', t.dataset.view); } catch (e) {} return go({ view: t.dataset.view }); }
+  if (t.dataset.copy) {
+    const p = byId.get(state.player); const d = D.decks[p.decks[t.dataset.copy]];
+    const txt = d.cards.map(e => `${e.qty} ${fullName(card(e.key))}`).join('\n');
+    navigator.clipboard?.writeText(txt).then(() => toast('Decklist copied'), () => toast('Couldn’t copy'));
+    return;
+  }
+  if (t.dataset.pair) {
+    const [f, k] = t.dataset.pair.split('|');
+    const box = document.querySelector(`.pairwho[data-for="${f}"]`);
+    const who = players.filter(p => p.inks[f].join('/') === k);
+    box.innerHTML = `<div class="chips" style="margin-top:8px">${who.map(p => `<button class="chip" data-player="${esc(p.id)}" data-deck="${f}">${avatar(p)} ${esc(p.name)}</button>`).join('')}</div>`;
+    return;
+  }
+  if (t.dataset.player) {
+    if ($('#lb').open) $('#lb').close();
+    go({ tab: 'standings', player: t.dataset.player, deck: t.dataset.deck || state.deck });
+    if (matchMedia('(max-width: 980px)').matches) $('#player').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  if (t.dataset.deck) return go({ deck: t.dataset.deck });
+});
+$('#lb').addEventListener('click', ev => { if (ev.target.id === 'lb') $('#lb').close(); });
+$('#search').addEventListener('input', ev => { state.q = ev.target.value; renderStandings(); });
+document.addEventListener('keydown', ev => {
+  if (state.tab !== 'standings' || $('#lb').open || ev.target.matches('input')) return;
+  if (ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp') return;
+  const i = ranked.findIndex(p => p.id === state.player);
+  const n = ranked[Math.max(0, Math.min(ranked.length - 1, i + (ev.key === 'ArrowDown' ? 1 : -1)))];
+  if (n) { ev.preventDefault(); go({ player: n.id }); document.querySelector(`.row[data-player="${CSS.escape(n.id)}"]`)?.scrollIntoView({ block: 'nearest' }); }
+});
+let tt; function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 1600); }
+window.addEventListener('hashchange', () => { if ($('#lb').open) $('#lb').close(); readHash(); render(); });
+readHash(); render();
+})();
+</script>
+</body>
+</html>

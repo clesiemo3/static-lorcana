@@ -3,13 +3,16 @@ name: Deploy site
 # Copies each page in tools/ into _site/, generates data-driven tools (the
 # events calendar and For Sale pages), builds the index from the pages' titles
 # and descriptions, and publishes _site/ to GitHub Pages. The daily run
-# refreshes For Sale prices; tcgcsv.com updates around 20:00 UTC.
+# refreshes For Sale prices; tcgcsv.com updates around 20:00 UTC. The
+# 15-minute run during Worlds (Dec 4–7) refreshes the Worlds Hub's standings;
+# update.py --if-live does nothing outside the event, so it can stay.
 
 on:
   push:
     branches: [main]
   schedule:
     - cron: "30 21 * * *"
+    - cron: "*/15 * 4-7 12 *"
   workflow_dispatch:
 
 permissions:
@@ -29,6 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - run: python3 worlds_hub/update.py --if-live
       - run: python3 scripts/build.py
       - uses: actions/upload-pages-artifact@v5
         with:

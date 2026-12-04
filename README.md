@@ -112,6 +112,31 @@ Published tools are in `tools/`; drafts are in `draft_tools/`.
     favorite card images, cropped from the announcement cards. Players
     without a portrait show their initials.
 
+- **Worlds 2026 Hub** (`worlds_hub/`, generated): the Disney Lorcana World
+  Championship (Aulani, Dec 4–6, 2026). Standings with a photo per player;
+  pick a player to see their record by format, every round, and all three
+  decklists (Super Sealed, Core, Infinity) as card images or a list, with cost
+  curve and copy-to-clipboard. Clicking a card shows who else plays it. Also a
+  Top 8 bracket and a Meta tab (ink pairs/trios with non-mirror records, most
+  played cards).
+  - `uv run python3 worlds_hub/update.py` writes `worlds_hub/data.json` (commit
+    it) from three Play Hub events: the main event
+    ([1294131](https://tcg.ravensburgerplay.com/events/1294131), Core lists,
+    rounds and standings) and the Super Sealed
+    ([1298647](https://tcg.ravensburgerplay.com/events/1298647)) and Infinity
+    ([1294133](https://tcg.ravensburgerplay.com/events/1294133)) decklist
+    events. Decks come from Play Hub's deckbuilder API; cards are matched to
+    [lorcanaJSON](https://lorcanajson.org) for images. Decks and cards already
+    in `data.json` are kept, so reruns only refresh rounds and standings.
+  - While the event runs, the deploy workflow refreshes every 15 minutes
+    (`update.py --if-live`), so standings stay current without commits.
+  - Which main-event phase is which format is `PHASE_FORMATS` in `update.py`.
+  - `players.toml` holds full names (Play Hub only shows "First L") and the
+    photo ids. Photos in `worlds_hub/photos/` are cut from
+    [onemorelore.au's announcement](https://www.instagram.com/p/DgXlYyoGQp0/)
+    by `crop_photos.py`. Zhuzhao and Zhen Ji go by nicknames there, so their
+    Play Hub accounts are matched by surname initial only (`guess = true`).
+
 - **Lore Watcher** (`draft_tools/lore-watcher.html`, draft until LoreBot's
   maintainer OKs it): a read-only view of a
   [LoreBot](https://lorebot.ink/lore_tracker) lore tracker room, for watching
