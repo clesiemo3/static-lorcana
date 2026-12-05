@@ -178,6 +178,19 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .barrow .arch small { color: var(--muted); font-size: .8rem; }
 .barrow .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--muted); }
 .barrow .num b { color: var(--text); }
+.mx-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 24px 0 10px; }
+.mx-head h2 { margin: 0 auto 0 0; font-size: 1.1rem; }
+.mx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 16px; }
+.mx-scroll { overflow-x: auto; }
+table.mx { width: auto; min-width: 100%; font-size: .84rem; }
+table.mx th, table.mx td { padding: 5px 6px; text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; border-bottom: 1px solid var(--border); }
+table.mx th.rh { text-align: left; text-transform: none; letter-spacing: 0; font-size: .82rem; color: var(--text); font-weight: 500; }
+table.mx th.rh small, table.mx th.ch small { color: var(--muted); font-size: .72rem; }
+table.mx th.ch { vertical-align: bottom; line-height: 1.25; }
+table.mx th.ch .inks { justify-content: center; }
+table.mx td.self { color: var(--muted); background: var(--surface-2); }
+table.mx td.tot, table.mx th.tot { border-left: 2px solid var(--border); font-weight: 700; }
+table.mx td .pct { display: block; font-size: .68rem; color: var(--muted); font-weight: 500; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: var(--surface-2); border-radius: 999px; padding: 3px 10px 3px 3px; cursor: pointer; font-size: .84rem; }
 .chip img, .chip .avatar { width: 24px; height: 24px; font-size: .6rem; }
@@ -391,6 +404,8 @@ const upd = new Date(D.updated);
 $('#updated').textContent = `Updated ${upd.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}.`;
 
 // ---- state & routing --------------------------------------------------------
+let mxMode = 'matches';
+try { mxMode = localStorage.getItem('worlds-mx') || 'matches'; } catch (e) {}
 const state = { tab: 'standings', player: null, deck: 'core', view: 'visual', q: '', a: null, b: null, hfmt: null };
 function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
@@ -528,6 +543,48 @@ function renderTop8() {
     }).join('')}</div>`).join('')}</div>`).join('');
 }
 
+// Matchup matrix: each row archetype's record against each column archetype,
+// in matches or in games. Swiss and top 8; byes and unfinished matches skipped.
+function matrix(f) {
+  const groups = {};
+  for (const p of players) { const k = archKey(p, f); (groups[k] ||= { k, inks: p.inks[f], arch: p.arch[f], n: 0 }).n++; }
+  const keys = Object.values(groups).sort((a, b) => b.n - a.n).map(g => g.k);
+  const cell = {};
+  for (const p of players) {
+    const rk = archKey(p, f);
+    for (const x of p.results) {
+      if (x.format !== f || x.bye || !['W', 'L', 'D'].includes(x.r)) continue;
+      const opp = byUid.get(x.opp); if (!opp) continue;
+      const o = (cell[rk] ||= {})[archKey(opp, f)] ||= { W: 0, L: 0, D: 0, gW: 0, gL: 0 };
+      o[x.r]++;
+      if (Number.isFinite(x.g?.[0]) && Number.isFinite(x.g?.[1])) { o.gW += x.g[0]; o.gL += x.g[1]; }
+    }
+  }
+  const games = mxMode === 'games';
+  const fmtCell = (o, label) => {
+    const w = games ? o.gW : o.W, l = games ? o.gL : o.L, d = games ? 0 : o.D;
+    if (!w && !l && !d) return '<td></td>';
+    const pct = (w + d / 2) / (w + l + d), tint = Math.round(Math.abs(pct - .5) * 2 * 34);
+    const bg = pct === .5 ? '' : ` style="background:color-mix(in srgb, var(--${pct > .5 ? 'win' : 'loss'}) ${tint}%, transparent)"`;
+    return `<td${bg} title="${esc(label)}: ${w}-${l}${d ? '-' + d : ''}">${w}-${l}${d ? '-' + d : ''}<span class="pct">${Math.round(pct * 100)}%</span></td>`;
+  };
+  const name = k => { const g = groups[k]; return g.inks.join(' / ') + (g.arch ? ` ${g.arch}` : ''); };
+  const short = a => a ? a.split(' ').map(w => w[0]).join('') : '';
+  const head = keys.map(k => { const g = groups[k]; return `<th class="ch" title="${esc(name(k))}">${inkDots(g.inks)}${g.arch ? `<br><small>${esc(short(g.arch))}</small>` : ''}</th>`; }).join('');
+  const rows = keys.map(rk => {
+    const g = groups[rk], row = cell[rk] || {}, tot = { W: 0, L: 0, D: 0, gW: 0, gL: 0 };
+    const tds = keys.map(ck => {
+      if (ck === rk) return '<td class="self">–</td>';
+      const o = row[ck]; if (!o) return '<td></td>';
+      for (const z in tot) tot[z] += o[z];
+      return fmtCell(o, `${name(rk)} vs ${name(ck)}`);
+    }).join('');
+    return `<tr><th class="rh">${inkDots(g.inks)} ${g.arch ? esc(g.arch) : ''} <small>(${g.n})</small></th>${tds}${fmtCell(tot, `${name(rk)} vs the field`).replace('<td', '<td class="tot"')}</tr>`;
+  }).join('');
+  return `<div class="card pad"><h3 class="sec" style="margin-top:0"><span class="fmt ${f}">${FORMATS[f]}</span> matchups</h3>
+    <div class="mx-scroll"><table class="mx"><thead><tr><th></th>${head}<th class="tot">Total</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+
 function renderMeta() {
   $('#meta').innerHTML = `<div class="meta-grid">${FMT_KEYS.map(f => {
     // ink pairs, with match record vs. the field
@@ -564,7 +621,12 @@ function renderMeta() {
         <button class="cardimg" data-card="${esc(u.key)}" data-fmt="${f}" title="${esc(fullName(c))}">
           <img src="${esc(c.thumb || '')}" alt="${esc(fullName(c))}" loading="lazy"><span class="q2">${u.decks} deck${u.decks === 1 ? '' : 's'}${f === 'sealed' ? '' : ` · ${(u.copies / u.decks).toFixed(1)}×`}</span></button>`; }).join('')}</div>
     </div>`;
-  }).join('')}</div>`;
+  }).join('')}</div>
+  <div class="mx-head"><h2>Matchups</h2>
+    <button class="pill" data-mx="matches" aria-pressed="${mxMode !== 'games'}">Matches won</button>
+    <button class="pill" data-mx="games" aria-pressed="${mxMode === 'games'}">Games won</button></div>
+  <p class="empty" style="padding:0 0 10px">Each row's record against each column, Swiss and top 8. Green favours the row, red the column.</p>
+  <div class="mx-grid">${FMT_KEYS.map(matrix).join('')}</div>`;
 }
 
 // ---- head to head -----------------------------------------------------------------
@@ -656,6 +718,7 @@ document.addEventListener('click', ev => {
     return window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   if (t.dataset.hfmt) return go({ hfmt: t.dataset.hfmt });
+  if (t.dataset.mx) { mxMode = t.dataset.mx; try { localStorage.setItem('worlds-mx', mxMode); } catch (e) {} return renderMeta(); }
   if (t.dataset.view) { try { localStorage.setItem('worlds-view', t.dataset.view); } catch (e) {} return go({ view: t.dataset.view }); }
   if (t.dataset.copy) {
     const p = byId.get(t.dataset.pid || state.player); const d = D.decks[p.decks[t.dataset.copy]];
