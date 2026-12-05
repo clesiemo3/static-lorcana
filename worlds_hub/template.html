@@ -169,11 +169,14 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .li .nm small { color: var(--muted); }
 /* meta */
 .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
-.barrow { display: grid; grid-template-columns: 64px minmax(0, 1fr) 70px; gap: 10px; align-items: center; padding: 5px 0; font-size: .88rem; cursor: pointer; border-radius: 6px; }
+.bars { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; column-gap: 10px; }
+.barrow { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; gap: 10px; align-items: center; padding: 5px 0; font-size: .88rem; cursor: pointer; border-radius: 6px; }
 .barrow:hover { background: var(--surface-2); }
 .barrow .track { height: 14px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
 .barrow .fill { height: 100%; background: var(--accent); border-radius: 4px; }
-.barrow .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.barrow .arch { display: flex; align-items: center; gap: 6px; min-width: 64px; white-space: nowrap; }
+.barrow .arch small { color: var(--muted); font-size: .8rem; }
+.barrow .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--muted); }
 .barrow .num b { color: var(--text); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: var(--surface-2); border-radius: 999px; padding: 3px 10px 3px 3px; cursor: pointer; font-size: .84rem; }
@@ -301,10 +304,27 @@ function deckInks(deck) {
   // Every ink in the list is one of the deck's inks: 3 for Super Sealed, 2 for constructed.
   return Object.keys(n).sort((a, b) => INK_ORDER.indexOf(a) - INK_ORDER.indexOf(b));
 }
-for (const p of players) {
-  p.inks = {};
-  for (const f of FMT_KEYS) { const d = D.decks[p.decks?.[f]]; p.inks[f] = d ? deckInks(d) : []; }
+// Named archetypes within an ink pair, told apart by a signature card (first match wins).
+const ARCHETYPES = [
+  { inks: 'Amber/Emerald', card: 'prince phillip vanquisher of foes', name: 'Songs Control' },
+  { inks: 'Amber/Emerald', card: 'pocahontas peacekeeper', name: 'Princess Aggro' },
+  { inks: 'Amber/Emerald', card: 'aurora delightful musician', name: 'Songs Aggro' },
+];
+function archetype(deck, inks, f) {
+  if (f === 'sealed') return '';
+  const keys = new Set(deck.cards.map(e => e.key));
+  return ARCHETYPES.find(a => a.inks === inks.join('/') && keys.has(a.card))?.name || '';
 }
+for (const p of players) {
+  p.inks = {}; p.arch = {};
+  for (const f of FMT_KEYS) {
+    const d = D.decks[p.decks?.[f]];
+    p.inks[f] = d ? deckInks(d) : [];
+    p.arch[f] = d ? archetype(d, p.inks[f], f) : '';
+  }
+}
+// Meta grouping key: the ink pair, split by archetype where one is named.
+const archKey = (p, f) => (p.inks[f].join('/') || 'Unknown') + (p.arch[f] ? ':' + p.arch[f] : '');
 const inkDots = (inks, lg) => `<span class="inks" title="${esc(inks.join(' / '))}">${inks.map(i => `<span class="ink ${i}${lg ? ' lg' : ''}"></span>`).join('')}</span>`;
 
 // ---- matches → per-player results ---------------------------------------
@@ -513,12 +533,12 @@ function renderMeta() {
     // ink pairs, with match record vs. the field
     const pairs = {};
     for (const p of players) {
-      const k = p.inks[f].join('/') || 'Unknown';
-      const o = pairs[k] ||= { inks: p.inks[f], n: 0, W: 0, L: 0, D: 0, who: [] };
+      const k = archKey(p, f);
+      const o = pairs[k] ||= { k, inks: p.inks[f], arch: p.arch[f], n: 0, W: 0, L: 0, D: 0, who: [] };
       o.n++; o.who.push(p);
       for (const x of p.results.filter(x => x.format === f && x.phase < 3)) {
         const opp = byUid.get(x.opp);
-        if (x.bye || (opp && opp.inks[f].join('/') === k)) continue; // mirrors and byes don't count
+        if (x.bye || (opp && archKey(opp, f) === k)) continue; // mirrors and byes don't count
         if (o[x.r] != null) o[x.r]++;
       }
     }
@@ -533,11 +553,11 @@ function renderMeta() {
     const top = Object.values(use).sort((a, b) => b.decks - a.decks || b.copies - a.copies).slice(0, f === 'sealed' ? 12 : 18);
     return `<div class="card pad">
       <h3 class="sec" style="margin-top:0"><span class="fmt ${f}">${FORMATS[f]}</span> ${f === 'sealed' ? 'ink trios' : 'ink pairs'}</h3>
-      ${list.map(o => `<div class="barrow" data-pair="${esc(f + '|' + o.inks.join('/'))}" title="${esc(o.who.map(p => p.name).join(', '))}">
-        <span>${inkDots(o.inks, true)}</span>
+      <div class="bars">${list.map(o => `<div class="barrow" data-pair="${esc(f + '|' + o.k)}" title="${esc(o.who.map(p => p.name).join(', '))}">
+        <span class="arch">${inkDots(o.inks, true)}${o.arch ? ` <small>${esc(o.arch)}</small>` : ''}</span>
         <span class="track"><span class="fill" style="display:block;width:${(o.n / max) * 100}%"></span></span>
-        <span class="num"><b>${o.n}</b>${o.W + o.L + o.D ? ` · ${recStr(o)}` : ''}</span></div>`).join('')}
-      <p class="empty" style="padding:4px 0 0">Records are non-mirror Swiss matches. Click a row to see its players.</p>
+        <span class="num"><b>${o.n}</b>${o.W + o.L + o.D ? ` · ${recStr(o)}` : ''}</span></div>`).join('')}</div>
+      <p class="empty" style="padding:4px 0 0">Records are Swiss matches, not counting mirrors of the same archetype. Click a row to see its players.</p>
       <div class="pairwho" data-for="${f}"></div>
       <h3 class="sec">Most played</h3>
       <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(84px,1fr))">${top.map(u => { const c = card(u.key); return `
@@ -570,7 +590,7 @@ function renderH2H() {
   const side = (P, d) => `<div class="card pad">
     <div class="h2h-head">${avatar(P)}<div>
       <h2><button class="linkish" data-player="${esc(P.id)}" data-deck="${f}" style="font:inherit">${esc(P.name)}</button></h2>
-      <div class="meta">${P.rank ? `#${P.rank} · ` : ''}${P.record} overall · ${FORMATS[f]} ${recStr(P.byFmt[f])} ${inkDots(P.inks[f], true)}</div>
+      <div class="meta">${P.rank ? `#${P.rank} · ` : ''}${P.record} overall · ${FORMATS[f]} ${recStr(P.byFmt[f])} ${inkDots(P.inks[f], true)}${P.arch[f] ? ` ${esc(P.arch[f])}` : ''}</div>
     </div></div>
     ${d ? renderDeck(d, f, { pid: P.id, noView: true, shared }) : '<p class="empty">No decklist submitted.</p>'}</div>`;
   $('#h2h').innerHTML = `
@@ -646,7 +666,7 @@ document.addEventListener('click', ev => {
   if (t.dataset.pair) {
     const [f, k] = t.dataset.pair.split('|');
     const box = document.querySelector(`.pairwho[data-for="${f}"]`);
-    const who = players.filter(p => p.inks[f].join('/') === k);
+    const who = players.filter(p => archKey(p, f) === k);
     box.innerHTML = `<div class="chips" style="margin-top:8px">${who.map(p => `<button class="chip" data-player="${esc(p.id)}" data-deck="${f}">${avatar(p)} ${esc(p.name)}</button>`).join('')}</div>`;
     return;
   }
