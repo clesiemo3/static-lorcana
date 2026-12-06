@@ -254,6 +254,8 @@ dialog#lb::backdrop { background: rgba(8,5,15,.72); }
 footer { margin-top: 36px; color: var(--muted); font-size: .82rem; }
 .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 8px; font-size: .9rem; opacity: 0; transition: opacity .2s; pointer-events: none; }
 .toast.on { opacity: 1; }
+.newdata { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 60; border: 0; border-radius: 999px; padding: 9px 18px; background: var(--accent); color: var(--bg); font: inherit; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); }
+.newdata[hidden] { display: none; }
 /* Twitch: nothing from Twitch loads until "Watch live" is clicked. */
 .watch { margin-left: auto; align-self: center; display: inline-flex; align-items: center; gap: 6px; background: var(--accent-soft); color: var(--accent); border: 0; border-radius: 999px; padding: 5px 12px; font-size: .85rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .watch[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
@@ -329,11 +331,26 @@ footer { margin-top: 36px; color: var(--muted); font-size: .82rem; }
 
 <dialog id="lb"><div class="lbx" id="lbx"></div></dialog>
 <div class="toast" id="toast"></div>
+<button class="newdata" id="newdata" hidden>New results are in · Refresh</button>
 
 <script id="worlds-data" type="application/json">__WORLDS_JSON__</script>
 <script>
-(() => {
-const D = JSON.parse(document.getElementById('worlds-data').textContent);
+(async () => {
+// GitHub Pages lets browsers and its CDN reuse this page for up to 10 minutes,
+// and CDN edges can hold different versions, so a refresh can show old
+// results. The build also writes the data to its own file; fetching that with
+// a unique query skips every cache. The data built into the page is the
+// fallback if the fetch fails or is slow.
+// A tiny version file says when the data last changed, so the full data
+// (hundreds of KB) is only downloaded when there's something new.
+async function getJSON(url, ms) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  try { const r = await fetch(`${url}?t=${Date.now()}`, { cache: 'no-store', signal: c.signal }); return r.ok ? await r.json() : null; }
+  catch (e) { return null; } finally { clearTimeout(t); }
+}
+const latestUpdate = async ms => (await getJSON('worlds-hub-version.json', ms))?.updated || '';
+let D = JSON.parse(document.getElementById('worlds-data').textContent);
+if (await latestUpdate(3000) > D.updated) { const fresh = await getJSON('worlds-hub-data.json', 6000); if (fresh?.updated > D.updated) D = fresh; }
 const FORMATS = { sealed: 'Super Sealed', core: 'Core', infinity: 'Infinity' };
 const FMT_KEYS = ['sealed', 'core', 'infinity'];
 const INK_ORDER = ['Amber', 'Amethyst', 'Emerald', 'Ruby', 'Sapphire', 'Steel'];
@@ -596,10 +613,11 @@ function renderDeck(deck, fmt, opt = {}) {
 const typeKey = c => (c.subtypes || []).includes('Song') ? 'Song' : (TYPE_ORDER.includes(c.type) ? c.type : 'Character');
 
 // ---- top 8 bracket ------------------------------------------------------------
-// Seeds come from the Swiss standings: 1v8, 4v5, 2v7, 3v6, then winners meet.
+// Seeds come from the Swiss standings, drawn top to bottom 1v8, 4v5, 3v6, 2v7
+// (the standard order: seeds 1 and 2 at opposite ends), then winners meet.
 // Real top 8 matches fill the slots as they're reported; until then the slots
 // show who would play if Swiss ended now.
-const SLOT_SEEDS = [1, 8, 4, 5, 2, 7, 3, 6];
+const SLOT_SEEDS = [1, 8, 4, 5, 3, 6, 2, 7];
 function bracket() {
   // Once top 8 starts, the seeds are the players in it, in Swiss standings order.
   const inTop8 = new Set(t8Matches.filter(m => m.stage === 0).flatMap(m => m.players));
@@ -1057,6 +1075,18 @@ $('#tvmin').addEventListener('click', () => {
   $('#tvmin').textContent = min ? '▢' : '▁';
   $('#tvmin').title = min ? 'Restore' : 'Minimize (keeps playing)';
 });
+
+// While the page is open, check for newer results every 2 minutes. A tab in
+// the background reloads by itself; an open one gets a button instead, so a
+// reload never cuts off someone reading or watching the stream.
+async function checkData() {
+  if (!(await latestUpdate(10000) > D.updated)) return;
+  if (document.hidden && tv.hidden) return location.reload();
+  $('#newdata').hidden = false;
+}
+setInterval(checkData, 120000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkData(); });
+$('#newdata').addEventListener('click', () => location.reload());
 })();
 </script>
 </body>

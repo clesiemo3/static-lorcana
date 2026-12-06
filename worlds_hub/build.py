@@ -17,6 +17,10 @@ PLAYERS = HERE / "players.toml"
 TEMPLATE = HERE / "template.html"
 PHOTOS = HERE / "photos"
 OUT_NAME = "worlds-hub.html"
+# The same data as its own file, and a tiny file saying when it last changed:
+# the page fetches these past GitHub Pages' cache to show the latest results.
+DATA_NAME = "worlds-hub-data.json"
+VERSION_NAME = "worlds-hub-version.json"
 PHOTO_DIR = "worlds-hub-photos"
 
 
@@ -41,6 +45,8 @@ def build(out_dir: Path) -> Path:
             p["photo"] = f"{PHOTO_DIR}/{photo.name}"
 
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    (out_dir / DATA_NAME).write_text(payload, encoding="utf-8")
+    (out_dir / VERSION_NAME).write_text(json.dumps({"updated": data.get("updated")}) + "\n", encoding="utf-8")
     page = TEMPLATE.read_text(encoding="utf-8").replace("__WORLDS_JSON__", payload)
     out = out_dir / OUT_NAME
     out.write_text(page, encoding="utf-8")
