@@ -237,6 +237,7 @@ table.mx td .pct { display: block; font-size: .68rem; color: var(--muted); font-
 .fin-step em { font-style: normal; color: var(--win); font-weight: 700; margin-left: 4px; }
 .bk-fin { display: flex; gap: 4px; flex-wrap: wrap; padding: 6px 10px; border-top: 1px solid var(--border); }
 .bk-fin .fmt { font-size: .68rem; }
+.proj-flag { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 12px; border-radius: 10px; background: var(--gold-soft); color: var(--gold); font-weight: 600; font-size: .9rem; }
 .fin-title { font-family: Cinzel, Georgia, serif; margin: 0; font-size: 1.2rem; }
 .fin-status { color: var(--muted); font-size: .88rem; }
 .fin-status.set { color: var(--win); font-weight: 600; }
@@ -459,6 +460,11 @@ const upd = new Date(D.updated);
 $('#updated').textContent = `Updated ${upd.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}.`;
 
 // ---- state & routing --------------------------------------------------------
+// Projected top 8 / final (before the real pairings exist) stay hidden unless
+// someone turns them on, so nobody mistakes them for real pairings.
+let showProj = false;
+try { showProj = localStorage.getItem('worlds-proj') === '1'; } catch (e) {}
+const projBtn = (what = 'bracket') => `<button class="btn" data-proj="${showProj ? '' : '1'}">${showProj ? 'Hide projection' : `Show projected ${what}`}</button>`;
 let mxMode = 'matches';
 try { mxMode = localStorage.getItem('worlds-mx') || 'matches'; } catch (e) {}
 const TABS = ['standings', 'top8', 'meta', 'h2h', 'finals'];
@@ -645,6 +651,11 @@ function renderTop8() {
   const note = B.started ? ''
     : `<p class="empty">The top 8 (Core Constructed, single elimination) is played after ${plannedSwiss} Swiss rounds${left > 0 ? `; ${left} Swiss round${left === 1 ? '' : 's'} to go` : ''}. Until it starts, the bracket shows who would make it from the current standings.</p>`;
   if (!playedRounds) { $('#top8').innerHTML = note; return; }
+  if (!B.started && !showProj) {
+    $('#top8').innerHTML = `${note.replace('Until it starts, the bracket shows who would make it from the current standings.', 'The bracket appears here once the quarterfinals are paired.')}
+      <p>${projBtn()} <small style="color:var(--muted)">See who would make it from the current standings.</small></p>`;
+    return;
+  }
   const prow = (p, sl, label) => {
     if (!p) return `<div class="bk-p tbd"><span class="seed"></span><span class="avatar"></span><span class="who"><b>${esc(label)}</b></span><span class="sc"></span></div>`;
     const m = sl.m, won = sl.winner === p, lost = !!sl.winner && !won;
@@ -666,7 +677,7 @@ function renderTop8() {
       ${r === 2 ? `<div class="bk-fin">${FINAL_FMTS.map((f, i) => { const x = sl.ms[i]; const w = x?.winner != null ? byUid.get(x.winner) : null;
         return `<span class="fmt ${f}" title="Match ${i + 1}: ${FORMATS[f]}">${FORMATS[f]}${w ? ` · ${esc(w.name.split(' ')[0])}` : x ? ' · live' : ''}</span>`; }).join('')}</div>` : ''}</div>`;
   };
-  $('#top8').innerHTML = `${note}
+  $('#top8').innerHTML = `${note}${!B.started ? `<p class="proj-flag">Projected from current standings, not real pairings. ${projBtn()}</p>` : ''}
     <div class="bk">${B.rounds.map((rd, r) => `<div class="bk-col"><h3 class="sec">${T8_NAMES[r]}</h3><div class="bk-ms">${rd.map((sl, i) => box(sl, r, i)).join('')}</div></div>`).join('')}</div>
     ${B.champion ? `<p class="bk-champ">🏆 ${avatar(B.champion)} <b>${esc(B.champion.name)}</b> is the 2026 World Champion</p>` : ''}
     <p class="empty" style="padding:10px 0 0">The final is three best-of-3 matches (Super Sealed, Core, Infinity); first to two wins. Click a match to compare both players' decks side by side.</p>`;
@@ -856,6 +867,14 @@ function renderFinals() {
   const B = bracket(), fin = B.final;
   let [a, b] = fin.players;
   const set = !!(a && b);
+  if (!set && !showProj) {
+    const through = fin.players.find(Boolean);
+    $('#finals').innerHTML = `<div class="card pad">
+      <h2 class="fin-title">World Championship final</h2>
+      <p>The final is three best-of-3 matches (Super Sealed, Core, Infinity); first to two wins. Both decklists for each match will appear here once the finalists are known${through ? `. <b>${esc(through.name)}</b> is through to the final` : ''}.</p>
+      <p>${projBtn('final')} <small style="color:var(--muted)">See the likeliest final from ${B.started ? 'the higher seeds still in' : 'the current standings'}.</small></p></div>`;
+    return;
+  }
   if (!set) [a, b] = fin.feeds.map(B.favourite);
   if (!a || !b) { $('#finals').innerHTML = '<p class="empty">The finalists aren\'t known yet.</p>'; return; }
   const decided = fin.ms.filter(x => x.winner != null).length;
@@ -876,6 +895,7 @@ function renderFinals() {
       <h2 class="fin-title">World Championship final</h2>
       <span class="fin-status${set ? ' set' : ''}">${status}</span>
       <span class="spacer"></span>
+      ${set ? '' : projBtn('final')}
       <button class="btn" data-h2h="${esc(a.id)}|${esc(b.id)}|${f}">Open in Head to head</button>
       ${viewBtns()}
     </div>
@@ -931,6 +951,7 @@ document.addEventListener('click', ev => {
   }
   if (t.dataset.hfmt) return go({ hfmt: t.dataset.hfmt });
   if (t.dataset.ffmt) return go({ ffmt: t.dataset.ffmt });
+  if (t.dataset.proj != null) { showProj = !!t.dataset.proj; try { localStorage.setItem('worlds-proj', showProj ? '1' : ''); } catch (e) {} return render(); }
   if (t.dataset.mx) { mxMode = t.dataset.mx; try { localStorage.setItem('worlds-mx', mxMode); } catch (e) {} return renderMeta(); }
   if (t.dataset.view) { try { localStorage.setItem('worlds-view', t.dataset.view); } catch (e) {} return go({ view: t.dataset.view }); }
   if (t.dataset.copy) {
