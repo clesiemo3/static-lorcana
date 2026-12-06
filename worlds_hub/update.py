@@ -117,9 +117,16 @@ def card_info(c: dict) -> dict:
     }
 
 
+# Phases 0-2 are Swiss (Super Sealed, Core, Infinity); later phases are the top 8.
+SWISS_PHASES = 3
+
+
 def fetch_rounds(client: Client, event: dict, log) -> tuple[list, list, dict, dict | None]:
-    """Return (phases, matches, standings by user id from the latest round with
-    standings, and which round that was as {phase, round, id})."""
+    """Return (phases, matches, standings by user id from the latest Swiss round
+    with standings, and which round that was as {phase, round, id}).
+
+    Standings stop at the end of Swiss: the top 8 bracket is seeded from them and
+    stays fixed, so later (top 8) standings must not reorder it."""
     phases, matches, latest, latest_at = [], [], None, None
     for i, ph in enumerate(sorted(event.get("tournament_phases", []), key=lambda p: p["order_in_phases"])):
         fmt = PHASE_FORMATS[i] if i < len(PHASE_FORMATS) else None
@@ -144,7 +151,7 @@ def fetch_rounds(client: Client, event: dict, log) -> tuple[list, list, dict, di
                     "id_draw": bool(m.get("match_is_intentional_draw")),
                     "double_loss": bool(m.get("match_is_loss")),
                 })
-            if rd.get("standings_status") == "GENERATED":
+            if rd.get("standings_status") == "GENERATED" and i < SWISS_PHASES:
                 latest = rd
                 latest_at = {"phase": i, "round": rd.get("round_number"), "id": rd["id"]}
         phases.append({"name": ph.get("phase_name"), "format": fmt, "type": ph.get("round_type"),

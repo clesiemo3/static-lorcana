@@ -448,7 +448,8 @@ for (const p of players) {
 // match results instead until the next standings arrive.
 const SR = D.standings_round;
 const done = m => m.winner != null || m.bye || m.id_draw || m.double_loss || m.status === 'COMPLETE';
-const newerResults = !!SR && D.matches.some(m => done(m) && (m.phase > SR.phase || (m.phase === SR.phase && m.round > SR.round)));
+// Standings are Swiss only, so top 8 results never make them out of date.
+const newerResults = !!SR && D.matches.some(m => done(m) && m.phase < 3 && (m.phase > SR.phase || (m.phase === SR.phase && m.round > SR.round)));
 const officialRanks = Object.keys(D.standings).length > 0 && !!SR && !newerResults;
 const ranked = [...players].sort((a, b) => officialRanks
   ? (a.st?.rank ?? 1e9) - (b.st?.rank ?? 1e9)
@@ -619,9 +620,13 @@ const typeKey = c => (c.subtypes || []).includes('Song') ? 'Song' : (TYPE_ORDER.
 // show who would play if Swiss ended now.
 const SLOT_SEEDS = [1, 8, 4, 5, 3, 6, 2, 7];
 function bracket() {
-  // Once top 8 starts, the seeds are the players in it, in Swiss standings order.
+  // Once top 8 starts, the seeds are the players in it, in final Swiss standings
+  // order. Seeds and bracket positions are fixed from then on: no reseeding.
   const inTop8 = new Set(t8Matches.filter(m => m.stage === 0).flatMap(m => m.players));
-  const seeds = inTop8.size ? ranked.filter(p => inTop8.has(p.user_id)) : ranked.slice(0, 8);
+  const swissRank = p => p.st?.rank ?? 1e9;
+  const seeds = inTop8.size
+    ? ranked.filter(p => inTop8.has(p.user_id)).sort((a, b) => swissRank(a) - swissRank(b))
+    : ranked.slice(0, 8);
   const seedOf = new Map(seeds.map((p, i) => [p.user_id, i + 1]));
   const seeded = new Map([...seedOf].map(([uid, sd]) => [sd, byUid.get(uid)]));
   const bySeed = (a, b) => (a && seedOf.get(a.user_id) || 99) - (b && seedOf.get(b.user_id) || 99);
