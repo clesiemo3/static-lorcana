@@ -196,11 +196,50 @@ table.mx td .pct { display: block; font-size: .68rem; color: var(--muted); font-
 .chip img, .chip .avatar { width: 24px; height: 24px; font-size: .6rem; }
 .chip:hover { border-color: var(--accent); }
 /* top 8 */
-.bracket { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-.bm { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-.bm .bp { display: flex; justify-content: space-between; gap: 8px; padding: 7px 10px; cursor: pointer; }
-.bm .bp + .bp { border-top: 1px solid var(--border); }
-.bm .bp.won { font-weight: 700; background: color-mix(in srgb, var(--win) 10%, transparent); }
+.bk { display: grid; grid-template-columns: repeat(3, minmax(250px, 1fr)); gap: 22px; overflow-x: auto; padding-bottom: 4px; }
+.bk-col { display: flex; flex-direction: column; }
+.bk-col h3.sec { margin-top: 4px; }
+.bk-ms { flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: 14px; }
+.bk-m { position: relative; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); overflow: hidden; cursor: pointer; transition: border-color .15s; }
+.bk-m:hover { border-color: var(--accent); }
+.bk-m.open { cursor: default; }
+.bk-m.open:hover { border-color: var(--border); }
+.bk-p { display: grid; grid-template-columns: 22px 40px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 8px 10px; }
+.bk-p + .bk-p { border-top: 1px solid var(--border); }
+.bk-p .seed { font-weight: 700; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+.bk-p .avatar { width: 40px; height: 40px; font-size: .8rem; }
+.bk-p.tbd .avatar { background: var(--surface-2); border: 1px dashed var(--border); }
+.bk-p .who { min-width: 0; display: flex; flex-direction: column; }
+.bk-p .who b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bk-p .who small { color: var(--muted); font-size: .78rem; display: flex; align-items: center; gap: 4px; white-space: nowrap; overflow: hidden; }
+.bk-p .who small .inks { display: inline-flex; flex: none; }
+.bk-p .sc { font-weight: 700; font-size: 1.1rem; font-variant-numeric: tabular-nums; min-width: 1ch; }
+.bk-p.won { background: color-mix(in srgb, var(--win) 12%, transparent); }
+.bk-p.won .sc { color: var(--win); }
+.bk-p.lost { opacity: .55; }
+.bk-p.tbd b { color: var(--muted); font-weight: 500; font-style: italic; }
+.bk-live { position: absolute; top: 6px; right: 8px; font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: var(--loss); font-weight: 700; }
+.bk-champ { display: flex; align-items: center; gap: 10px; justify-content: center; font-size: 1.15rem; margin: 22px 0 0; }
+.bk-champ .avatar { width: 48px; height: 48px; }
+@media (max-width: 820px) { .bk { grid-template-columns: minmax(0, 1fr); } }
+/* matchup notes (head to head, finals) */
+.h2h-notes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-bottom: 14px; }
+.h2h-notes .note { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; box-shadow: var(--shadow); min-width: 0; }
+.h2h-notes .note.mid { text-align: center; background: var(--accent-soft); }
+.h2h-notes .nl { font-size: .78rem; color: var(--muted); display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.h2h-notes .mid .nl { justify-content: center; }
+.h2h-notes .big { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.3; }
+.h2h-notes .big small { font-size: .9rem; color: var(--muted); font-weight: 600; }
+.h2h-notes .sm { font-size: .8rem; color: var(--muted); }
+@media (max-width: 900px) { .h2h-notes { grid-template-columns: minmax(0, 1fr); } }
+.fin-steps { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 14px; }
+.fin-step small { color: var(--muted); font-weight: 500; margin-right: 2px; }
+.fin-step em { font-style: normal; color: var(--win); font-weight: 700; margin-left: 4px; }
+.bk-fin { display: flex; gap: 4px; flex-wrap: wrap; padding: 6px 10px; border-top: 1px solid var(--border); }
+.bk-fin .fmt { font-size: .68rem; }
+.fin-title { font-family: Cinzel, Georgia, serif; margin: 0; font-size: 1.2rem; }
+.fin-status { color: var(--muted); font-size: .88rem; }
+.fin-status.set { color: var(--win); font-weight: 600; }
 /* lightbox */
 dialog#lb { border: 0; padding: 0; background: transparent; max-width: min(860px, 94vw); width: 100%; color: var(--text); }
 dialog#lb::backdrop { background: rgba(8,5,15,.72); }
@@ -260,6 +299,7 @@ footer { margin-top: 36px; color: var(--muted); font-size: .82rem; }
     <button class="tab" role="tab" data-tab="top8">Top 8</button>
     <button class="tab" role="tab" data-tab="meta">Meta</button>
     <button class="tab" role="tab" data-tab="h2h">Head to head</button>
+    <button class="tab" role="tab" data-tab="finals">Finals</button>
     <button class="watch" id="watch" aria-pressed="false" hidden>▶ Watch live</button>
   </div>
 
@@ -273,6 +313,7 @@ footer { margin-top: 36px; color: var(--muted); font-size: .82rem; }
   <section id="view-top8" hidden><div class="card pad" id="top8"></div></section>
   <section id="view-meta" hidden><div id="meta"></div></section>
   <section id="view-h2h" hidden><div id="h2h"></div></section>
+  <section id="view-finals" hidden><div id="finals"></div></section>
 
   <footer>
     Standings, matches and decklists from Ravensburger Play Hub
@@ -340,6 +381,20 @@ for (const p of players) {
 const archKey = (p, f) => (p.inks[f].join('/') || 'Unknown') + (p.arch[f] ? ':' + p.arch[f] : '');
 const inkDots = (inks, lg) => `<span class="inks" title="${esc(inks.join(' / '))}">${inks.map(i => `<span class="ink ${i}${lg ? ' lg' : ''}"></span>`).join('')}</span>`;
 
+// ---- top 8 stages ---------------------------------------------------------
+// Top 8 is quarterfinals, semifinals, then a final of three best-of-3 matches:
+// Super Sealed, Core, Infinity. Play Hub may put the final in the top 8 phase
+// or a phase of its own, so stages go by round order, and each final match
+// takes its format from its position.
+const FINAL_FMTS = ['sealed', 'core', 'infinity'];
+const T8_NAMES = ['Quarterfinals', 'Semifinals', 'Finals'];
+const t8Matches = D.matches.filter(m => m.phase >= 3).sort((a, b) => a.phase - b.phase || a.round - b.round);
+const t8Rounds = [...new Set(t8Matches.map(m => m.round_id))];
+for (const m of t8Matches) m.stage = Math.min(t8Rounds.indexOf(m.round_id), 2);
+const finalMatches = t8Matches.filter(m => m.stage === 2);
+if (finalMatches.length > 1) finalMatches.forEach((m, i) => { m.format = FINAL_FMTS[i] || m.format; m.finalNo = i + 1; });
+const stageName = x => x.stage === 2 ? (x.finalNo ? `Final ${x.finalNo}` : 'Final') : x.stage === 1 ? 'Semifinal' : 'Quarterfinal';
+
 // ---- matches → per-player results ---------------------------------------
 const results = new Map(players.map(p => [p.user_id, []]));
 for (const m of D.matches) {
@@ -364,7 +419,7 @@ for (const p of players) {
   p.results = rs;
   p.swiss = recOf(rs.filter(x => x.phase < 3));
   p.byFmt = Object.fromEntries(FMT_KEYS.map(f => [f, recOf(rs.filter(x => x.format === f && x.phase < 3))]));
-  p.top8 = rs.some(x => x.phase === 3);
+  p.top8 = rs.some(x => x.phase >= 3);
   const s = D.standings[String(p.user_id)];
   p.st = s || null;
   p.record = recStr(p.swiss);
@@ -391,7 +446,7 @@ ranked.forEach(p => {
 const swissPhases = D.phases.slice(0, 3);
 const plannedSwiss = swissPhases.reduce((a, p) => a + (p.planned_rounds || 0), 0) || 11;
 const playedRounds = new Set(D.matches.filter(m => m.phase < 3).map(m => m.round_id)).size;
-const top8Started = D.matches.some(m => m.phase === 3);
+const top8Started = t8Matches.length > 0;
 const curFmt = (() => { const last = D.matches[D.matches.length - 1]; return last ? last.format : null; })();
 const live = D.event.status === 'inProgress' || D.event.status === 'in_progress' || (D.matches.length && D.event.status !== 'complete');
 $('#livedot').classList.toggle('live', !!live);
@@ -406,26 +461,34 @@ $('#updated').textContent = `Updated ${upd.toLocaleString(undefined, { dateStyle
 // ---- state & routing --------------------------------------------------------
 let mxMode = 'matches';
 try { mxMode = localStorage.getItem('worlds-mx') || 'matches'; } catch (e) {}
-const state = { tab: 'standings', player: null, deck: 'core', view: 'visual', q: '', a: null, b: null, hfmt: null };
+const TABS = ['standings', 'top8', 'meta', 'h2h', 'finals'];
+const state = { tab: 'standings', player: null, deck: 'core', view: 'visual', q: '', a: null, b: null, hfmt: null, ffmt: null };
 function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
-  state.tab = ['standings', 'top8', 'meta', 'h2h'].includes(h.get('tab')) ? h.get('tab') : 'standings';
+  state.tab = TABS.includes(h.get('tab')) ? h.get('tab') : 'standings';
   if (byId.has(h.get('a'))) state.a = h.get('a');
   if (byId.has(h.get('b'))) state.b = h.get('b');
-  if (FMT_KEYS.includes(h.get('fmt'))) state.hfmt = h.get('fmt');
+  const fmt = FMT_KEYS.includes(h.get('fmt')) ? h.get('fmt') : null;
+  if (state.tab === 'finals') state.ffmt = fmt; // none: the next match to be played
+  else if (fmt) state.hfmt = fmt;
   state.player = byId.has(h.get('player')) ? h.get('player') : (state.player || ranked[0]?.id);
   state.deck = FMT_KEYS.includes(h.get('deck')) ? h.get('deck') : state.deck;
 }
-function writeHash() {
+// push = true adds a history entry, so the browser's Back button returns to the
+// previous tab, player or matchup instead of leaving the page.
+function writeHash(push = false) {
   const h = new URLSearchParams();
   if (state.tab !== 'standings') h.set('tab', state.tab);
   if (state.player) h.set('player', state.player);
   if (state.deck !== 'core') h.set('deck', state.deck);
   if (state.tab === 'h2h') { h.set('a', state.a); h.set('b', state.b); h.set('fmt', state.hfmt); }
-  history.replaceState(null, '', '#' + h.toString());
+  if (state.tab === 'finals' && state.ffmt) h.set('fmt', state.ffmt);
+  const next = '#' + h.toString();
+  if (next === location.hash) return;
+  if (push) history.pushState(null, '', next); else history.replaceState(null, '', next);
 }
 try { state.view = localStorage.getItem('worlds-view') || 'visual'; } catch (e) {}
-function go(patch) { Object.assign(state, patch); writeHash(); render(); }
+function go(patch) { Object.assign(state, patch); writeHash(true); render(); }
 
 // ---- rendering --------------------------------------------------------------
 const avatar = (p, cls = 'avatar') => p.photo
@@ -460,7 +523,7 @@ function renderPlayer() {
   const rounds = p.results.length ? `<table>
       <thead><tr><th>Rd</th><th>Format</th><th>Opponent</th><th class="num">Result</th><th></th></tr></thead>
       <tbody>${p.results.map(x => `<tr>
-        <td>${x.phase === 3 ? 'T8' : x.round}</td>
+        <td>${x.phase >= 3 ? (x.stage === 2 ? 'F' : x.stage === 1 ? 'SF' : 'QF') : x.round}</td>
         <td><span class="fmt ${x.format}">${FORMATS[x.format] || ''}</span></td>
         <td>${oppCell(x)}</td>
         <td class="num"><span class="res ${x.r}">${x.r === 'P' ? '…' : x.r}</span>${x.g && x.g[0] != null && !x.bye && x.r !== 'P' ? ` <small>${x.g[0]}-${x.g[1]}</small>` : ''}</td>
@@ -526,26 +589,94 @@ function renderDeck(deck, fmt, opt = {}) {
 }
 const typeKey = c => (c.subtypes || []).includes('Song') ? 'Song' : (TYPE_ORDER.includes(c.type) ? c.type : 'Character');
 
-function renderTop8() {
-  const ms = D.matches.filter(m => m.phase === 3);
-  if (!ms.length) {
-    const cut = ranked.slice(0, 8);
-    $('#top8').innerHTML = `<p class="empty">The top 8 (Core Constructed, single elimination) is played Saturday after 11 Swiss rounds${playedRounds ? `; ${plannedSwiss - playedRounds} Swiss round${plannedSwiss - playedRounds === 1 ? '' : 's'} to go` : ''}.</p>
-      ${playedRounds ? `<h3 class="sec">Current top 8</h3><div class="chips">${cut.map(p => `<button class="chip" data-player="${esc(p.id)}">${avatar(p)} ${p.rank}. ${esc(p.name)} · ${p.record}</button>`).join('')}</div>` : ''}`;
-    return;
+// ---- top 8 bracket ------------------------------------------------------------
+// Seeds come from the Swiss standings: 1v8, 4v5, 2v7, 3v6, then winners meet.
+// Real top 8 matches fill the slots as they're reported; until then the slots
+// show who would play if Swiss ended now.
+const SLOT_SEEDS = [1, 8, 4, 5, 2, 7, 3, 6];
+function bracket() {
+  // Once top 8 starts, the seeds are the players in it, in Swiss standings order.
+  const inTop8 = new Set(t8Matches.filter(m => m.stage === 0).flatMap(m => m.players));
+  const seeds = inTop8.size ? ranked.filter(p => inTop8.has(p.user_id)) : ranked.slice(0, 8);
+  const seedOf = new Map(seeds.map((p, i) => [p.user_id, i + 1]));
+  const seeded = new Map([...seedOf].map(([uid, sd]) => [sd, byUid.get(uid)]));
+  const bySeed = (a, b) => (a && seedOf.get(a.user_id) || 99) - (b && seedOf.get(b.user_id) || 99);
+  const used = new Set();
+  // A slot's matches: one for QF/SF; up to three for the final (first to 2 match wins).
+  const fill = (stage, want) => {
+    const first = t8Matches.find(x => x.stage === stage && !used.has(x) && want.some(p => p && x.players.includes(p.user_id)));
+    const ms = !first ? [] : stage === 2 ? t8Matches.filter(x => x.stage === 2 && x.players.every(u => first.players.includes(u))) : [first];
+    ms.forEach(x => used.add(x));
+    const ps = first ? first.players.map(uid => byUid.get(uid)).filter(Boolean) : [...want];
+    ps.sort(bySeed);
+    const sl = { players: [ps[0] || null, ps[1] || null], ms, m: first || null, wins: new Map() };
+    for (const x of ms) if (x.winner != null) sl.wins.set(x.winner, (sl.wins.get(x.winner) || 0) + 1);
+    const need = ms.length > 1 ? 2 : 1;
+    const w = [...sl.wins].find(([, n]) => n >= need);
+    sl.winner = w ? byUid.get(w[0]) : null;
+    sl.live = ms.length > 0 && !sl.winner;
+    return sl;
+  };
+  // Quarterfinals: the real matches if paired, placed by their better seed's
+  // bracket position (so pairings that don't follow 1v8, 4v5… still fit).
+  const qfs = t8Matches.filter(m => m.stage === 0);
+  const qfWant = qfs.length
+    ? [...qfs].sort((x, y) => Math.min(...x.players.map(u => SLOT_SEEDS.indexOf(seedOf.get(u))))
+        - Math.min(...y.players.map(u => SLOT_SEEDS.indexOf(seedOf.get(u))))).map(m => m.players.map(u => byUid.get(u)))
+    : [0, 1, 2, 3].map(i => [seeded.get(SLOT_SEEDS[2 * i]), seeded.get(SLOT_SEEDS[2 * i + 1])]);
+  const rounds = [[0, 1, 2, 3].map(i => fill(0, qfWant[i] || [null, null]))];
+  for (let r = 1; r < 3; r++) {
+    const prev = rounds[r - 1];
+    rounds.push([0, 1, 2, 3].slice(0, prev.length / 2).map(i => {
+      const sl = fill(r, [prev[2 * i].winner, prev[2 * i + 1].winner]);
+      sl.feeds = [prev[2 * i], prev[2 * i + 1]];
+      return sl;
+    }));
   }
-  const rounds = [...new Set(ms.map(m => m.round_id))];
-  const names = ['Quarterfinals', 'Semifinals', 'Finals'];
-  $('#top8').innerHTML = rounds.map((rid, i) => `<h3 class="sec">${names[i] || 'Round ' + (i + 1)}</h3><div class="bracket">
-    ${ms.filter(m => m.round_id === rid).map(m => `<div class="bm">${m.players.map(uid => {
-      const p = byUid.get(uid); if (!p) return '';
-      return `<div class="bp ${m.winner === uid ? 'won' : ''}" data-player="${esc(p.id)}"><span>${p.rank ? `<span class="rank">${p.rank}</span> ` : ''}${esc(p.name)} ${inkDots(p.inks.core)}</span><span>${m.winner === uid ? (m.games?.[0] ?? '') : (m.winner != null ? (m.games?.[1] ?? '') : '')}</span></div>`;
-    }).join('')}</div>`).join('')}</div>`).join('');
+  // Winner if known, else the better seed among the players (or each feeder's favourite).
+  const favourite = sl => sl.winner || sl.players.map((p, i) => p || (sl.feeds && favourite(sl.feeds[i]))).filter(Boolean).sort(bySeed)[0] || null;
+  const final = rounds[2][0];
+  return { rounds, seedOf, started: t8Matches.length > 0, final, champion: final.winner, favourite };
+}
+
+function renderTop8() {
+  const B = bracket();
+  const left = plannedSwiss - playedRounds;
+  const note = B.started ? ''
+    : `<p class="empty">The top 8 (Core Constructed, single elimination) is played after ${plannedSwiss} Swiss rounds${left > 0 ? `; ${left} Swiss round${left === 1 ? '' : 's'} to go` : ''}. Until it starts, the bracket shows who would make it from the current standings.</p>`;
+  if (!playedRounds) { $('#top8').innerHTML = note; return; }
+  const prow = (p, sl, label) => {
+    if (!p) return `<div class="bk-p tbd"><span class="seed"></span><span class="avatar"></span><span class="who"><b>${esc(label)}</b></span><span class="sc"></span></div>`;
+    const m = sl.m, won = sl.winner === p, lost = !!sl.winner && !won;
+    // QF/SF: games won. Final: matches won out of the three.
+    const g = sl.ms.length > 1 ? (sl.wins.get(p.user_id) || 0)
+      : m && m.winner != null ? (m.winner === p.user_id ? m.games?.[0] : m.games?.[1]) : '';
+    return `<div class="bk-p ${won ? 'won' : ''} ${lost ? 'lost' : ''}">
+      <span class="seed">${B.seedOf.get(p.user_id) ?? ''}</span>${avatar(p)}
+      <span class="who"><b>${esc(p.name)}</b><small>${inkDots(p.inks.core)} ${esc(p.arch.core || '')}${p.arch.core ? ' · ' : ''}${p.record}</small></span>
+      <span class="sc">${g ?? ''}</span></div>`;
+  };
+  const box = (sl, r, i) => {
+    const [a, b] = sl.players;
+    const lbl = k => sl.feeds ? `Winner of ${T8_NAMES[r - 1].replace(/s$/, '')} ${2 * i + k + 1}` : 'TBD';
+    const live = sl.live;
+    return `<div class="bk-m${a && b ? '' : ' open'}"${a && b ? ` data-h2h="${esc(a.id)}|${esc(b.id)}|core" title="Head to head: ${esc(a.name)} vs ${esc(b.name)}"` : ''}>
+      ${prow(a, sl, lbl(0))}${prow(b, sl, lbl(1))}
+      ${live ? '<span class="bk-live">Playing now</span>' : ''}
+      ${r === 2 ? `<div class="bk-fin">${FINAL_FMTS.map((f, i) => { const x = sl.ms[i]; const w = x?.winner != null ? byUid.get(x.winner) : null;
+        return `<span class="fmt ${f}" title="Match ${i + 1}: ${FORMATS[f]}">${FORMATS[f]}${w ? ` · ${esc(w.name.split(' ')[0])}` : x ? ' · live' : ''}</span>`; }).join('')}</div>` : ''}</div>`;
+  };
+  $('#top8').innerHTML = `${note}
+    <div class="bk">${B.rounds.map((rd, r) => `<div class="bk-col"><h3 class="sec">${T8_NAMES[r]}</h3><div class="bk-ms">${rd.map((sl, i) => box(sl, r, i)).join('')}</div></div>`).join('')}</div>
+    ${B.champion ? `<p class="bk-champ">🏆 ${avatar(B.champion)} <b>${esc(B.champion.name)}</b> is the 2026 World Champion</p>` : ''}
+    <p class="empty" style="padding:10px 0 0">The final is three best-of-3 matches (Super Sealed, Core, Infinity); first to two wins. Click a match to compare both players' decks side by side.</p>`;
 }
 
 // Matchup matrix: each row archetype's record against each column archetype,
 // in matches or in games. Swiss and top 8; byes and unfinished matches skipped.
-function matrix(f) {
+const MX = {};
+function archMatrix(f) {
+  if (MX[f]) return MX[f];
   const groups = {};
   for (const p of players) { const k = archKey(p, f); (groups[k] ||= { k, inks: p.inks[f], arch: p.arch[f], n: 0 }).n++; }
   const keys = Object.values(groups).sort((a, b) => b.n - a.n).map(g => g.k);
@@ -560,6 +691,10 @@ function matrix(f) {
       if (Number.isFinite(x.g?.[0]) && Number.isFinite(x.g?.[1])) { o.gW += x.g[0]; o.gL += x.g[1]; }
     }
   }
+  return MX[f] = { groups, keys, cell };
+}
+function matrix(f) {
+  const { groups, keys, cell } = archMatrix(f);
   const games = mxMode === 'games';
   const fmtCell = (o, label) => {
     const w = games ? o.gW : o.W, l = games ? o.gL : o.L, d = games ? 0 : o.D;
@@ -630,19 +765,45 @@ function renderMeta() {
 }
 
 // ---- head to head -----------------------------------------------------------------
-function renderH2H() {
-  // Defaults: the selected player against their latest opponent, in the format being played now.
-  state.a ||= state.player || ranked[0]?.id;
-  if (!state.b || state.b === state.a) {
-    const last = [...(byId.get(state.a)?.results || [])].reverse().find(x => byUid.get(x.opp));
-    state.b = last ? byUid.get(last.opp).id : ranked.find(p => p.id !== state.a)?.id;
+const pctStr = (w, l, d = 0) => w + l + d ? Math.round((w + d / 2) / (w + l + d) * 100) + '%' : '–';
+const archName = (p, f) => p.arch[f] || p.inks[f].join(' / ') || 'Unknown deck';
+// A player's results on one deck (all of that format's rounds, top 8 included; byes left out).
+function deckPerf(p, f, vsKey) {
+  const rs = p.results.filter(x => x.format === f && !x.bye && ['W', 'L', 'D'].includes(x.r));
+  const o = { W: 0, L: 0, D: 0, gW: 0, gL: 0, vs: { W: 0, L: 0, D: 0 } };
+  for (const x of rs) {
+    o[x.r]++;
+    if (Number.isFinite(x.g?.[0]) && Number.isFinite(x.g?.[1])) { o.gW += x.g[0]; o.gL += x.g[1]; }
+    const opp = byUid.get(x.opp);
+    if (opp && archKey(opp, f) === vsKey && opp.user_id !== p.user_id) o.vs[x.r]++;
   }
-  state.hfmt ||= curFmt || state.deck || 'core';
-  const A = byId.get(state.a), B = byId.get(state.b), f = state.hfmt;
-  const opts = sel => ranked.map(p => `<option value="${esc(p.id)}"${p.id === sel ? ' selected' : ''}>${p.rank ? p.rank + '. ' : ''}${esc(p.name)}</option>`).join('');
+  return o;
+}
+function h2hNotes(A, B, f) {
+  const ka = archKey(A, f), kb = archKey(B, f);
+  const side = (P, Q) => {
+    const o = deckPerf(P, f, archKey(Q, f)), vsN = o.vs.W + o.vs.L + o.vs.D;
+    return `<div class="note">
+      <div class="nl">${esc(P.name)} on ${inkDots(P.inks[f])} ${esc(archName(P, f))}</div>
+      <div class="big">${recStr(o)} <small>${pctStr(o.W, o.L, o.D)}</small></div>
+      <div class="sm">Games ${o.gW}-${o.gL} (${pctStr(o.gW, o.gL)})${vsN ? ` · vs ${esc(archName(Q, f))}: ${recStr(o.vs)}` : ''}</div></div>`;
+  };
+  let mid;
+  if (ka === kb) mid = `<div class="nl">Archetype matchup</div><div class="big">Mirror</div><div class="sm">Both on ${esc(archName(A, f))}</div>`;
+  else {
+    const c = archMatrix(f).cell[ka]?.[kb];
+    mid = c ? `<div class="nl">${esc(archName(A, f))} vs ${esc(archName(B, f))}</div>
+      <div class="big">${recStr(c)} <small>${pctStr(c.W, c.L, c.D)}</small></div>
+      <div class="sm">Games ${c.gW}-${c.gL} (${pctStr(c.gW, c.gL)}) · all Worlds ${FORMATS[f]} matches</div>`
+      : `<div class="nl">${esc(archName(A, f))} vs ${esc(archName(B, f))}</div><div class="big">–</div><div class="sm">These archetypes haven't met at Worlds yet</div>`;
+  }
+  return `<div class="h2h-notes">${side(A, B)}<div class="note mid">${mid}</div>${side(B, A)}</div>`;
+}
+// Meetings line, matchup notes and both decks side by side.
+function h2hBody(A, B, f) {
   const meets = A.results.filter(x => x.opp === B.user_id);
   const meetTxt = meets.map(x => {
-    const rd = x.phase === 3 ? 'Top 8' : `Round ${x.round}`;
+    const rd = x.phase >= 3 ? stageName(x) : `Round ${x.round}`;
     const res = x.r === 'P' ? 'in progress' : x.r === 'D' ? 'draw' : `${esc((x.r === 'W' ? A : B).name)} won${x.g?.[0] != null ? ` ${Math.max(...x.g)}-${Math.min(...x.g)}` : ''}`;
     return `<b>${rd}</b> (${FORMATS[x.format] || ''}): ${res}`;
   }).join(' · ');
@@ -655,6 +816,24 @@ function renderH2H() {
       <div class="meta">${P.rank ? `#${P.rank} · ` : ''}${P.record} overall · ${FORMATS[f]} ${recStr(P.byFmt[f])} ${inkDots(P.inks[f], true)}${P.arch[f] ? ` ${esc(P.arch[f])}` : ''}</div>
     </div></div>
     ${d ? renderDeck(d, f, { pid: P.id, noView: true, shared }) : '<p class="empty">No decklist submitted.</p>'}</div>`;
+  return `${meetTxt ? `<p class="h2h-meet">${meetTxt}</p>` : ''}
+    ${h2hNotes(A, B, f)}
+    ${shared.size ? `<p class="h2h-meet">${shared.size} card${shared.size === 1 ? '' : 's'} in common${state.view === 'list' ? ' (bold)' : ''}.</p>` : ''}
+    <div class="h2h">${side(A, dA)}${side(B, dB)}</div>`;
+}
+const viewBtns = () => `<button class="btn" data-view="visual" aria-pressed="${state.view === 'visual'}">Cards</button>
+      <button class="btn" data-view="list" aria-pressed="${state.view === 'list'}">List</button>`;
+
+function renderH2H() {
+  // Defaults: the selected player against their latest opponent, in the format being played now.
+  state.a ||= state.player || ranked[0]?.id;
+  if (!state.b || state.b === state.a) {
+    const last = [...(byId.get(state.a)?.results || [])].reverse().find(x => byUid.get(x.opp));
+    state.b = last ? byUid.get(last.opp).id : ranked.find(p => p.id !== state.a)?.id;
+  }
+  state.hfmt ||= curFmt || state.deck || 'core';
+  const A = byId.get(state.a), B = byId.get(state.b), f = state.hfmt;
+  const opts = sel => ranked.map(p => `<option value="${esc(p.id)}"${p.id === sel ? ' selected' : ''}>${p.rank ? p.rank + '. ' : ''}${esc(p.name)}</option>`).join('');
   $('#h2h').innerHTML = `
     <div class="card h2h-bar">
       <select id="h2h-a" aria-label="Left player">${opts(state.a)}</select>
@@ -662,15 +841,46 @@ function renderH2H() {
       <select id="h2h-b" aria-label="Right player">${opts(state.b)}</select>
       <span class="spacer"></span>
       ${FMT_KEYS.map(k => `<button class="pill" data-hfmt="${k}" aria-pressed="${k === f}">${FORMATS[k]}</button>`).join('')}
-      <button class="btn" data-view="visual" aria-pressed="${state.view === 'visual'}">Cards</button>
-      <button class="btn" data-view="list" aria-pressed="${state.view === 'list'}">List</button>
+      ${viewBtns()}
     </div>
-    ${meetTxt ? `<p class="h2h-meet">${meetTxt}</p>` : ''}
-    ${shared.size ? `<p class="h2h-meet">${shared.size} card${shared.size === 1 ? '' : 's'} in common${state.view === 'list' ? ' (bold)' : ''}.</p>` : ''}
-    <div class="h2h">${side(A, dA)}${side(B, dB)}</div>`;
+    ${h2hBody(A, B, f)}`;
   $('#h2h-a').onchange = e => go({ a: e.target.value });
   $('#h2h-b').onchange = e => go({ b: e.target.value });
   $('#h2h-swap').onclick = () => go({ a: state.b, b: state.a });
+}
+
+// The final: the real pairing once both semifinals are in, otherwise the
+// likeliest one (higher seeds, or the top two if top 8 hasn't started).
+// Three matches, one per format; the switcher opens on the next one to play.
+function renderFinals() {
+  const B = bracket(), fin = B.final;
+  let [a, b] = fin.players;
+  const set = !!(a && b);
+  if (!set) [a, b] = fin.feeds.map(B.favourite);
+  if (!a || !b) { $('#finals').innerHTML = '<p class="empty">The finalists aren\'t known yet.</p>'; return; }
+  const decided = fin.ms.filter(x => x.winner != null).length;
+  const f = FINAL_FMTS.includes(state.ffmt) ? state.ffmt : FINAL_FMTS[Math.min(decided, 2)];
+  const status = B.champion ? `${esc(B.champion.name)} won the World Championship`
+    : fin.ms.length ? `Final underway · ${[a, b].map(p => `${esc(p.name.split(' ')[0])} ${fin.wins.get(p.user_id) || 0}`).join(' – ')}`
+    : set ? 'The final is set'
+    : fin.players.some(Boolean) ? `${esc(fin.players.find(Boolean).name)} is through; the other side shows the higher seed still in`
+    : B.started ? 'Not set yet: showing the higher seed from each semifinal'
+    : 'Not set yet: showing the top two seeds if Swiss ended now';
+  const step = (k, i) => {
+    const x = fin.ms[i], w = x?.winner != null ? byUid.get(x.winner) : null;
+    const res = w ? `${esc(w.name.split(' ')[0])} ${Math.max(...x.games)}-${Math.min(...x.games)}` : x ? 'playing' : '';
+    return `<button class="pill fin-step" data-ffmt="${k}" aria-pressed="${k === f}"><small>Match ${i + 1}</small> ${FORMATS[k]}${res ? ` <em>${res}</em>` : ''}</button>`;
+  };
+  $('#finals').innerHTML = `
+    <div class="card h2h-bar">
+      <h2 class="fin-title">World Championship final</h2>
+      <span class="fin-status${set ? ' set' : ''}">${status}</span>
+      <span class="spacer"></span>
+      <button class="btn" data-h2h="${esc(a.id)}|${esc(b.id)}|${f}">Open in Head to head</button>
+      ${viewBtns()}
+    </div>
+    <div class="fin-steps">${FINAL_FMTS.map(step).join('')}</div>
+    ${h2hBody(a, b, f)}`;
 }
 
 function render() {
@@ -679,10 +889,12 @@ function render() {
   $('#view-top8').hidden = state.tab !== 'top8';
   $('#view-meta').hidden = state.tab !== 'meta';
   $('#view-h2h').hidden = state.tab !== 'h2h';
+  $('#view-finals').hidden = state.tab !== 'finals';
   if (state.tab === 'standings') { renderStandings(); renderPlayer(); }
   if (state.tab === 'top8') renderTop8();
   if (state.tab === 'meta') renderMeta();
   if (state.tab === 'h2h') { renderH2H(); writeHash(); }
+  if (state.tab === 'finals') renderFinals();
 }
 
 // ---- lightbox -------------------------------------------------------------------
@@ -707,7 +919,7 @@ function openCard(key, fmt) {
 
 // ---- events -------------------------------------------------------------------------
 document.addEventListener('click', ev => {
-  const t = ev.target.closest('button, [data-player], [data-pair]');
+  const t = ev.target.closest('button, [data-h2h], [data-player], [data-pair]');
   if (!t) return;
   if (t.classList.contains('tab')) return go({ tab: t.dataset.tab });
   if (t.classList.contains('close')) return $('#lb').close();
@@ -718,6 +930,7 @@ document.addEventListener('click', ev => {
     return window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   if (t.dataset.hfmt) return go({ hfmt: t.dataset.hfmt });
+  if (t.dataset.ffmt) return go({ ffmt: t.dataset.ffmt });
   if (t.dataset.mx) { mxMode = t.dataset.mx; try { localStorage.setItem('worlds-mx', mxMode); } catch (e) {} return renderMeta(); }
   if (t.dataset.view) { try { localStorage.setItem('worlds-view', t.dataset.view); } catch (e) {} return go({ view: t.dataset.view }); }
   if (t.dataset.copy) {
@@ -752,7 +965,8 @@ document.addEventListener('keydown', ev => {
   if (n) { ev.preventDefault(); go({ player: n.id }); document.querySelector(`.row[data-player="${CSS.escape(n.id)}"]`)?.scrollIntoView({ block: 'nearest' }); }
 });
 let tt; function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 1600); }
-window.addEventListener('hashchange', () => { if ($('#lb').open) $('#lb').close(); readHash(); render(); });
+window.addEventListener('popstate', () => { if ($('#lb').open) $('#lb').close(); readHash(); render(); });
+window.addEventListener('hashchange', () => { readHash(); render(); });
 readHash(); render();
 
 // Collapse the player list to a photo column (desktop), remembered between visits.
