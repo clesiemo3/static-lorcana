@@ -37,7 +37,8 @@ DECK_EVENTS = {"sealed": 1298647, "core": 1294131, "infinity": 1294133}
 # rounds), Core Constructed (4 Swiss), Infinity (4 Swiss), Core top 8.
 PHASE_FORMATS = ["sealed", "core", "infinity", "core"]
 # Refresh window for --if-live (UTC): the event runs Dec 4–6 in Hawaii.
-WINDOW = ("2026-12-04T16:00:00+00:00", "2026-12-07T12:00:00+00:00")
+# Worlds is over and data.json is final, so the window has closed.
+WINDOW = ("2026-12-04T16:00:00+00:00", "2026-12-07T00:00:00+00:00")
 LORCANAJSON = "https://lorcanajson.org/files/current/en/allCards.json"
 
 
@@ -121,6 +122,28 @@ def card_info(c: dict) -> dict:
 SWISS_PHASES = 3
 
 
+# The final was three best-of-3 matches (Super Sealed, Core, Infinity), first to
+# two. Play Hub only recorded the Core match, so the Super Sealed one is added
+# here from the broadcast: Jacob Frank (30715) beat Wojciech Zlomek (30812) 2-1.
+FINAL_PHASE = 4
+MISSING_FINAL_MATCHES = [
+    {"round": 14, "round_id": None, "phase": FINAL_PHASE, "format": "sealed", "table": 1,
+     "status": "COMPLETE", "players": [30812, 30715], "winner": 30715, "games": [2, 1],
+     "draws": 0, "bye": False, "id_draw": False, "double_loss": False, "manual": True},
+]
+
+
+def add_missing_final_matches(matches: list) -> list:
+    """Put the final's unrecorded matches ahead of Play Hub's, in match order."""
+    finals = [m for m in matches if m["phase"] == FINAL_PHASE]
+    if len(finals) != 1:
+        return matches  # Play Hub has them all (or none yet); trust it
+    finals[0]["format"] = "core"
+    i = matches.index(finals[0])
+    extra = [dict(m, round_id=finals[0]["round_id"]) for m in MISSING_FINAL_MATCHES]
+    return matches[:i] + extra + matches[i:]
+
+
 def fetch_rounds(client: Client, event: dict, log) -> tuple[list, list, dict, dict | None]:
     """Return (phases, matches, standings by user id from the latest Swiss round
     with standings, and which round that was as {phase, round, id}).
@@ -188,6 +211,7 @@ def main() -> None:
     log(f"Main event {MAIN_EVENT}")
     event = client.event(MAIN_EVENT)
     phases, matches, standings, standings_at = fetch_rounds(client, event, log)
+    matches = add_missing_final_matches(matches)
 
     regs: dict[int, dict] = {}
     for fmt, ev_id in DECK_EVENTS.items():

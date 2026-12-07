@@ -52,6 +52,7 @@ a.btn { color: inherit; text-decoration: none; }
 @media (max-width: 980px) { .layout { grid-template-columns: minmax(0, 1fr); } }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
 .pad { padding: 16px; }
+.stand-note { margin: 0; padding: 6px 12px 8px; font-size: 12px; color: var(--muted); }
 .search { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; }
 .stand-head { display: flex; gap: 10px; align-items: center; padding: 12px 12px 8px; }
 .stand-list { max-height: calc(100vh - 210px); overflow-y: auto; padding: 0 6px 8px; }
@@ -63,7 +64,7 @@ a.btn { color: inherit; text-decoration: none; }
 @media (min-width: 981px) {
   .layout.rail { grid-template-columns: 72px minmax(0, 1fr); }
   .rail .stand-head { padding: 10px 0 6px; justify-content: center; }
-  .rail .search, .rail .who, .rail .rec { display: none; }
+  .rail .search, .rail .who, .rail .rec, .rail .stand-note { display: none; }
   .rail .stand-list { padding: 0 6px 8px; scrollbar-width: none; }
   .rail .row { grid-template-columns: 1fr; justify-items: center; padding: 5px 0; position: relative; }
   .rail .row .rank { position: absolute; top: 1px; left: 0; min-width: 20px; padding: 0 4px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: .7rem; line-height: 18px; z-index: 1; }
@@ -298,10 +299,10 @@ footer { margin-top: 36px; color: var(--muted); font-size: .82rem; }
   </header>
 
   <div class="tabs" role="tablist">
-    <button class="tab" role="tab" data-tab="standings">Standings &amp; players</button>
-    <button class="tab" role="tab" data-tab="top8">Top 8</button>
+    <button class="tab" role="tab" data-tab="standings">Swiss standings &amp; players</button>
     <button class="tab" role="tab" data-tab="meta">Meta</button>
     <button class="tab" role="tab" data-tab="h2h">Head to head</button>
+    <button class="tab" role="tab" data-tab="top8">Top 8</button>
     <button class="tab" role="tab" data-tab="finals">Finals</button>
     <button class="watch" id="watch" aria-pressed="false" hidden>▶ Watch live</button>
   </div>
@@ -309,6 +310,7 @@ footer { margin-top: 36px; color: var(--muted); font-size: .82rem; }
   <section id="view-standings" class="layout">
     <div class="card">
       <div class="stand-head"><input class="search" id="search" type="search" placeholder="Find a player…" aria-label="Find a player"><button class="railbtn" id="railbtn"></button></div>
+      <p class="stand-note">Final Swiss standings after 11 rounds. The top 8 is on the Top 8 tab.</p>
       <div class="stand-list" id="standings" role="list"></div>
     </div>
     <div class="card pad" id="player"></div>
@@ -485,7 +487,7 @@ try { showProj = localStorage.getItem('worlds-proj') === '1'; } catch (e) {}
 const projBtn = (what = 'bracket') => `<button class="btn" data-proj="${showProj ? '' : '1'}">${showProj ? 'Hide projection' : `Show projected ${what}`}</button>`;
 let mxMode = 'matches';
 try { mxMode = localStorage.getItem('worlds-mx') || 'matches'; } catch (e) {}
-const TABS = ['standings', 'top8', 'meta', 'h2h', 'finals'];
+const TABS = ['standings', 'meta', 'h2h', 'top8', 'finals'];
 const state = { tab: 'standings', player: null, deck: 'core', view: 'visual', q: '', a: null, b: null, hfmt: null, ffmt: null };
 function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
@@ -901,7 +903,7 @@ function renderFinals() {
   if (!set) [a, b] = fin.feeds.map(B.favourite);
   if (!a || !b) { $('#finals').innerHTML = '<p class="empty">The finalists aren\'t known yet.</p>'; return; }
   const decided = fin.ms.filter(x => x.winner != null).length;
-  const f = FINAL_FMTS.includes(state.ffmt) ? state.ffmt : FINAL_FMTS[Math.min(decided, 2)];
+  const f = FINAL_FMTS.includes(state.ffmt) ? state.ffmt : FINAL_FMTS[fin.winner ? decided - 1 : Math.min(decided, 2)];
   const status = B.champion ? `${esc(B.champion.name)} won the World Championship`
     : fin.ms.length ? `Final underway · ${[a, b].map(p => `${esc(p.name.split(' ')[0])} ${fin.wins.get(p.user_id) || 0}`).join(' – ')}`
     : set ? 'The final is set'
@@ -910,7 +912,7 @@ function renderFinals() {
     : 'Not set yet: showing the top two seeds if Swiss ended now';
   const step = (k, i) => {
     const x = fin.ms[i], w = x?.winner != null ? byUid.get(x.winner) : null;
-    const res = w ? `${esc(w.name.split(' ')[0])} ${Math.max(...x.games)}-${Math.min(...x.games)}` : x ? 'playing' : '';
+    const res = w ? `${esc(w.name.split(' ')[0])} ${Math.max(...x.games)}-${Math.min(...x.games)}` : x ? 'playing' : fin.winner ? 'not needed' : '';
     return `<button class="pill fin-step" data-ffmt="${k}" aria-pressed="${k === f}"><small>Match ${i + 1}</small> ${FORMATS[k]}${res ? ` <em>${res}</em>` : ''}</button>`;
   };
   $('#finals').innerHTML = `
@@ -1033,7 +1035,7 @@ $('#railbtn').addEventListener('click', () => setRail(!$('#view-standings').clas
 const TWITCH = 'disneylorcana';
 const SHOW = [Date.parse('2026-12-04T14:00:00Z'), Date.parse('2026-12-08T10:00:00Z')];
 const watch = $('#watch'), tv = $('#tv');
-watch.hidden = !(new URLSearchParams(location.search).has('watch') || (Date.now() >= SHOW[0] && Date.now() <= SHOW[1]));
+watch.hidden = !(new URLSearchParams(location.search).has('watch') || (D.event.status !== 'complete' && Date.now() >= SHOW[0] && Date.now() <= SHOW[1]));
 function setTv(open) {
   if (open) {
     const src = `https://player.twitch.tv/?channel=${TWITCH}&parent=${encodeURIComponent(location.hostname)}&autoplay=true&muted=false`;

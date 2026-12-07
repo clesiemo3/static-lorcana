@@ -3,18 +3,15 @@ name: Deploy site
 # Copies each page in tools/ into _site/, generates data-driven tools (the
 # events calendar and For Sale pages), builds the index from the pages' titles
 # and descriptions, and publishes _site/ to GitHub Pages. The daily run
-# refreshes For Sale prices; tcgcsv.com updates around 20:00 UTC. During
-# Worlds (Dec 4–7) the Worlds Hub's standings are refreshed every 10 minutes
-# by worlds-refresh.yml, which starts this workflow; the 15-minute cron is
-# only a backup, since GitHub's scheduled runs are often hours late.
-# update.py --if-live does nothing outside the event, so both can stay.
+# refreshes For Sale prices; tcgcsv.com updates around 20:00 UTC. Worlds 2026
+# is over, so the Worlds Hub's data.json is final and committed;
+# update.py --if-live does nothing outside the event.
 
 on:
   push:
     branches: [main]
   schedule:
     - cron: "30 21 * * *"
-    - cron: "*/15 * 4-7 12 *"
   workflow_dispatch:
 
 permissions:

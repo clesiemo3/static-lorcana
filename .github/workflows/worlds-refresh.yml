@@ -27,7 +27,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      END: "2026-12-07T12:00:00Z"  # matches WINDOW's end in worlds_hub/update.py
+      END: "2026-12-07T00:00:00Z"  # matches WINDOW's end in worlds_hub/update.py
     steps:
       - run: |
           end=$(date -d "$END" +%s)

@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-04T15:15:03+00:00",
+ "updated": "2026-12-07T00:12:52+00:00",
  "event": {
   "id": 1294131,
   "name": "Disney Lorcana World Championship",
-  "status": "upcoming",
+  "status": "complete",
   "players": 38,
   "deck_events": {
    "sealed": 1298647,
@@ -16,8 +16,27 @@
    "name": "Phase 1",
    "format": "sealed",
    "type": "SWISS",
-   "status": "UPCOMING",
-   "rounds": [],
+   "status": "COMPLETE",
+   "rounds": [
+    {
+     "id": 1617691,
+     "number": 1,
+     "status": "COMPLETE",
+     "type": "PLAY_VS_OPPONENT"
+    },
+    {
+     "id": 1617692,
+     "number": 2,
+     "status": "COMPLETE",
+     "type": "PLAY_VS_OPPONENT"
+    },
+    {
+     "id": 1617693,
+     "number": 3,
+     "status": "COMPLETE",
+     "type": "PLAY_VS_OPPONENT"
+    }
+   ],
    "planned_rounds": 3,
    "cut": null
   },
@@ -25,8 +44,33 @@
    "name": "Phase 2",
    "format": "core",
    "type": "SWISS",
-   "status": "UPCOMING",
-   "rounds": [],
+   "status": "COMPLETE",
+   "rounds": [
+    {
+     "id": 1618241,
+     "number": 4,
+     "status": "COMPLETE",
+     "type": "PLAY_VS_OPPONENT"
+    },
+    {
+     "id": 1618242,
+     "number": 5,
+     "status": "COMPLETE",
+     "type": "PLAY_VS_OPPONENT"
+    },
+    {
+     "id": 1618243,
+     "number": 6,
+     "status": "COMPLETE",
+     "type": "PLAY_VS_OPPONENT"
+    },
+    {
+     "id": 1618244,
+     "number": 7,
+     "status": "COMPLETE",
+     "type": "PLAY_VS_OPPONENT"
+    }
+   ],
    "planned_rounds": 4,
    "cut": null
   },
@@ -34,23 +78,4898 @@
    "name": "Phase 3",
    "format": "infinity",
    "type": "SWISS",
-   "status": "UPCOMING",
-   "rounds": [],
-   "planned_rounds": 4,
+   "status": "COMPLETE",
+   "rounds": [
+    {
+     "id": 1620138,
+     "number": 8,
+     "status": "COMPLETE",
+     "type": "PLAY_VS_OPPONENT"
+    },
+    {
+     "id": 1620139,
+     "number": 9,
+     "status": "COMPLETE",
+     "type": "PLAY_VS_OPPONENT"
+    },
+    {
+     "id": 1620140,
+     "number": 10,
+     "status": "COMPLETE",
+     "type": "PLAY_VS_OPPONENT"
+    },
+    {
+     "id": 1620141,
+     "number": 11,
+     "status": "COMPLETE",
+     "type": "PLAY_VS_OPPONENT"
+    }
+   ],
+   "planned_rounds": 5,
    "cut": null
   },
   {
    "name": "Phase 4",
    "format": "core",
    "type": "RANKED_SINGLE_ELIMINATION",
-   "status": "UPCOMING",
-   "rounds": [],
-   "planned_rounds": null,
+   "status": "COMPLETE",
+   "rounds": [
+    {
+     "id": 1620941,
+     "number": 12,
+     "status": "COMPLETE",
+     "type": "PLAY_VS_OPPONENT"
+    },
+    {
+     "id": 1620942,
+     "number": 13,
+     "status": "COMPLETE",
+     "type": "PLAY_VS_OPPONENT"
+    }
+   ],
+   "planned_rounds": 2,
    "cut": 8
+  },
+  {
+   "name": "Finals",
+   "format": null,
+   "type": "RANKED_SINGLE_ELIMINATION",
+   "status": "COMPLETE",
+   "rounds": [
+    {
+     "id": 1622302,
+     "number": 14,
+     "status": "COMPLETE",
+     "type": "PLAY_VS_OPPONENT"
+    }
+   ],
+   "planned_rounds": 1,
+   "cut": 2
   }
  ],
- "standings": {},
- "matches": [],
+ "standings": {
+  "30812": {
+   "rank": 1,
+   "record": "9-2-0",
+   "points": 27,
+   "omw": 0.58585859,
+   "gw": 0.64285714,
+   "ogw": 0.55266522,
+   "status": "ELIMINATED"
+  },
+  "30715": {
+   "rank": 2,
+   "record": "8-3-0",
+   "points": 24,
+   "omw": 0.61818182,
+   "gw": 0.65517241,
+   "ogw": 0.56419888,
+   "status": "COMPLETE"
+  },
+  "39634": {
+   "rank": 3,
+   "record": "8-3-0",
+   "points": 24,
+   "omw": 0.59090909,
+   "gw": 0.61290323,
+   "ogw": 0.54567153,
+   "status": "ELIMINATED"
+  },
+  "227959": {
+   "rank": 4,
+   "record": "8-3-0",
+   "points": 24,
+   "omw": 0.54049587,
+   "gw": 0.59259259,
+   "ogw": 0.5473882,
+   "status": "ELIMINATED"
+  },
+  "22772": {
+   "rank": 5,
+   "record": "8-3-0",
+   "points": 24,
+   "omw": 0.47983471,
+   "gw": 0.62962963,
+   "ogw": 0.47585761,
+   "status": "ELIMINATED"
+  },
+  "15193": {
+   "rank": 6,
+   "record": "7-4-0",
+   "points": 21,
+   "omw": 0.59198347,
+   "gw": 0.55555556,
+   "ogw": 0.55062873,
+   "status": "ELIMINATED"
+  },
+  "29739": {
+   "rank": 7,
+   "record": "7-4-0",
+   "points": 21,
+   "omw": 0.57024794,
+   "gw": 0.59259259,
+   "ogw": 0.54585135,
+   "status": "ELIMINATED"
+  },
+  "41528": {
+   "rank": 8,
+   "record": "7-4-0",
+   "points": 21,
+   "omw": 0.52917355,
+   "gw": 0.6,
+   "ogw": 0.50676775,
+   "status": "ELIMINATED"
+  },
+  "20766": {
+   "rank": 9,
+   "record": "7-4-0",
+   "points": 21,
+   "omw": 0.50107438,
+   "gw": 0.57142857,
+   "ogw": 0.51485096,
+   "status": "ELIMINATED"
+  },
+  "8999": {
+   "rank": 10,
+   "record": "7-4-0",
+   "points": 21,
+   "omw": 0.49917355,
+   "gw": 0.62962963,
+   "ogw": 0.48980835,
+   "status": "ELIMINATED"
+  },
+  "7644": {
+   "rank": 11,
+   "record": "6-5-0",
+   "points": 18,
+   "omw": 0.60330579,
+   "gw": 0.48275862,
+   "ogw": 0.57111215,
+   "status": "ELIMINATED"
+  },
+  "7337": {
+   "rank": 12,
+   "record": "6-5-0",
+   "points": 18,
+   "omw": 0.56223141,
+   "gw": 0.57142857,
+   "ogw": 0.5170592,
+   "status": "ELIMINATED"
+  },
+  "74838": {
+   "rank": 13,
+   "record": "6-5-0",
+   "points": 18,
+   "omw": 0.54049587,
+   "gw": 0.5,
+   "ogw": 0.51910178,
+   "status": "ELIMINATED"
+  },
+  "41871": {
+   "rank": 14,
+   "record": "6-5-0",
+   "points": 18,
+   "omw": 0.53223141,
+   "gw": 0.51724138,
+   "ogw": 0.52804528,
+   "status": "ELIMINATED"
+  },
+  "6809": {
+   "rank": 15,
+   "record": "6-5-0",
+   "points": 18,
+   "omw": 0.52917355,
+   "gw": 0.56,
+   "ogw": 0.52581964,
+   "status": "ELIMINATED"
+  },
+  "37302": {
+   "rank": 16,
+   "record": "6-5-0",
+   "points": 18,
+   "omw": 0.52586777,
+   "gw": 0.56521739,
+   "ogw": 0.5201924,
+   "status": "ELIMINATED"
+  },
+  "42681": {
+   "rank": 17,
+   "record": "6-5-0",
+   "points": 18,
+   "omw": 0.5107438,
+   "gw": 0.53571429,
+   "ogw": 0.51283557,
+   "status": "ELIMINATED"
+  },
+  "7566": {
+   "rank": 18,
+   "record": "6-5-0",
+   "points": 18,
+   "omw": 0.48785124,
+   "gw": 0.55555556,
+   "ogw": 0.48077543,
+   "status": "ELIMINATED"
+  },
+  "242285": {
+   "rank": 19,
+   "record": "6-5-0",
+   "points": 18,
+   "omw": 0.44347107,
+   "gw": 0.55555556,
+   "ogw": 0.46233367,
+   "status": "ELIMINATED"
+  },
+  "20329": {
+   "rank": 20,
+   "record": "5-6-0",
+   "points": 15,
+   "omw": 0.58371901,
+   "gw": 0.55172414,
+   "ogw": 0.54162298,
+   "status": "ELIMINATED"
+  },
+  "38899": {
+   "rank": 21,
+   "record": "5-6-0",
+   "points": 15,
+   "omw": 0.52917356,
+   "gw": 0.48387097,
+   "ogw": 0.49284151,
+   "status": "ELIMINATED"
+  },
+  "23822": {
+   "rank": 22,
+   "record": "5-6-0",
+   "points": 15,
+   "omw": 0.52396694,
+   "gw": 0.46666667,
+   "ogw": 0.51728805,
+   "status": "ELIMINATED"
+  },
+  "7157": {
+   "rank": 23,
+   "record": "5-6-0",
+   "points": 15,
+   "omw": 0.52090909,
+   "gw": 0.44444444,
+   "ogw": 0.51468789,
+   "status": "ELIMINATED"
+  },
+  "29008": {
+   "rank": 24,
+   "record": "5-6-0",
+   "points": 15,
+   "omw": 0.49917355,
+   "gw": 0.4137931,
+   "ogw": 0.5104508,
+   "status": "ELIMINATED"
+  },
+  "595851": {
+   "rank": 25,
+   "record": "5-6-0",
+   "points": 15,
+   "omw": 0.49446281,
+   "gw": 0.47435897,
+   "ogw": 0.49508198,
+   "status": "ELIMINATED"
+  },
+  "31078": {
+   "rank": 26,
+   "record": "5-6-0",
+   "points": 15,
+   "omw": 0.4369697,
+   "gw": 0.53846154,
+   "ogw": 0.45409717,
+   "status": "ELIMINATED"
+  },
+  "8730": {
+   "rank": 27,
+   "record": "4-6-0",
+   "points": 12,
+   "omw": 0.52390909,
+   "gw": 0.45833333,
+   "ogw": 0.51721368,
+   "status": "ELIMINATED"
+  },
+  "603373": {
+   "rank": 28,
+   "record": "4-7-0",
+   "points": 12,
+   "omw": 0.50727273,
+   "gw": 0.46428571,
+   "ogw": 0.50283147,
+   "status": "ELIMINATED"
+  },
+  "603407": {
+   "rank": 29,
+   "record": "4-7-0",
+   "points": 12,
+   "omw": 0.48289256,
+   "gw": 0.37931034,
+   "ogw": 0.48519242,
+   "status": "ELIMINATED"
+  },
+  "42490": {
+   "rank": 30,
+   "record": "4-6-0",
+   "points": 12,
+   "omw": 0.46936364,
+   "gw": 0.4,
+   "ogw": 0.47439953,
+   "status": "ELIMINATED"
+  },
+  "29320": {
+   "rank": 31,
+   "record": "4-6-0",
+   "points": 12,
+   "omw": 0.46027273,
+   "gw": 0.47826087,
+   "ogw": 0.45994209,
+   "status": "ELIMINATED"
+  },
+  "41853": {
+   "rank": 32,
+   "record": "4-7-0",
+   "points": 12,
+   "omw": 0.45694215,
+   "gw": 0.42307692,
+   "ogw": 0.46121713,
+   "status": "ELIMINATED"
+  },
+  "41843": {
+   "rank": 33,
+   "record": "4-7-0",
+   "points": 12,
+   "omw": 0.4385124,
+   "gw": 0.37037037,
+   "ogw": 0.46944087,
+   "status": "ELIMINATED"
+  },
+  "603406": {
+   "rank": 34,
+   "record": "4-7-0",
+   "points": 12,
+   "omw": 0.43536364,
+   "gw": 0.44444444,
+   "ogw": 0.45160361,
+   "status": "ELIMINATED"
+  },
+  "18546": {
+   "rank": 35,
+   "record": "3-7-0",
+   "points": 9,
+   "omw": 0.473,
+   "gw": 0.36,
+   "ogw": 0.49214379,
+   "status": "ELIMINATED"
+  },
+  "242283": {
+   "rank": 36,
+   "record": "2-7-0",
+   "points": 6,
+   "omw": 0.4410101,
+   "gw": 0.33,
+   "ogw": 0.45500048,
+   "status": "ELIMINATED"
+  },
+  "11933": {
+   "rank": 37,
+   "record": "2-7-0",
+   "points": 6,
+   "omw": 0.42686868,
+   "gw": 0.34782609,
+   "ogw": 0.46005755,
+   "status": "ELIMINATED"
+  },
+  "265940": {
+   "rank": 38,
+   "record": "1-8-0",
+   "points": 3,
+   "omw": 0.46792208,
+   "gw": 0.33,
+   "ogw": 0.47553986,
+   "status": "ELIMINATED"
+  }
+ },
+ "standings_round": {
+  "phase": 2,
+  "round": 11,
+  "id": 1620141
+ },
+ "matches": [
+  {
+   "round": 1,
+   "round_id": 1617691,
+   "phase": 0,
+   "format": "sealed",
+   "table": 1,
+   "status": "COMPLETE",
+   "players": [
+    38899,
+    11933
+   ],
+   "winner": 38899,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 1,
+   "round_id": 1617691,
+   "phase": 0,
+   "format": "sealed",
+   "table": 2,
+   "status": "COMPLETE",
+   "players": [
+    242283,
+    6809
+   ],
+   "winner": 242283,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 1,
+   "round_id": 1617691,
+   "phase": 0,
+   "format": "sealed",
+   "table": 3,
+   "status": "COMPLETE",
+   "players": [
+    242285,
+    29008
+   ],
+   "winner": 29008,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 1,
+   "round_id": 1617691,
+   "phase": 0,
+   "format": "sealed",
+   "table": 4,
+   "status": "COMPLETE",
+   "players": [
+    29739,
+    8999
+   ],
+   "winner": 8999,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 1,
+   "round_id": 1617691,
+   "phase": 0,
+   "format": "sealed",
+   "table": 5,
+   "status": "COMPLETE",
+   "players": [
+    265940,
+    41528
+   ],
+   "winner": 41528,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 1,
+   "round_id": 1617691,
+   "phase": 0,
+   "format": "sealed",
+   "table": 6,
+   "status": "COMPLETE",
+   "players": [
+    18546,
+    7337
+   ],
+   "winner": 18546,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 1,
+   "round_id": 1617691,
+   "phase": 0,
+   "format": "sealed",
+   "table": 7,
+   "status": "COMPLETE",
+   "players": [
+    603373,
+    20329
+   ],
+   "winner": 603373,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 1,
+   "round_id": 1617691,
+   "phase": 0,
+   "format": "sealed",
+   "table": 8,
+   "status": "COMPLETE",
+   "players": [
+    41871,
+    39634
+   ],
+   "winner": 39634,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 1,
+   "round_id": 1617691,
+   "phase": 0,
+   "format": "sealed",
+   "table": 9,
+   "status": "COMPLETE",
+   "players": [
+    603407,
+    29320
+   ],
+   "winner": 603407,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 1,
+   "round_id": 1617691,
+   "phase": 0,
+   "format": "sealed",
+   "table": 10,
+   "status": "COMPLETE",
+   "players": [
+    603406,
+    595851
+   ],
+   "winner": 595851,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 1,
+   "round_id": 1617691,
+   "phase": 0,
+   "format": "sealed",
+   "table": 11,
+   "status": "COMPLETE",
+   "players": [
+    41853,
+    74838
+   ],
+   "winner": 74838,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 1,
+   "round_id": 1617691,
+   "phase": 0,
+   "format": "sealed",
+   "table": 12,
+   "status": "COMPLETE",
+   "players": [
+    37302,
+    20766
+   ],
+   "winner": 37302,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 1,
+   "round_id": 1617691,
+   "phase": 0,
+   "format": "sealed",
+   "table": 13,
+   "status": "COMPLETE",
+   "players": [
+    8730,
+    41843
+   ],
+   "winner": 41843,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 1,
+   "round_id": 1617691,
+   "phase": 0,
+   "format": "sealed",
+   "table": 14,
+   "status": "COMPLETE",
+   "players": [
+    15193,
+    31078
+   ],
+   "winner": 15193,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 1,
+   "round_id": 1617691,
+   "phase": 0,
+   "format": "sealed",
+   "table": 15,
+   "status": "COMPLETE",
+   "players": [
+    227959,
+    22772
+   ],
+   "winner": 227959,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 1,
+   "round_id": 1617691,
+   "phase": 0,
+   "format": "sealed",
+   "table": 16,
+   "status": "COMPLETE",
+   "players": [
+    30715,
+    7644
+   ],
+   "winner": 7644,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 1,
+   "round_id": 1617691,
+   "phase": 0,
+   "format": "sealed",
+   "table": 17,
+   "status": "COMPLETE",
+   "players": [
+    42490,
+    23822
+   ],
+   "winner": 23822,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 1,
+   "round_id": 1617691,
+   "phase": 0,
+   "format": "sealed",
+   "table": 18,
+   "status": "COMPLETE",
+   "players": [
+    42681,
+    7566
+   ],
+   "winner": 42681,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 1,
+   "round_id": 1617691,
+   "phase": 0,
+   "format": "sealed",
+   "table": 19,
+   "status": "COMPLETE",
+   "players": [
+    7157,
+    30812
+   ],
+   "winner": 30812,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 2,
+   "round_id": 1617692,
+   "phase": 0,
+   "format": "sealed",
+   "table": 1,
+   "status": "COMPLETE",
+   "players": [
+    18546,
+    37302
+   ],
+   "winner": 37302,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 2,
+   "round_id": 1617692,
+   "phase": 0,
+   "format": "sealed",
+   "table": 2,
+   "status": "COMPLETE",
+   "players": [
+    15193,
+    30812
+   ],
+   "winner": 30812,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 2,
+   "round_id": 1617692,
+   "phase": 0,
+   "format": "sealed",
+   "table": 3,
+   "status": "COMPLETE",
+   "players": [
+    29008,
+    603407
+   ],
+   "winner": 603407,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 2,
+   "round_id": 1617692,
+   "phase": 0,
+   "format": "sealed",
+   "table": 4,
+   "status": "COMPLETE",
+   "players": [
+    41528,
+    41843
+   ],
+   "winner": 41528,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 2,
+   "round_id": 1617692,
+   "phase": 0,
+   "format": "sealed",
+   "table": 5,
+   "status": "COMPLETE",
+   "players": [
+    227959,
+    603373
+   ],
+   "winner": 603373,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 2,
+   "round_id": 1617692,
+   "phase": 0,
+   "format": "sealed",
+   "table": 6,
+   "status": "COMPLETE",
+   "players": [
+    42681,
+    7644
+   ],
+   "winner": 7644,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 2,
+   "round_id": 1617692,
+   "phase": 0,
+   "format": "sealed",
+   "table": 7,
+   "status": "COMPLETE",
+   "players": [
+    38899,
+    39634
+   ],
+   "winner": 39634,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 2,
+   "round_id": 1617692,
+   "phase": 0,
+   "format": "sealed",
+   "table": 8,
+   "status": "COMPLETE",
+   "players": [
+    23822,
+    8999
+   ],
+   "winner": 23822,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 2,
+   "round_id": 1617692,
+   "phase": 0,
+   "format": "sealed",
+   "table": 9,
+   "status": "COMPLETE",
+   "players": [
+    74838,
+    595851
+   ],
+   "winner": 74838,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 2,
+   "round_id": 1617692,
+   "phase": 0,
+   "format": "sealed",
+   "table": 10,
+   "status": "COMPLETE",
+   "players": [
+    242285,
+    242283
+   ],
+   "winner": 242285,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 2,
+   "round_id": 1617692,
+   "phase": 0,
+   "format": "sealed",
+   "table": 11,
+   "status": "COMPLETE",
+   "players": [
+    20766,
+    30715
+   ],
+   "winner": 30715,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 2,
+   "round_id": 1617692,
+   "phase": 0,
+   "format": "sealed",
+   "table": 12,
+   "status": "COMPLETE",
+   "players": [
+    42490,
+    265940
+   ],
+   "winner": 42490,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 2,
+   "round_id": 1617692,
+   "phase": 0,
+   "format": "sealed",
+   "table": 13,
+   "status": "COMPLETE",
+   "players": [
+    7566,
+    603406
+   ],
+   "winner": 603406,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 2,
+   "round_id": 1617692,
+   "phase": 0,
+   "format": "sealed",
+   "table": 14,
+   "status": "COMPLETE",
+   "players": [
+    6809,
+    29739
+   ],
+   "winner": 29739,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 2,
+   "round_id": 1617692,
+   "phase": 0,
+   "format": "sealed",
+   "table": 15,
+   "status": "COMPLETE",
+   "players": [
+    22772,
+    8730
+   ],
+   "winner": 8730,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 2,
+   "round_id": 1617692,
+   "phase": 0,
+   "format": "sealed",
+   "table": 16,
+   "status": "COMPLETE",
+   "players": [
+    7157,
+    7337
+   ],
+   "winner": 7337,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 2,
+   "round_id": 1617692,
+   "phase": 0,
+   "format": "sealed",
+   "table": 17,
+   "status": "COMPLETE",
+   "players": [
+    41853,
+    29320
+   ],
+   "winner": 41853,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 2,
+   "round_id": 1617692,
+   "phase": 0,
+   "format": "sealed",
+   "table": 18,
+   "status": "COMPLETE",
+   "players": [
+    31078,
+    41871
+   ],
+   "winner": 41871,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 2,
+   "round_id": 1617692,
+   "phase": 0,
+   "format": "sealed",
+   "table": 19,
+   "status": "COMPLETE",
+   "players": [
+    11933,
+    20329
+   ],
+   "winner": 20329,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 3,
+   "round_id": 1617693,
+   "phase": 0,
+   "format": "sealed",
+   "table": 1,
+   "status": "COMPLETE",
+   "players": [
+    23822,
+    39634
+   ],
+   "winner": 39634,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 3,
+   "round_id": 1617693,
+   "phase": 0,
+   "format": "sealed",
+   "table": 2,
+   "status": "COMPLETE",
+   "players": [
+    603407,
+    74838
+   ],
+   "winner": 74838,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 3,
+   "round_id": 1617693,
+   "phase": 0,
+   "format": "sealed",
+   "table": 3,
+   "status": "COMPLETE",
+   "players": [
+    603373,
+    7644
+   ],
+   "winner": 7644,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 3,
+   "round_id": 1617693,
+   "phase": 0,
+   "format": "sealed",
+   "table": 4,
+   "status": "COMPLETE",
+   "players": [
+    30812,
+    41528
+   ],
+   "winner": 30812,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 3,
+   "round_id": 1617693,
+   "phase": 0,
+   "format": "sealed",
+   "table": 5,
+   "status": "COMPLETE",
+   "players": [
+    37302,
+    20329
+   ],
+   "winner": 20329,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 3,
+   "round_id": 1617693,
+   "phase": 0,
+   "format": "sealed",
+   "table": 6,
+   "status": "COMPLETE",
+   "players": [
+    42681,
+    38899
+   ],
+   "winner": 38899,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 3,
+   "round_id": 1617693,
+   "phase": 0,
+   "format": "sealed",
+   "table": 7,
+   "status": "COMPLETE",
+   "players": [
+    41853,
+    29739
+   ],
+   "winner": 29739,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 3,
+   "round_id": 1617693,
+   "phase": 0,
+   "format": "sealed",
+   "table": 8,
+   "status": "COMPLETE",
+   "players": [
+    8730,
+    227959
+   ],
+   "winner": 227959,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 3,
+   "round_id": 1617693,
+   "phase": 0,
+   "format": "sealed",
+   "table": 9,
+   "status": "COMPLETE",
+   "players": [
+    603406,
+    41871
+   ],
+   "winner": 41871,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 3,
+   "round_id": 1617693,
+   "phase": 0,
+   "format": "sealed",
+   "table": 10,
+   "status": "COMPLETE",
+   "players": [
+    42490,
+    7337
+   ],
+   "winner": 7337,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 3,
+   "round_id": 1617693,
+   "phase": 0,
+   "format": "sealed",
+   "table": 11,
+   "status": "COMPLETE",
+   "players": [
+    15193,
+    242283
+   ],
+   "winner": 15193,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 3,
+   "round_id": 1617693,
+   "phase": 0,
+   "format": "sealed",
+   "table": 12,
+   "status": "COMPLETE",
+   "players": [
+    30715,
+    595851
+   ],
+   "winner": 30715,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 3,
+   "round_id": 1617693,
+   "phase": 0,
+   "format": "sealed",
+   "table": 13,
+   "status": "COMPLETE",
+   "players": [
+    41843,
+    18546
+   ],
+   "winner": 41843,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 3,
+   "round_id": 1617693,
+   "phase": 0,
+   "format": "sealed",
+   "table": 14,
+   "status": "COMPLETE",
+   "players": [
+    8999,
+    29008
+   ],
+   "winner": 8999,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 3,
+   "round_id": 1617693,
+   "phase": 0,
+   "format": "sealed",
+   "table": 15,
+   "status": "COMPLETE",
+   "players": [
+    29320,
+    242285
+   ],
+   "winner": 29320,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 3,
+   "round_id": 1617693,
+   "phase": 0,
+   "format": "sealed",
+   "table": 16,
+   "status": "COMPLETE",
+   "players": [
+    11933,
+    22772
+   ],
+   "winner": 22772,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 3,
+   "round_id": 1617693,
+   "phase": 0,
+   "format": "sealed",
+   "table": 17,
+   "status": "COMPLETE",
+   "players": [
+    265940,
+    20766
+   ],
+   "winner": 20766,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 3,
+   "round_id": 1617693,
+   "phase": 0,
+   "format": "sealed",
+   "table": 18,
+   "status": "COMPLETE",
+   "players": [
+    31078,
+    6809
+   ],
+   "winner": 6809,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 3,
+   "round_id": 1617693,
+   "phase": 0,
+   "format": "sealed",
+   "table": 19,
+   "status": "COMPLETE",
+   "players": [
+    7157,
+    7566
+   ],
+   "winner": 7566,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 4,
+   "round_id": 1618241,
+   "phase": 1,
+   "format": "core",
+   "table": 1,
+   "status": "COMPLETE",
+   "players": [
+    30812,
+    7644
+   ],
+   "winner": 30812,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 4,
+   "round_id": 1618241,
+   "phase": 1,
+   "format": "core",
+   "table": 2,
+   "status": "COMPLETE",
+   "players": [
+    74838,
+    39634
+   ],
+   "winner": 74838,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 4,
+   "round_id": 1618241,
+   "phase": 1,
+   "format": "core",
+   "table": 3,
+   "status": "COMPLETE",
+   "players": [
+    603407,
+    29739
+   ],
+   "winner": 29739,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 4,
+   "round_id": 1618241,
+   "phase": 1,
+   "format": "core",
+   "table": 4,
+   "status": "COMPLETE",
+   "players": [
+    37302,
+    30715
+   ],
+   "winner": 30715,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 4,
+   "round_id": 1618241,
+   "phase": 1,
+   "format": "core",
+   "table": 5,
+   "status": "COMPLETE",
+   "players": [
+    23822,
+    41871
+   ],
+   "winner": 23822,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 4,
+   "round_id": 1618241,
+   "phase": 1,
+   "format": "core",
+   "table": 6,
+   "status": "COMPLETE",
+   "players": [
+    41843,
+    38899
+   ],
+   "winner": 38899,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 4,
+   "round_id": 1618241,
+   "phase": 1,
+   "format": "core",
+   "table": 7,
+   "status": "COMPLETE",
+   "players": [
+    227959,
+    7337
+   ],
+   "winner": 7337,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 4,
+   "round_id": 1618241,
+   "phase": 1,
+   "format": "core",
+   "table": 8,
+   "status": "COMPLETE",
+   "players": [
+    15193,
+    8999
+   ],
+   "winner": 15193,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 4,
+   "round_id": 1618241,
+   "phase": 1,
+   "format": "core",
+   "table": 9,
+   "status": "COMPLETE",
+   "players": [
+    41528,
+    20329
+   ],
+   "winner": 20329,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 4,
+   "round_id": 1618241,
+   "phase": 1,
+   "format": "core",
+   "table": 10,
+   "status": "COMPLETE",
+   "players": [
+    603373,
+    6809
+   ],
+   "winner": 6809,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 4,
+   "round_id": 1618241,
+   "phase": 1,
+   "format": "core",
+   "table": 11,
+   "status": "COMPLETE",
+   "players": [
+    22772,
+    42490
+   ],
+   "winner": 22772,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 4,
+   "round_id": 1618241,
+   "phase": 1,
+   "format": "core",
+   "table": 12,
+   "status": "COMPLETE",
+   "players": [
+    7566,
+    18546
+   ],
+   "winner": 7566,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 4,
+   "round_id": 1618241,
+   "phase": 1,
+   "format": "core",
+   "table": 13,
+   "status": "COMPLETE",
+   "players": [
+    20766,
+    595851
+   ],
+   "winner": 20766,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 4,
+   "round_id": 1618241,
+   "phase": 1,
+   "format": "core",
+   "table": 14,
+   "status": "COMPLETE",
+   "players": [
+    42681,
+    8730
+   ],
+   "winner": 42681,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 4,
+   "round_id": 1618241,
+   "phase": 1,
+   "format": "core",
+   "table": 15,
+   "status": "COMPLETE",
+   "players": [
+    41853,
+    242283
+   ],
+   "winner": 41853,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 4,
+   "round_id": 1618241,
+   "phase": 1,
+   "format": "core",
+   "table": 16,
+   "status": "COMPLETE",
+   "players": [
+    29320,
+    29008
+   ],
+   "winner": 29320,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 4,
+   "round_id": 1618241,
+   "phase": 1,
+   "format": "core",
+   "table": 17,
+   "status": "COMPLETE",
+   "players": [
+    242285,
+    603406
+   ],
+   "winner": 242285,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 4,
+   "round_id": 1618241,
+   "phase": 1,
+   "format": "core",
+   "table": 18,
+   "status": "COMPLETE",
+   "players": [
+    11933,
+    31078
+   ],
+   "winner": 11933,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 4,
+   "round_id": 1618241,
+   "phase": 1,
+   "format": "core",
+   "table": 19,
+   "status": "COMPLETE",
+   "players": [
+    7157,
+    265940
+   ],
+   "winner": 7157,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 5,
+   "round_id": 1618242,
+   "phase": 1,
+   "format": "core",
+   "table": 1,
+   "status": "COMPLETE",
+   "players": [
+    30812,
+    74838
+   ],
+   "winner": 30812,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 5,
+   "round_id": 1618242,
+   "phase": 1,
+   "format": "core",
+   "table": 2,
+   "status": "COMPLETE",
+   "players": [
+    7644,
+    7337
+   ],
+   "winner": 7644,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 5,
+   "round_id": 1618242,
+   "phase": 1,
+   "format": "core",
+   "table": 3,
+   "status": "COMPLETE",
+   "players": [
+    38899,
+    15193
+   ],
+   "winner": 15193,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 5,
+   "round_id": 1618242,
+   "phase": 1,
+   "format": "core",
+   "table": 4,
+   "status": "COMPLETE",
+   "players": [
+    20329,
+    30715
+   ],
+   "winner": 30715,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 5,
+   "round_id": 1618242,
+   "phase": 1,
+   "format": "core",
+   "table": 5,
+   "status": "COMPLETE",
+   "players": [
+    23822,
+    29739
+   ],
+   "winner": 29739,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 5,
+   "round_id": 1618242,
+   "phase": 1,
+   "format": "core",
+   "table": 6,
+   "status": "COMPLETE",
+   "players": [
+    6809,
+    39634
+   ],
+   "winner": 39634,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 5,
+   "round_id": 1618242,
+   "phase": 1,
+   "format": "core",
+   "table": 7,
+   "status": "COMPLETE",
+   "players": [
+    242285,
+    8999
+   ],
+   "winner": 242285,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 5,
+   "round_id": 1618242,
+   "phase": 1,
+   "format": "core",
+   "table": 8,
+   "status": "COMPLETE",
+   "players": [
+    603407,
+    37302
+   ],
+   "winner": 37302,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 5,
+   "round_id": 1618242,
+   "phase": 1,
+   "format": "core",
+   "table": 9,
+   "status": "COMPLETE",
+   "players": [
+    20766,
+    41853
+   ],
+   "winner": 20766,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 5,
+   "round_id": 1618242,
+   "phase": 1,
+   "format": "core",
+   "table": 10,
+   "status": "COMPLETE",
+   "players": [
+    41843,
+    42681
+   ],
+   "winner": 42681,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 5,
+   "round_id": 1618242,
+   "phase": 1,
+   "format": "core",
+   "table": 11,
+   "status": "COMPLETE",
+   "players": [
+    7566,
+    227959
+   ],
+   "winner": 227959,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 5,
+   "round_id": 1618242,
+   "phase": 1,
+   "format": "core",
+   "table": 12,
+   "status": "COMPLETE",
+   "players": [
+    41528,
+    22772
+   ],
+   "winner": 41528,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 5,
+   "round_id": 1618242,
+   "phase": 1,
+   "format": "core",
+   "table": 13,
+   "status": "COMPLETE",
+   "players": [
+    41871,
+    29320
+   ],
+   "winner": 41871,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 5,
+   "round_id": 1618242,
+   "phase": 1,
+   "format": "core",
+   "table": 14,
+   "status": "COMPLETE",
+   "players": [
+    42490,
+    603373
+   ],
+   "winner": 42490,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 5,
+   "round_id": 1618242,
+   "phase": 1,
+   "format": "core",
+   "table": 15,
+   "status": "COMPLETE",
+   "players": [
+    11933,
+    242283
+   ],
+   "winner": 11933,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 5,
+   "round_id": 1618242,
+   "phase": 1,
+   "format": "core",
+   "table": 16,
+   "status": "COMPLETE",
+   "players": [
+    7157,
+    29008
+   ],
+   "winner": 29008,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 5,
+   "round_id": 1618242,
+   "phase": 1,
+   "format": "core",
+   "table": 17,
+   "status": "COMPLETE",
+   "players": [
+    595851,
+    8730
+   ],
+   "winner": 8730,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 5,
+   "round_id": 1618242,
+   "phase": 1,
+   "format": "core",
+   "table": 18,
+   "status": "COMPLETE",
+   "players": [
+    603406,
+    18546
+   ],
+   "winner": 18546,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 5,
+   "round_id": 1618242,
+   "phase": 1,
+   "format": "core",
+   "table": 19,
+   "status": "COMPLETE",
+   "players": [
+    31078,
+    265940
+   ],
+   "winner": 31078,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 6,
+   "round_id": 1618243,
+   "phase": 1,
+   "format": "core",
+   "table": 1,
+   "status": "COMPLETE",
+   "players": [
+    30812,
+    30715
+   ],
+   "winner": 30715,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 6,
+   "round_id": 1618243,
+   "phase": 1,
+   "format": "core",
+   "table": 2,
+   "status": "COMPLETE",
+   "players": [
+    39634,
+    29739
+   ],
+   "winner": 39634,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 6,
+   "round_id": 1618243,
+   "phase": 1,
+   "format": "core",
+   "table": 3,
+   "status": "COMPLETE",
+   "players": [
+    15193,
+    7644
+   ],
+   "winner": 15193,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 6,
+   "round_id": 1618243,
+   "phase": 1,
+   "format": "core",
+   "table": 4,
+   "status": "COMPLETE",
+   "players": [
+    74838,
+    38899
+   ],
+   "winner": 38899,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 6,
+   "round_id": 1618243,
+   "phase": 1,
+   "format": "core",
+   "table": 5,
+   "status": "COMPLETE",
+   "players": [
+    242285,
+    7337
+   ],
+   "winner": 7337,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 6,
+   "round_id": 1618243,
+   "phase": 1,
+   "format": "core",
+   "table": 6,
+   "status": "COMPLETE",
+   "players": [
+    42681,
+    23822
+   ],
+   "winner": 42681,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 6,
+   "round_id": 1618243,
+   "phase": 1,
+   "format": "core",
+   "table": 7,
+   "status": "COMPLETE",
+   "players": [
+    41528,
+    37302
+   ],
+   "winner": 37302,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 6,
+   "round_id": 1618243,
+   "phase": 1,
+   "format": "core",
+   "table": 8,
+   "status": "COMPLETE",
+   "players": [
+    20329,
+    227959
+   ],
+   "winner": 20329,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 6,
+   "round_id": 1618243,
+   "phase": 1,
+   "format": "core",
+   "table": 9,
+   "status": "COMPLETE",
+   "players": [
+    41871,
+    20766
+   ],
+   "winner": 41871,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 6,
+   "round_id": 1618243,
+   "phase": 1,
+   "format": "core",
+   "table": 10,
+   "status": "COMPLETE",
+   "players": [
+    8999,
+    6809
+   ],
+   "winner": 6809,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 6,
+   "round_id": 1618243,
+   "phase": 1,
+   "format": "core",
+   "table": 11,
+   "status": "COMPLETE",
+   "players": [
+    11933,
+    18546
+   ],
+   "winner": 18546,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 6,
+   "round_id": 1618243,
+   "phase": 1,
+   "format": "core",
+   "table": 12,
+   "status": "COMPLETE",
+   "players": [
+    7566,
+    8730
+   ],
+   "winner": 7566,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 6,
+   "round_id": 1618243,
+   "phase": 1,
+   "format": "core",
+   "table": 13,
+   "status": "COMPLETE",
+   "players": [
+    41853,
+    29008
+   ],
+   "winner": 29008,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 6,
+   "round_id": 1618243,
+   "phase": 1,
+   "format": "core",
+   "table": 14,
+   "status": "COMPLETE",
+   "players": [
+    603407,
+    42490
+   ],
+   "winner": 42490,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 6,
+   "round_id": 1618243,
+   "phase": 1,
+   "format": "core",
+   "table": 15,
+   "status": "COMPLETE",
+   "players": [
+    22772,
+    603373
+   ],
+   "winner": 22772,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 6,
+   "round_id": 1618243,
+   "phase": 1,
+   "format": "core",
+   "table": 16,
+   "status": "COMPLETE",
+   "players": [
+    41843,
+    29320
+   ],
+   "winner": 29320,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 6,
+   "round_id": 1618243,
+   "phase": 1,
+   "format": "core",
+   "table": 17,
+   "status": "COMPLETE",
+   "players": [
+    7157,
+    31078
+   ],
+   "winner": 7157,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 6,
+   "round_id": 1618243,
+   "phase": 1,
+   "format": "core",
+   "table": 18,
+   "status": "COMPLETE",
+   "players": [
+    242283,
+    595851
+   ],
+   "winner": 595851,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 6,
+   "round_id": 1618243,
+   "phase": 1,
+   "format": "core",
+   "table": 19,
+   "status": "COMPLETE",
+   "players": [
+    603406,
+    265940
+   ],
+   "winner": 265940,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 7,
+   "round_id": 1618244,
+   "phase": 1,
+   "format": "core",
+   "table": 1,
+   "status": "COMPLETE",
+   "players": [
+    39634,
+    30812
+   ],
+   "winner": 39634,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 7,
+   "round_id": 1618244,
+   "phase": 1,
+   "format": "core",
+   "table": 2,
+   "status": "COMPLETE",
+   "players": [
+    15193,
+    30715
+   ],
+   "winner": 30715,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 7,
+   "round_id": 1618244,
+   "phase": 1,
+   "format": "core",
+   "table": 3,
+   "status": "COMPLETE",
+   "players": [
+    37302,
+    29739
+   ],
+   "winner": 29739,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 7,
+   "round_id": 1618244,
+   "phase": 1,
+   "format": "core",
+   "table": 4,
+   "status": "COMPLETE",
+   "players": [
+    41871,
+    7337
+   ],
+   "winner": 7337,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 7,
+   "round_id": 1618244,
+   "phase": 1,
+   "format": "core",
+   "table": 5,
+   "status": "COMPLETE",
+   "players": [
+    20329,
+    42681
+   ],
+   "winner": 20329,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 7,
+   "round_id": 1618244,
+   "phase": 1,
+   "format": "core",
+   "table": 6,
+   "status": "COMPLETE",
+   "players": [
+    74838,
+    7644
+   ],
+   "winner": 7644,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 7,
+   "round_id": 1618244,
+   "phase": 1,
+   "format": "core",
+   "table": 7,
+   "status": "COMPLETE",
+   "players": [
+    38899,
+    42490
+   ],
+   "winner": 42490,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 7,
+   "round_id": 1618244,
+   "phase": 1,
+   "format": "core",
+   "table": 8,
+   "status": "COMPLETE",
+   "players": [
+    20766,
+    7566
+   ],
+   "winner": 20766,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 7,
+   "round_id": 1618244,
+   "phase": 1,
+   "format": "core",
+   "table": 9,
+   "status": "COMPLETE",
+   "players": [
+    227959,
+    6809
+   ],
+   "winner": 227959,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 7,
+   "round_id": 1618244,
+   "phase": 1,
+   "format": "core",
+   "table": 10,
+   "status": "COMPLETE",
+   "players": [
+    29320,
+    41528
+   ],
+   "winner": 41528,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 7,
+   "round_id": 1618244,
+   "phase": 1,
+   "format": "core",
+   "table": 11,
+   "status": "COMPLETE",
+   "players": [
+    23822,
+    29008
+   ],
+   "winner": 29008,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 7,
+   "round_id": 1618244,
+   "phase": 1,
+   "format": "core",
+   "table": 12,
+   "status": "COMPLETE",
+   "players": [
+    18546,
+    22772
+   ],
+   "winner": 22772,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 7,
+   "round_id": 1618244,
+   "phase": 1,
+   "format": "core",
+   "table": 13,
+   "status": "COMPLETE",
+   "players": [
+    242285,
+    7157
+   ],
+   "winner": 7157,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 7,
+   "round_id": 1618244,
+   "phase": 1,
+   "format": "core",
+   "table": 14,
+   "status": "COMPLETE",
+   "players": [
+    603407,
+    11933
+   ],
+   "winner": 603407,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 7,
+   "round_id": 1618244,
+   "phase": 1,
+   "format": "core",
+   "table": 15,
+   "status": "COMPLETE",
+   "players": [
+    41853,
+    595851
+   ],
+   "winner": 595851,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 7,
+   "round_id": 1618244,
+   "phase": 1,
+   "format": "core",
+   "table": 16,
+   "status": "COMPLETE",
+   "players": [
+    603373,
+    8730
+   ],
+   "winner": 8730,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 7,
+   "round_id": 1618244,
+   "phase": 1,
+   "format": "core",
+   "table": 17,
+   "status": "COMPLETE",
+   "players": [
+    41843,
+    8999
+   ],
+   "winner": 8999,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 7,
+   "round_id": 1618244,
+   "phase": 1,
+   "format": "core",
+   "table": 18,
+   "status": "COMPLETE",
+   "players": [
+    242283,
+    265940
+   ],
+   "winner": 242283,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 7,
+   "round_id": 1618244,
+   "phase": 1,
+   "format": "core",
+   "table": 19,
+   "status": "COMPLETE",
+   "players": [
+    31078,
+    603406
+   ],
+   "winner": 31078,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 8,
+   "round_id": 1620138,
+   "phase": 2,
+   "format": "infinity",
+   "table": 1,
+   "status": "COMPLETE",
+   "players": [
+    39634,
+    30715
+   ],
+   "winner": 30715,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 8,
+   "round_id": 1620138,
+   "phase": 2,
+   "format": "infinity",
+   "table": 2,
+   "status": "COMPLETE",
+   "players": [
+    30812,
+    20329
+   ],
+   "winner": 30812,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 8,
+   "round_id": 1620138,
+   "phase": 2,
+   "format": "infinity",
+   "table": 3,
+   "status": "COMPLETE",
+   "players": [
+    29739,
+    7644
+   ],
+   "winner": 29739,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 8,
+   "round_id": 1620138,
+   "phase": 2,
+   "format": "infinity",
+   "table": 4,
+   "status": "COMPLETE",
+   "players": [
+    7337,
+    15193
+   ],
+   "winner": 15193,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 8,
+   "round_id": 1620138,
+   "phase": 2,
+   "format": "infinity",
+   "table": 5,
+   "status": "COMPLETE",
+   "players": [
+    29008,
+    37302
+   ],
+   "winner": 29008,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 8,
+   "round_id": 1620138,
+   "phase": 2,
+   "format": "infinity",
+   "table": 6,
+   "status": "COMPLETE",
+   "players": [
+    42681,
+    20766
+   ],
+   "winner": 42681,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 8,
+   "round_id": 1620138,
+   "phase": 2,
+   "format": "infinity",
+   "table": 7,
+   "status": "COMPLETE",
+   "players": [
+    41528,
+    41871
+   ],
+   "winner": 41528,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 8,
+   "round_id": 1620138,
+   "phase": 2,
+   "format": "infinity",
+   "table": 8,
+   "status": "COMPLETE",
+   "players": [
+    42490,
+    74838
+   ],
+   "winner": 74838,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 8,
+   "round_id": 1620138,
+   "phase": 2,
+   "format": "infinity",
+   "table": 9,
+   "status": "COMPLETE",
+   "players": [
+    227959,
+    38899
+   ],
+   "winner": 227959,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 8,
+   "round_id": 1620138,
+   "phase": 2,
+   "format": "infinity",
+   "table": 10,
+   "status": "COMPLETE",
+   "players": [
+    22772,
+    7157
+   ],
+   "winner": 22772,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 8,
+   "round_id": 1620138,
+   "phase": 2,
+   "format": "infinity",
+   "table": 11,
+   "status": "COMPLETE",
+   "players": [
+    603407,
+    8999
+   ],
+   "winner": 8999,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 8,
+   "round_id": 1620138,
+   "phase": 2,
+   "format": "infinity",
+   "table": 12,
+   "status": "COMPLETE",
+   "players": [
+    29320,
+    595851
+   ],
+   "winner": 595851,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 8,
+   "round_id": 1620138,
+   "phase": 2,
+   "format": "infinity",
+   "table": 13,
+   "status": "COMPLETE",
+   "players": [
+    6809,
+    242285
+   ],
+   "winner": 6809,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 8,
+   "round_id": 1620138,
+   "phase": 2,
+   "format": "infinity",
+   "table": 14,
+   "status": "COMPLETE",
+   "players": [
+    7566,
+    23822
+   ],
+   "winner": 7566,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 8,
+   "round_id": 1620138,
+   "phase": 2,
+   "format": "infinity",
+   "table": 15,
+   "status": "COMPLETE",
+   "players": [
+    8730,
+    18546
+   ],
+   "winner": 8730,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 8,
+   "round_id": 1620138,
+   "phase": 2,
+   "format": "infinity",
+   "table": 16,
+   "status": "COMPLETE",
+   "players": [
+    41843,
+    242283
+   ],
+   "winner": 41843,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 8,
+   "round_id": 1620138,
+   "phase": 2,
+   "format": "infinity",
+   "table": 17,
+   "status": "COMPLETE",
+   "players": [
+    603373,
+    31078
+   ],
+   "winner": 603373,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 8,
+   "round_id": 1620138,
+   "phase": 2,
+   "format": "infinity",
+   "table": 18,
+   "status": "COMPLETE",
+   "players": [
+    41853,
+    11933
+   ],
+   "winner": 41853,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 8,
+   "round_id": 1620138,
+   "phase": 2,
+   "format": "infinity",
+   "table": 19,
+   "status": "COMPLETE",
+   "players": [
+    265940,
+    603406
+   ],
+   "winner": 603406,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 9,
+   "round_id": 1620139,
+   "phase": 2,
+   "format": "infinity",
+   "table": 1,
+   "status": "COMPLETE",
+   "players": [
+    29739,
+    30715
+   ],
+   "winner": 30715,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 9,
+   "round_id": 1620139,
+   "phase": 2,
+   "format": "infinity",
+   "table": 2,
+   "status": "COMPLETE",
+   "players": [
+    15193,
+    39634
+   ],
+   "winner": 39634,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 9,
+   "round_id": 1620139,
+   "phase": 2,
+   "format": "infinity",
+   "table": 3,
+   "status": "COMPLETE",
+   "players": [
+    30812,
+    7337
+   ],
+   "winner": 30812,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 9,
+   "round_id": 1620139,
+   "phase": 2,
+   "format": "infinity",
+   "table": 4,
+   "status": "COMPLETE",
+   "players": [
+    41528,
+    29008
+   ],
+   "winner": 41528,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 9,
+   "round_id": 1620139,
+   "phase": 2,
+   "format": "infinity",
+   "table": 5,
+   "status": "COMPLETE",
+   "players": [
+    22772,
+    74838
+   ],
+   "winner": 22772,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 9,
+   "round_id": 1620139,
+   "phase": 2,
+   "format": "infinity",
+   "table": 6,
+   "status": "COMPLETE",
+   "players": [
+    227959,
+    42681
+   ],
+   "winner": 227959,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 9,
+   "round_id": 1620139,
+   "phase": 2,
+   "format": "infinity",
+   "table": 7,
+   "status": "COMPLETE",
+   "players": [
+    7644,
+    20329
+   ],
+   "winner": 7644,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 9,
+   "round_id": 1620139,
+   "phase": 2,
+   "format": "infinity",
+   "table": 8,
+   "status": "COMPLETE",
+   "players": [
+    6809,
+    37302
+   ],
+   "winner": 37302,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 9,
+   "round_id": 1620139,
+   "phase": 2,
+   "format": "infinity",
+   "table": 9,
+   "status": "COMPLETE",
+   "players": [
+    42490,
+    595851
+   ],
+   "winner": 595851,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 9,
+   "round_id": 1620139,
+   "phase": 2,
+   "format": "infinity",
+   "table": 10,
+   "status": "COMPLETE",
+   "players": [
+    7566,
+    41871
+   ],
+   "winner": 41871,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 9,
+   "round_id": 1620139,
+   "phase": 2,
+   "format": "infinity",
+   "table": 11,
+   "status": "COMPLETE",
+   "players": [
+    8999,
+    8730
+   ],
+   "winner": 8999,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 9,
+   "round_id": 1620139,
+   "phase": 2,
+   "format": "infinity",
+   "table": 12,
+   "status": "COMPLETE",
+   "players": [
+    20766,
+    38899
+   ],
+   "winner": 20766,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 9,
+   "round_id": 1620139,
+   "phase": 2,
+   "format": "infinity",
+   "table": 13,
+   "status": "COMPLETE",
+   "players": [
+    7157,
+    603373
+   ],
+   "winner": 7157,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 9,
+   "round_id": 1620139,
+   "phase": 2,
+   "format": "infinity",
+   "table": 14,
+   "status": "COMPLETE",
+   "players": [
+    23822,
+    41853
+   ],
+   "winner": 23822,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 9,
+   "round_id": 1620139,
+   "phase": 2,
+   "format": "infinity",
+   "table": 15,
+   "status": "COMPLETE",
+   "players": [
+    41843,
+    603407
+   ],
+   "winner": 603407,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 9,
+   "round_id": 1620139,
+   "phase": 2,
+   "format": "infinity",
+   "table": 16,
+   "status": "COMPLETE",
+   "players": [
+    242285,
+    18546
+   ],
+   "winner": 242285,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 9,
+   "round_id": 1620139,
+   "phase": 2,
+   "format": "infinity",
+   "table": 17,
+   "status": "COMPLETE",
+   "players": [
+    242283,
+    29320
+   ],
+   "winner": 29320,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 9,
+   "round_id": 1620139,
+   "phase": 2,
+   "format": "infinity",
+   "table": 18,
+   "status": "COMPLETE",
+   "players": [
+    603406,
+    11933
+   ],
+   "winner": 603406,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 9,
+   "round_id": 1620139,
+   "phase": 2,
+   "format": "infinity",
+   "table": 19,
+   "status": "COMPLETE",
+   "players": [
+    31078,
+    265940
+   ],
+   "winner": 31078,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 10,
+   "round_id": 1620140,
+   "phase": 2,
+   "format": "infinity",
+   "table": 1,
+   "status": "COMPLETE",
+   "players": [
+    30715,
+    30812
+   ],
+   "winner": 30812,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 10,
+   "round_id": 1620140,
+   "phase": 2,
+   "format": "infinity",
+   "table": 2,
+   "status": "COMPLETE",
+   "players": [
+    7644,
+    39634
+   ],
+   "winner": 39634,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 10,
+   "round_id": 1620140,
+   "phase": 2,
+   "format": "infinity",
+   "table": 3,
+   "status": "COMPLETE",
+   "players": [
+    29739,
+    41528
+   ],
+   "winner": 29739,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 10,
+   "round_id": 1620140,
+   "phase": 2,
+   "format": "infinity",
+   "table": 4,
+   "status": "COMPLETE",
+   "players": [
+    227959,
+    15193
+   ],
+   "winner": 227959,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 10,
+   "round_id": 1620140,
+   "phase": 2,
+   "format": "infinity",
+   "table": 5,
+   "status": "COMPLETE",
+   "players": [
+    595851,
+    22772
+   ],
+   "winner": 22772,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 10,
+   "round_id": 1620140,
+   "phase": 2,
+   "format": "infinity",
+   "table": 6,
+   "status": "COMPLETE",
+   "players": [
+    8999,
+    74838
+   ],
+   "winner": 8999,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 10,
+   "round_id": 1620140,
+   "phase": 2,
+   "format": "infinity",
+   "table": 7,
+   "status": "COMPLETE",
+   "players": [
+    7337,
+    37302
+   ],
+   "winner": 7337,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 10,
+   "round_id": 1620140,
+   "phase": 2,
+   "format": "infinity",
+   "table": 8,
+   "status": "COMPLETE",
+   "players": [
+    29008,
+    41871
+   ],
+   "winner": 41871,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 10,
+   "round_id": 1620140,
+   "phase": 2,
+   "format": "infinity",
+   "table": 9,
+   "status": "COMPLETE",
+   "players": [
+    20329,
+    20766
+   ],
+   "winner": 20766,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 10,
+   "round_id": 1620140,
+   "phase": 2,
+   "format": "infinity",
+   "table": 10,
+   "status": "COMPLETE",
+   "players": [
+    29320,
+    42681
+   ],
+   "winner": 42681,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 10,
+   "round_id": 1620140,
+   "phase": 2,
+   "format": "infinity",
+   "table": 11,
+   "status": "COMPLETE",
+   "players": [
+    8730,
+    6809
+   ],
+   "winner": 6809,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 10,
+   "round_id": 1620140,
+   "phase": 2,
+   "format": "infinity",
+   "table": 12,
+   "status": "COMPLETE",
+   "players": [
+    7157,
+    42490
+   ],
+   "winner": 7157,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 10,
+   "round_id": 1620140,
+   "phase": 2,
+   "format": "infinity",
+   "table": 13,
+   "status": "COMPLETE",
+   "players": [
+    7566,
+    38899
+   ],
+   "winner": 7566,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 10,
+   "round_id": 1620140,
+   "phase": 2,
+   "format": "infinity",
+   "table": 14,
+   "status": "COMPLETE",
+   "players": [
+    603407,
+    242285
+   ],
+   "winner": 242285,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 10,
+   "round_id": 1620140,
+   "phase": 2,
+   "format": "infinity",
+   "table": 15,
+   "status": "COMPLETE",
+   "players": [
+    23822,
+    603406
+   ],
+   "winner": 23822,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 10,
+   "round_id": 1620140,
+   "phase": 2,
+   "format": "infinity",
+   "table": 16,
+   "status": "COMPLETE",
+   "players": [
+    603373,
+    41843
+   ],
+   "winner": 41843,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 10,
+   "round_id": 1620140,
+   "phase": 2,
+   "format": "infinity",
+   "table": 17,
+   "status": "COMPLETE",
+   "players": [
+    18546,
+    41853
+   ],
+   "winner": 41853,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 10,
+   "round_id": 1620140,
+   "phase": 2,
+   "format": "infinity",
+   "table": -1,
+   "status": "COMPLETE",
+   "players": [
+    31078
+   ],
+   "winner": 31078,
+   "games": [
+    null,
+    null
+   ],
+   "draws": null,
+   "bye": true,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 11,
+   "round_id": 1620141,
+   "phase": 2,
+   "format": "infinity",
+   "table": 1,
+   "status": "COMPLETE",
+   "players": [
+    30812,
+    39634
+   ],
+   "winner": 30812,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 11,
+   "round_id": 1620141,
+   "phase": 2,
+   "format": "infinity",
+   "table": 2,
+   "status": "COMPLETE",
+   "players": [
+    227959,
+    30715
+   ],
+   "winner": 227959,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 11,
+   "round_id": 1620141,
+   "phase": 2,
+   "format": "infinity",
+   "table": 3,
+   "status": "COMPLETE",
+   "players": [
+    22772,
+    29739
+   ],
+   "winner": 22772,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 11,
+   "round_id": 1620141,
+   "phase": 2,
+   "format": "infinity",
+   "table": 4,
+   "status": "COMPLETE",
+   "players": [
+    41528,
+    7644
+   ],
+   "winner": 41528,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 11,
+   "round_id": 1620141,
+   "phase": 2,
+   "format": "infinity",
+   "table": 5,
+   "status": "COMPLETE",
+   "players": [
+    15193,
+    41871
+   ],
+   "winner": 15193,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 11,
+   "round_id": 1620141,
+   "phase": 2,
+   "format": "infinity",
+   "table": 6,
+   "status": "COMPLETE",
+   "players": [
+    20766,
+    7337
+   ],
+   "winner": 20766,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 11,
+   "round_id": 1620141,
+   "phase": 2,
+   "format": "infinity",
+   "table": 7,
+   "status": "COMPLETE",
+   "players": [
+    42681,
+    8999
+   ],
+   "winner": 8999,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 11,
+   "round_id": 1620141,
+   "phase": 2,
+   "format": "infinity",
+   "table": 8,
+   "status": "COMPLETE",
+   "players": [
+    20329,
+    74838
+   ],
+   "winner": 74838,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 11,
+   "round_id": 1620141,
+   "phase": 2,
+   "format": "infinity",
+   "table": 9,
+   "status": "COMPLETE",
+   "players": [
+    37302,
+    23822
+   ],
+   "winner": 37302,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 11,
+   "round_id": 1620141,
+   "phase": 2,
+   "format": "infinity",
+   "table": 10,
+   "status": "COMPLETE",
+   "players": [
+    7157,
+    6809
+   ],
+   "winner": 6809,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 11,
+   "round_id": 1620141,
+   "phase": 2,
+   "format": "infinity",
+   "table": 11,
+   "status": "COMPLETE",
+   "players": [
+    7566,
+    29008
+   ],
+   "winner": 7566,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 11,
+   "round_id": 1620141,
+   "phase": 2,
+   "format": "infinity",
+   "table": 12,
+   "status": "COMPLETE",
+   "players": [
+    595851,
+    242285
+   ],
+   "winner": 242285,
+   "games": [
+    1,
+    0
+   ],
+   "draws": 1,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 11,
+   "round_id": 1620141,
+   "phase": 2,
+   "format": "infinity",
+   "table": 13,
+   "status": "COMPLETE",
+   "players": [
+    38899,
+    603407
+   ],
+   "winner": 38899,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 11,
+   "round_id": 1620141,
+   "phase": 2,
+   "format": "infinity",
+   "table": 14,
+   "status": "COMPLETE",
+   "players": [
+    31078,
+    41853
+   ],
+   "winner": 31078,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 11,
+   "round_id": 1620141,
+   "phase": 2,
+   "format": "infinity",
+   "table": 15,
+   "status": "COMPLETE",
+   "players": [
+    41843,
+    603406
+   ],
+   "winner": 603406,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 11,
+   "round_id": 1620141,
+   "phase": 2,
+   "format": "infinity",
+   "table": -1,
+   "status": "COMPLETE",
+   "players": [
+    603373
+   ],
+   "winner": 603373,
+   "games": [
+    null,
+    null
+   ],
+   "draws": null,
+   "bye": true,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 12,
+   "round_id": 1620941,
+   "phase": 3,
+   "format": "core",
+   "table": 1,
+   "status": "COMPLETE",
+   "players": [
+    30812,
+    41528
+   ],
+   "winner": 30812,
+   "games": [
+    3,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 12,
+   "round_id": 1620941,
+   "phase": 3,
+   "format": "core",
+   "table": 2,
+   "status": "COMPLETE",
+   "players": [
+    30715,
+    29739
+   ],
+   "winner": 30715,
+   "games": [
+    3,
+    2
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 12,
+   "round_id": 1620941,
+   "phase": 3,
+   "format": "core",
+   "table": 3,
+   "status": "COMPLETE",
+   "players": [
+    39634,
+    15193
+   ],
+   "winner": 15193,
+   "games": [
+    3,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 12,
+   "round_id": 1620941,
+   "phase": 3,
+   "format": "core",
+   "table": 4,
+   "status": "COMPLETE",
+   "players": [
+    227959,
+    22772
+   ],
+   "winner": 22772,
+   "games": [
+    3,
+    2
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 13,
+   "round_id": 1620942,
+   "phase": 3,
+   "format": "core",
+   "table": 1,
+   "status": "COMPLETE",
+   "players": [
+    30812,
+    22772
+   ],
+   "winner": 30812,
+   "games": [
+    3,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 13,
+   "round_id": 1620942,
+   "phase": 3,
+   "format": "core",
+   "table": 2,
+   "status": "COMPLETE",
+   "players": [
+    30715,
+    15193
+   ],
+   "winner": 30715,
+   "games": [
+    3,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  },
+  {
+   "round": 14,
+   "round_id": 1622302,
+   "phase": 4,
+   "format": "sealed",
+   "table": 1,
+   "status": "COMPLETE",
+   "players": [
+    30812,
+    30715
+   ],
+   "winner": 30715,
+   "games": [
+    2,
+    1
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false,
+   "manual": true
+  },
+  {
+   "round": 14,
+   "round_id": 1622302,
+   "phase": 4,
+   "format": "core",
+   "table": 1,
+   "status": "COMPLETE",
+   "players": [
+    30812,
+    30715
+   ],
+   "winner": 30715,
+   "games": [
+    2,
+    0
+   ],
+   "draws": 0,
+   "bye": false,
+   "id_draw": false,
+   "double_loss": false
+  }
+ ],
  "players": [
   {
    "user_id": 6809,
@@ -61,11 +4980,11 @@
     "core": "ee85010a-cec4-473e-a7f7-955f119ecb04",
     "infinity": "d2bc7b5a-e0b6-47e9-b1fa-d97a8feca0f2"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 6,
+   "losses": 5,
    "draws": 0,
-   "final_place": null
+   "final_place": 15
   },
   {
    "user_id": 7157,
@@ -76,11 +4995,11 @@
     "core": "f37f8a49-80cb-46d8-ae48-8b889ffcfff7",
     "infinity": "d95d8557-39f8-48f9-abb8-4b4256df8066"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 5,
+   "losses": 6,
    "draws": 0,
-   "final_place": null
+   "final_place": 23
   },
   {
    "user_id": 7337,
@@ -91,11 +5010,11 @@
     "core": "8d12f321-015b-4ab8-8dc5-11b91dec8e87",
     "infinity": "301e7869-0de6-4d2d-b2f6-102f1f648e58"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 6,
+   "losses": 5,
    "draws": 0,
-   "final_place": null
+   "final_place": 12
   },
   {
    "user_id": 7566,
@@ -106,11 +5025,11 @@
     "core": "05a200a9-fefd-45e1-a301-a25eb54d3309",
     "infinity": "9b9ee4da-a79a-49fa-98af-c041bb2fc4a0"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 6,
+   "losses": 5,
    "draws": 0,
-   "final_place": null
+   "final_place": 18
   },
   {
    "user_id": 7644,
@@ -121,11 +5040,11 @@
     "core": "c0f06a9c-c872-4ad1-9549-0635e015da46",
     "infinity": "32abc095-a499-4534-bf29-ea7e7d66a406"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 6,
+   "losses": 5,
    "draws": 0,
-   "final_place": null
+   "final_place": 11
   },
   {
    "user_id": 8730,
@@ -136,11 +5055,11 @@
     "core": "ef52962a-4029-4c7f-b988-7afaf0f69f4e",
     "infinity": "041bffa3-74a5-450f-93a1-5afe50c4e308"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 4,
+   "losses": 6,
    "draws": 0,
-   "final_place": null
+   "final_place": 27
   },
   {
    "user_id": 8999,
@@ -151,11 +5070,11 @@
     "core": "5b4135d7-420b-4555-b1a0-ee3d6a5e8610",
     "infinity": "9e3c3514-9c44-409f-9b02-3a767938c84f"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 7,
+   "losses": 4,
    "draws": 0,
-   "final_place": null
+   "final_place": 10
   },
   {
    "user_id": 11933,
@@ -166,11 +5085,11 @@
     "core": "8263fd63-2442-48bb-a309-f47f0033e8b1",
     "infinity": "0a8beebc-b094-41a9-acae-be1bcb5507c0"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 2,
+   "losses": 7,
    "draws": 0,
-   "final_place": null
+   "final_place": 37
   },
   {
    "user_id": 15193,
@@ -181,11 +5100,11 @@
     "core": "e030a744-6297-4a74-8c5c-3cafb6acc2fd",
     "infinity": "3a3adcba-47c5-4810-ab07-3d356c63e3ed"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 8,
+   "losses": 5,
    "draws": 0,
-   "final_place": null
+   "final_place": 4
   },
   {
    "user_id": 18546,
@@ -196,11 +5115,11 @@
     "core": "619c74f6-c0c2-4171-a591-b0d33104b5a5",
     "infinity": "8e445ead-4cb6-4cd8-91d8-fee72ecee37c"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 3,
+   "losses": 7,
    "draws": 0,
-   "final_place": null
+   "final_place": 35
   },
   {
    "user_id": 20329,
@@ -211,11 +5130,11 @@
     "core": "b970e7eb-af6f-4747-bb1e-15c6c058bee5",
     "infinity": "99b84763-3efc-42eb-ab76-4f7e7142d062"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 5,
+   "losses": 6,
    "draws": 0,
-   "final_place": null
+   "final_place": 20
   },
   {
    "user_id": 20766,
@@ -226,11 +5145,11 @@
     "core": "c78c88eb-1347-4bf8-a3dd-f1370c83add7",
     "infinity": "1b426985-ae09-4efa-b21e-b6b3574e286d"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 7,
+   "losses": 4,
    "draws": 0,
-   "final_place": null
+   "final_place": 9
   },
   {
    "user_id": 22772,
@@ -241,11 +5160,11 @@
     "core": "6ae88429-2077-4c48-9e82-ba3f2baf7f72",
     "infinity": "4bcac8c4-d719-4d5b-8089-7dd8cebc2a46"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 9,
+   "losses": 4,
    "draws": 0,
-   "final_place": null
+   "final_place": 3
   },
   {
    "user_id": 23822,
@@ -256,11 +5175,11 @@
     "core": "c9a5b651-d6eb-43f9-ad6f-e3fd22d5e2a9",
     "infinity": "d2ec4d38-cec3-48de-8b81-5597ed086cb2"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 5,
+   "losses": 6,
    "draws": 0,
-   "final_place": null
+   "final_place": 22
   },
   {
    "user_id": 29008,
@@ -271,11 +5190,11 @@
     "core": "de0df273-4f8c-41f4-8665-8227b467473a",
     "infinity": "91406b81-bf0c-4038-b3e7-683b29e8273b"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 5,
+   "losses": 6,
    "draws": 0,
-   "final_place": null
+   "final_place": 24
   },
   {
    "user_id": 29320,
@@ -286,11 +5205,11 @@
     "core": "22fe53b6-99f7-443d-a47c-2df9b5d63f85",
     "infinity": "52b11a09-6c73-456f-b6c5-5001bb454adf"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 4,
+   "losses": 6,
    "draws": 0,
-   "final_place": null
+   "final_place": 31
   },
   {
    "user_id": 29739,
@@ -301,11 +5220,11 @@
     "core": "9b24ebc1-17ae-4bdc-8eec-7dabeef17c7b",
     "infinity": "fd806658-3cfe-486c-bce9-d4c75fbfd1f9"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 7,
+   "losses": 5,
    "draws": 0,
-   "final_place": null
+   "final_place": 7
   },
   {
    "user_id": 30715,
@@ -317,10 +5236,10 @@
     "infinity": "f981a7dd-4bc6-48a7-b96f-22124791c697"
    },
    "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "wins": 11,
+   "losses": 3,
    "draws": 0,
-   "final_place": null
+   "final_place": 1
   },
   {
    "user_id": 30812,
@@ -331,11 +5250,11 @@
     "core": "76249808-6131-4ddf-bc0c-e2970e2cc0d6",
     "infinity": "364e255b-db7f-4556-b0a2-ae0f3c8fd331"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 11,
+   "losses": 3,
    "draws": 0,
-   "final_place": null
+   "final_place": 2
   },
   {
    "user_id": 31078,
@@ -346,11 +5265,11 @@
     "core": "41815b0a-f838-4b06-94f3-35e450f6cec9",
     "infinity": "734840f5-7554-4f9c-9f14-bed61860c971"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 5,
+   "losses": 6,
    "draws": 0,
-   "final_place": null
+   "final_place": 26
   },
   {
    "user_id": 37302,
@@ -361,11 +5280,11 @@
     "core": "80b3a233-7dea-4a81-b1d6-075a0f7fa5fd",
     "infinity": "5888e6f1-2d3d-4035-80d5-10900d1e8bd3"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 6,
+   "losses": 5,
    "draws": 0,
-   "final_place": null
+   "final_place": 16
   },
   {
    "user_id": 38899,
@@ -376,11 +5295,11 @@
     "core": "af1507fb-85c4-4cd2-8edc-2bab0ca47841",
     "infinity": "bcc74933-0f2a-4193-930a-6e2a4805a20f"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 5,
+   "losses": 6,
    "draws": 0,
-   "final_place": null
+   "final_place": 21
   },
   {
    "user_id": 39634,
@@ -391,11 +5310,11 @@
     "core": "7f8409af-092a-467b-a81d-e903f395fe2f",
     "infinity": "837b89f7-13b9-4b69-9662-9b0e6fb63145"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 8,
+   "losses": 4,
    "draws": 0,
-   "final_place": null
+   "final_place": 5
   },
   {
    "user_id": 41528,
@@ -406,11 +5325,11 @@
     "core": "31c014e6-17b5-4e4d-b567-63211e56540a",
     "infinity": "7e7472de-31af-4c64-bf3c-2639b1b9c436"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 7,
+   "losses": 5,
    "draws": 0,
-   "final_place": null
+   "final_place": 8
   },
   {
    "user_id": 41843,
@@ -421,11 +5340,11 @@
     "core": "ec777f54-e20d-461d-ab49-c559dfb2d455",
     "infinity": "575dc746-1e37-462d-b836-b127faa90e22"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 4,
+   "losses": 7,
    "draws": 0,
-   "final_place": null
+   "final_place": 33
   },
   {
    "user_id": 41853,
@@ -436,11 +5355,11 @@
     "core": "88580067-f0cf-430f-b73a-fb4fe118d479",
     "infinity": "b43f9659-b6fb-4051-8ae7-016fde65791c"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 4,
+   "losses": 7,
    "draws": 0,
-   "final_place": null
+   "final_place": 32
   },
   {
    "user_id": 41871,
@@ -451,11 +5370,11 @@
     "core": "e08349f5-33e5-493c-8221-32f3cbff77c0",
     "infinity": "d7bf75ef-213a-47b9-a786-031bcd0d52e7"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 6,
+   "losses": 5,
    "draws": 0,
-   "final_place": null
+   "final_place": 14
   },
   {
    "user_id": 42490,
@@ -466,11 +5385,11 @@
     "core": "e6b56cc2-d267-4ba0-9a3c-8dc9dc113ea9",
     "infinity": "d25ae592-8a21-40c6-bc6a-9302d27328a8"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 4,
+   "losses": 6,
    "draws": 0,
-   "final_place": null
+   "final_place": 30
   },
   {
    "user_id": 42681,
@@ -481,11 +5400,11 @@
     "core": "da8406f0-83f6-4eba-8dbf-6d77f3a1db08",
     "infinity": "4a6435af-49ad-4d89-8d43-904e628ab127"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 6,
+   "losses": 5,
    "draws": 0,
-   "final_place": null
+   "final_place": 17
   },
   {
    "user_id": 74838,
@@ -496,11 +5415,11 @@
     "core": "47f093ac-2b42-45d2-a078-9d98362e1ea9",
     "infinity": "541e098b-8812-49cc-84b2-5f1b176cc4ac"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 6,
+   "losses": 5,
    "draws": 0,
-   "final_place": null
+   "final_place": 13
   },
   {
    "user_id": 227959,
@@ -511,11 +5430,11 @@
     "core": "233561b2-9916-43c9-9a63-e1905cc82686",
     "infinity": "f63b0145-b9d5-451f-a9ec-07d5c6118443"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 8,
+   "losses": 4,
    "draws": 0,
-   "final_place": null
+   "final_place": 6
   },
   {
    "user_id": 242283,
@@ -526,11 +5445,11 @@
     "core": "4731c735-dca4-471b-a8d1-b8008b870266",
     "infinity": "fe756414-fefa-418c-905b-9669753b1a35"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 2,
+   "losses": 7,
    "draws": 0,
-   "final_place": null
+   "final_place": 36
   },
   {
    "user_id": 242285,
@@ -541,11 +5460,11 @@
     "core": "356a489b-42ec-41b5-ae62-4bb14f0b2e02",
     "infinity": "d72bae39-7ec9-41d2-b8a8-ee74292d7fd6"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 6,
+   "losses": 5,
    "draws": 0,
-   "final_place": null
+   "final_place": 19
   },
   {
    "user_id": 265940,
@@ -556,11 +5475,11 @@
     "core": "824b2e20-bf69-4836-b916-ae031fa40086",
     "infinity": "1564500d-9548-47c1-85d4-3e3a47eec45d"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 1,
+   "losses": 8,
    "draws": 0,
-   "final_place": null
+   "final_place": 38
   },
   {
    "user_id": 595851,
@@ -571,11 +5490,11 @@
     "core": "06d7a191-3f66-440b-8329-f93298a39b80",
     "infinity": "fe75eee3-cdfa-4bcd-a590-bb452764be62"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 5,
+   "losses": 6,
    "draws": 0,
-   "final_place": null
+   "final_place": 25
   },
   {
    "user_id": 603373,
@@ -586,11 +5505,11 @@
     "core": "d2817a76-b6e9-4b52-8f92-be5bda0b5b79",
     "infinity": "8bbcaa13-4828-4038-866a-e40702b65125"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 4,
+   "losses": 7,
    "draws": 0,
-   "final_place": null
+   "final_place": 28
   },
   {
    "user_id": 603406,
@@ -601,11 +5520,11 @@
     "core": "9786dff0-684a-4c3e-b42e-e6c10017e782",
     "infinity": "b7a58fdd-915a-4b8e-b2a5-14b41c51df7a"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 4,
+   "losses": 7,
    "draws": 0,
-   "final_place": null
+   "final_place": 34
   },
   {
    "user_id": 603407,
@@ -616,11 +5535,11 @@
     "core": "1438c44a-f21e-4b19-9ad7-e542c9ed785a",
     "infinity": "4fab7252-34a3-4de2-b91b-8a1e35503916"
    },
-   "status": "COMPLETE",
-   "wins": 0,
-   "losses": 0,
+   "status": "ELIMINATED",
+   "wins": 4,
+   "losses": 7,
    "draws": 0,
-   "final_place": null
+   "final_place": 29
   }
  ],
  "decks": {
