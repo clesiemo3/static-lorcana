@@ -164,7 +164,7 @@ def fetch_division(client: Client, div: dict, old: dict | None, log) -> dict | N
         for r in client.registrations(div["id"]):
             u = r.get("user") or {}
             people[str(u.get("id"))] = [r.get("best_identifier") or u.get("best_identifier"),
-                                        pic_of(u.get("game_user_profile_picture_url"))]
+                                        pic_of(r.get("full_profile_picture_url") or u.get("game_user_profile_picture_url"))]
 
     return {
         "id": div["id"], "name": div["name"], "title": ev.get("name"), "url": event_url(div["id"]),

@@ -432,7 +432,7 @@ function meta() {
       // Tint by how lopsided it is, faded for small samples (1-0 shouldn't shout).
       const r = w / n, conf = Math.min(1, n / (games ? 20 : 10)), alpha = x => (Math.min(.45, x * 1.2) * conf).toFixed(3);
       const tint = r >= .5 ? `rgba(47,140,67,${alpha(r - .5)})` : `rgba(207,18,54,${alpha(.5 - r)})`;
-      return `<td style="background:${tint}" title="${w}-${l}${!games && c.D ? '-' + c.D : ''} ${games ? 'games' : 'matches'}">${Math.round(r * 100)}<br><small style="color:var(--muted)">${n}</small></td>`;
+      return `<td style="background:${tint}" title="${w}-${l}${!games && c.D ? '-' + c.D : ''} ${games ? 'games' : 'matches'}">${Math.round(r * 100)}%<br><small style="color:var(--muted)">${n}</small></td>`;
     }).join('')}</tr>`).join('')}</tbody></table></div>
     <p class="note" style="margin:8px 0 0">Win % of the row's ink pair against the column's in Swiss, with the number of ${games ? 'games' : 'matches'} under it; colours fade when there are only a few. Mirrors aren't counted.</p></div>`;
   return `<p class="note">From the ink colours Play Hub shows for each player's deck. Win rates are Swiss matches against other ink pairs; mirrors are left out.</p>
