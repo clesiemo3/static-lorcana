@@ -112,6 +112,27 @@ Published tools are in `tools/`; drafts are in `draft_tools/`.
     favorite card images, cropped from the announcement cards. Players
     without a portrait show their initials.
 
+- **Events** (`events/`, generated into `tools/events/`): a hub of event
+  pages for CCQs and DLCs. Each page has standings with Play Hub's
+  tiebreakers (OMW%, GW%, OGW%), round-by-round pairings with feature
+  matches, a top cut bracket seeded from final Swiss ranks, the stream, and
+  a search that finds a name or team tag (`[RoV]`, any case) across every
+  division. Where Play Hub shows deck ink colours (DLCs), players show them
+  and a Meta tab adds the field by ink pair, non-mirror win rates, Day 2 and
+  top cut conversion and a matchup matrix.
+  - `events/events.toml` lists the events. Add one from its Play Hub
+    link(s) with `uv run python3 events/add.py <url> [<url> ...] --stream <url>`
+    (several links make one page with a division each), then fetch it with
+    `uv run python3 events/update.py <slug>` and commit `events/data/`.
+  - While an event is live (its dates from `events.toml`, minus 2 hours,
+    plus 4, until Play Hub marks every division complete),
+    `.github/workflows/events-refresh.yml` starts the deploy every 10 minutes
+    and `events/update.py --ci` refreshes it. The cron checks every half
+    hour, so nothing needs starting by hand; `gh workflow run
+    events-refresh.yml` starts it sooner. The published data is the cache
+    between runs: completed rounds aren't fetched again, and nothing is
+    committed during the event.
+
 - **Worlds 2026 Hub** (`worlds_hub/`, generated): the Disney Lorcana World
   Championship (Aulani, Dec 4–6, 2026). Standings with a photo per player;
   pick a player to see their record by format, every round, and all three

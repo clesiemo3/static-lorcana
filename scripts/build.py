@@ -22,12 +22,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from events import build as events_hub  # noqa: E402
 from events_calendar import build as events_calendar  # noqa: E402
 from for_sale import build as for_sale  # noqa: E402
 from rov_roster import build as rov_roster  # noqa: E402
 from worlds_hub import build as worlds_hub  # noqa: E402
 
-GENERATORS = [events_calendar, for_sale, rov_roster, worlds_hub]
+GENERATORS = [events_calendar, events_hub, for_sale, rov_roster, worlds_hub]
 TOOLS = ROOT / "tools"
 DRAFTS = ROOT / "draft_tools"
 OUT = ROOT / "_site"
@@ -58,10 +59,12 @@ def main() -> None:
     sources += [(gen.build(OUT / "tools"), False) for gen in GENERATORS]
 
     entries = []
-    for path, draft in sorted(sources, key=lambda s: s[0].name):
+    # A generated tool may live in its own folder (events/index.html).
+    href = lambda p: p.relative_to(OUT).as_posix() if p.is_relative_to(OUT) else f"tools/{p.name}"
+    for path, draft in sorted(sources, key=lambda s: href(s[0])):
         page = path.read_text(encoding="utf-8")
         entries.append({
-            "href": f"tools/{path.name}",
+            "href": href(path),
             "title": title(page) or path.stem,
             "description": meta(page, "description"),
             "draft": draft,

@@ -1,0 +1,44 @@
+name: Events refresh
+
+# Keeps the Events hub (tools/events/) current while a CCQ or DLC is live:
+# starts the deploy workflow every 10 minutes, whose events/update.py --ci
+# step fetches the live events' results from Play Hub. GitHub's scheduled runs
+# are often late, so the half-hourly cron only checks whether an event is live
+# (events.toml dates, minus 2h, plus 4h, until Play Hub marks it complete) and
+# then loops; a single-day CCQ is one run, a 3-day DLC chains runs. Jobs are
+# capped at 6 hours, so a run loops for 5.5 and starts the next if still live.
+# Start it by hand from the Actions tab or: gh workflow run events-refresh.yml
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: events-refresh
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          stop=$(( $(date +%s) + 330 * 60 ))
+          while [ "$(date +%s)" -lt "$stop" ]; do
+            if ! python3 events/update.py --any-live; then
+              echo "No event is live; stopping."
+              exit 0
+            fi
+            gh workflow run deploy.yml --ref main || echo "Couldn't start the deploy; trying again next time."
+            sleep 600
+          done
+          python3 events/update.py --any-live && gh workflow run events-refresh.yml --ref main || true

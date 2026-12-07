@@ -5,7 +5,9 @@ name: Deploy site
 # and descriptions, and publishes _site/ to GitHub Pages. The daily run
 # refreshes For Sale prices; tcgcsv.com updates around 20:00 UTC. Worlds 2026
 # is over, so the Worlds Hub's data.json is final and committed;
-# update.py --if-live does nothing outside the event.
+# update.py --if-live does nothing outside the event. While a CCQ or DLC on
+# the Events hub is live, events-refresh.yml starts this workflow every 10
+# minutes, and events/update.py --ci refreshes that event's results.
 
 on:
   push:
@@ -32,6 +34,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: python3 worlds_hub/update.py --if-live
+      # Events hub: refreshes live events from Play Hub, keeps the rest as published.
+      - run: python3 events/update.py --ci
       - run: python3 scripts/build.py
       - uses: actions/upload-pages-artifact@v5
         with:

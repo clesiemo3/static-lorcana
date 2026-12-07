@@ -1,0 +1,261 @@
+"""Fetch the events in events.toml from Play Hub into events/data/<slug>.json.
+
+Each event's divisions (Play Hub events) are saved with their rounds, every
+match, the latest standings (rank, record, OMW%, GW%, OGW%) and, where Play Hub
+shows them, each player's ink colours. Matches of completed rounds never
+change, so they're reused from the previous data and only open rounds are
+fetched again: a live refresh is a few requests per division.
+
+    python3 events/update.py                 # refresh every event
+    python3 events/update.py <slug> ...      # refresh these events
+    python3 events/update.py --ci            # deploy: refresh live events only
+    python3 events/update.py --any-live      # exit 0 if an event is live now
+
+--ci starts from the published data (the deployed site is the cache between
+runs, so nothing needs committing during an event) and fetches an event only
+when it's live, when it has no data yet, or when its divisions changed.
+Standard library only, so CI needs no installs.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+import tomllib
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+
+from rov_roster.lsa.api import ApiError, Client, event_url  # noqa: E402
+
+CONFIG = HERE / "events.toml"
+DATA_DIR = HERE / "data"
+PUBLISHED = "https://clesiemo3.com/static-lorcana/tools/events/"
+BEFORE, AFTER = timedelta(hours=2), timedelta(hours=4)
+PIC_PREFIX = "/profile/"
+
+# Match flags (a bitmask in each match row).
+BYE, DRAW, DOUBLE_LOSS, FEATURE, DONE = 1, 2, 4, 8, 16
+
+
+def load_events() -> list[dict]:
+    with open(CONFIG, "rb") as f:
+        return tomllib.load(f).get("event", [])
+
+
+def when(s: str) -> datetime:
+    return datetime.fromisoformat(s)
+
+
+def is_live(ev: dict, data: dict | None, now: datetime) -> bool:
+    """In the event's refresh window and not finished on Play Hub."""
+    if ev.get("link") or not ev.get("divisions"):
+        return False
+    if not when(ev["start"]) - BEFORE <= now <= when(ev["end"]) + AFTER:
+        return False
+    return not (data and data.get("status") == "complete")
+
+
+def pic_of(url: str | None) -> str | None:
+    """Play Hub avatars are stock images; keep just the file name."""
+    return url.split(PIC_PREFIX, 1)[1] if url and PIC_PREFIX in url else None
+
+
+def inks_of(ues: dict) -> str | None:
+    label = ues.get("deck_descriptor_label") or {}
+    for part in label.get("parts") or []:
+        syms = [s.get("name") for s in part.get("symbols") or [] if s.get("name")]
+        if syms:
+            return "/".join(syms)
+    return None
+
+
+def fetch_division(client: Client, div: dict, old: dict | None, log) -> dict | None:
+    try:
+        ev = client.event(div["id"])
+    except ApiError as e:
+        log(f"  {div['name']} ({div['id']}): not available on Play Hub ({e}); skipped")
+        return None
+    log(f"  {div['name']}: {ev.get('name')} ({ev.get('display_status')})")
+
+    # Old matches by round id, for rounds that were already complete.
+    cached: dict[int, list] = {}
+    if old:
+        for i, rd in enumerate(old.get("rounds", [])):
+            if rd.get("status") == "COMPLETE":
+                cached[rd["id"]] = [m for m in old["matches"] if m[0] == i]
+
+    people: dict[str, list] = dict(old.get("people", {})) if old else {}
+    inks: dict[str, str] = dict(old.get("inks", {})) if old else {}
+
+    def person(uid, ues: dict, player: dict | None = None):
+        if uid is None:
+            return
+        name = ues.get("best_identifier") or (player or {}).get("best_identifier") or f"Player {uid}"
+        pic = pic_of(ues.get("full_profile_picture_url") or (player or {}).get("game_user_profile_picture_url"))
+        people[str(uid)] = [name, pic]
+        ink = inks_of(ues)
+        if ink:
+            inks[str(uid)] = ink
+
+    phases, rounds, matches, latest = [], [], [], None
+    for p_i, ph in enumerate(sorted(ev.get("tournament_phases", []), key=lambda p: p["order_in_phases"])):
+        elim = "ELIMINATION" in (ph.get("round_type") or "")
+        phases.append({"name": ph.get("phase_name"), "elim": elim, "status": ph.get("status"),
+                       "planned": ph.get("number_of_rounds"), "cut": ph.get("rank_required_to_enter_phase"),
+                       "best_of": 2 * (ph.get("effective_maximum_number_of_game_wins_per_match") or 2) - 1})
+        for rd in sorted(ph.get("rounds", []), key=lambda r: r.get("round_number") or 0):
+            if rd.get("round_type") == "DECKBUILDING":
+                continue
+            r_i = len(rounds)
+            rounds.append({"id": rd["id"], "n": rd.get("round_number"), "phase": p_i, "status": rd.get("status"),
+                           "standings": rd.get("standings_status") == "GENERATED"})
+            if rd["id"] in cached and rd.get("status") == "COMPLETE":
+                matches += [[r_i, *m[1:]] for m in cached[rd["id"]]]
+            elif rd.get("status") in ("COMPLETE", "IN_PROGRESS") or rd.get("pairings_status") == "GENERATED":
+                for m in client.round_matches(rd["id"]):
+                    rel = sorted(m.get("player_match_relationships") or [], key=lambda r: r.get("player_order") or 0)
+                    for r in rel:
+                        person((r.get("player") or {}).get("id"), r.get("user_event_status") or {}, r.get("player"))
+                    uids = [(r.get("player") or {}).get("id") for r in rel] or m.get("players") or []
+                    flags = ((BYE if m.get("match_is_bye") else 0)
+                             | (DRAW if m.get("match_is_intentional_draw") or m.get("match_is_unintentional_draw") else 0)
+                             | (DOUBLE_LOSS if m.get("match_is_loss") else 0)
+                             | (FEATURE if m.get("is_feature_match") else 0)
+                             | (DONE if m.get("status") == "COMPLETE" else 0))
+                    matches.append([r_i, m.get("table_number"), uids[0] if uids else None,
+                                    uids[1] if len(uids) > 1 else None, m.get("winning_player"),
+                                    m.get("games_won_by_winner") or 0, m.get("games_won_by_loser") or 0, flags])
+            if rd.get("standings_status") == "GENERATED":
+                latest = (r_i, rd)
+
+    # Top cut seeds: Swiss ranks at the end of Swiss. Later standings re-rank
+    # the top cut by how far each player got, so the bracket keeps these.
+    seeds = (old or {}).get("seeds") or {}
+    first_elim = next((i for i, p in enumerate(phases) if p["elim"]), None)
+    if not seeds and first_elim is not None and any(r["phase"] == first_elim for r in rounds):
+        swiss = [r for r in rounds if r["phase"] < first_elim and r["standings"]]
+        if swiss:
+            cut = phases[first_elim]["cut"] or 8
+            for s in client.round_standings(swiss[-1]["id"]):
+                uid = (s.get("player") or {}).get("id") or ((s.get("user_event_status") or {}).get("user") or {}).get("id")
+                if s.get("rank") and s["rank"] <= cut:
+                    seeds[str(uid)] = s["rank"]
+
+    standings = None
+    if latest:
+        r_i, rd = latest
+        rows = []
+        for s in client.round_standings(rd["id"]):
+            ues = s.get("user_event_status") or {}
+            uid = (s.get("player") or {}).get("id") or (ues.get("user") or {}).get("id")
+            person(uid, ues, s.get("player"))
+            w, l, d = (int(x) for x in (s.get("record") or "0-0-0").split("-")[:3])
+            rows.append([uid, s.get("rank"), w, l, d, s.get("match_points"),
+                         s.get("opponent_match_win_percentage"), s.get("game_win_percentage"),
+                         s.get("opponent_game_win_percentage"), 1 if ues.get("registration_status") == "DROPPED" else 0])
+        rows.sort(key=lambda r: r[1] or 1e9)
+        standings = {"round": r_i, "rows": rows}
+    elif not matches:
+        # Before round 1: the registered players, so people can find theirs.
+        for r in client.registrations(div["id"]):
+            u = r.get("user") or {}
+            people[str(u.get("id"))] = [r.get("best_identifier") or u.get("best_identifier"),
+                                        pic_of(u.get("game_user_profile_picture_url"))]
+
+    return {
+        "id": div["id"], "name": div["name"], "title": ev.get("name"), "url": event_url(div["id"]),
+        "status": ev.get("display_status"), "start": ev.get("start_datetime"), "end": ev.get("end_datetime"),
+        "players": ev.get("starting_player_count") or ev.get("registered_user_count"),
+        "capacity": ev.get("capacity"), "timezone": ev.get("timezone"),
+        "phases": phases, "rounds": rounds, "matches": matches, "standings": standings, "seeds": seeds,
+        "people": people, "inks": inks,
+    }
+
+
+def fetch_event(client: Client, ev: dict, old: dict | None, log) -> dict:
+    log(f"{ev['name']} ({ev['slug']})")
+    olds = {d["id"]: d for d in (old or {}).get("divisions", [])}
+    divs = [d for d in (fetch_division(client, div, olds.get(div["id"]), log) for div in ev["divisions"]) if d]
+    done = bool(divs) and all(d["status"] == "complete" for d in divs)
+    started = any(d["matches"] for d in divs)
+    return {
+        "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "slug": ev["slug"], "name": ev["name"], "kind": ev.get("kind"),
+        "status": "complete" if done else "live" if started else "upcoming",
+        "divisions": divs,
+    }
+
+
+def data_path(slug: str) -> Path:
+    return DATA_DIR / f"{slug}.json"
+
+
+def read(slug: str) -> dict | None:
+    p = data_path(slug)
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
+def download(slug: str) -> dict | None:
+    """The published copy of an event's data, if the site has one."""
+    url = f"{PUBLISHED}{slug}-data.json?t={int(datetime.now().timestamp())}"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "static-lorcana events"})
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            return json.load(resp)
+    except Exception:
+        return None
+
+
+def newest(slug: str) -> dict | None:
+    """The newer of the local and the published data: during an event the
+    site has fresher results than the repo, and afterwards a commit may."""
+    copies = [d for d in (read(slug), download(slug)) if d]
+    return max(copies, key=lambda d: d.get("updated", "")) if copies else None
+
+
+def write(data: dict) -> None:
+    DATA_DIR.mkdir(exist_ok=True)
+    data_path(data["slug"]).write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n",
+                                       encoding="utf-8")
+
+
+def main() -> None:
+    log = print
+    args = sys.argv[1:]
+    now = datetime.now(timezone.utc)
+    events = [e for e in load_events() if not e.get("link")]
+
+    if "--any-live" in args:
+        live = [e["slug"] for e in events if is_live(e, None, now) and is_live(e, newest(e["slug"]), now)]
+        log("Live: " + (", ".join(live) or "none"))
+        sys.exit(0 if live else 1)
+
+    client = Client()
+    if "--ci" in args:
+        for ev in events:
+            data = newest(ev["slug"])
+            ids = [d["id"] for d in (data or {}).get("divisions", [])]
+            changed = data is not None and set(ids) != {d["id"] for d in ev["divisions"]} - set(data.get("missing", []))
+            if data is None or changed or is_live(ev, data, now):
+                data = fetch_event(client, ev, data, log)
+                data["missing"] = sorted({d["id"] for d in ev["divisions"]} - {d["id"] for d in data["divisions"]})
+            if data:
+                write(data)
+        return
+
+    wanted = [a for a in args if not a.startswith("-")]
+    for ev in events:
+        if wanted and ev["slug"] not in wanted:
+            continue
+        data = fetch_event(client, ev, read(ev["slug"]), log)
+        data["missing"] = sorted({d["id"] for d in ev["divisions"]} - {d["id"] for d in data["divisions"]})
+        write(data)
+        log(f"  wrote {data_path(ev['slug']).relative_to(HERE.parent)}")
+
+
+if __name__ == "__main__":
+    main()
