@@ -1,0 +1,171 @@
+# TEMPLATE for an event's side events (Ticket planner). Copy to <slug>.toml,
+# point the event's `side` key in events.toml at it, and replace every value.
+# Example blocks below are from DLC Tampa 2026; delete what doesn't apply. Times are local (Eastern). Edit by hand when Pastimes
+# changes the schedule; keep each id stable, because shared plan links use it.
+#
+#   id       stable short id (f = Friday, s = Saturday, u = Sunday, o = on demand,
+#            m/y = main event and youth divisions)
+#   day      fri | sat | sun | od (on demand: the player picks a day and time)
+#   time     start, 24h local
+#   cost     entry in USD. With team = N, entry is for the whole team and
+#            prizes are per player, so each player pays cost / N.
+#   hours    expected length: the midpoint of Pastimes' "Event Duration"
+#   rounds   Swiss rounds, or single-elimination rounds when elim = true
+#   part     participation Prize Tix; win / loss: Prize Tix per round won / lost
+#   setup    hours of a single-elimination event spent before round 1 (drafting)
+#   packs    booster packs included in the entry
+#   prizes   non-ticket prizes, shown as notes
+#   place    extra Prize Tix by top-cut finish, [label, tix] pairs
+#   day2     a second block if you advance (Day 2 or top cut): { day, time, hours, label }
+#   day2_tix Prize Tix for advancing (main event Day 2)
+#   window   on-demand only: which On Demand hours apply (quick or long)
+#   kind     "main" for main events and youth divisions (entry comes with the badge)
+#   playhub  Play Hub link once it exists (shown on the planner)
+
+source = "<side event schedule URL>"
+checked = "<YYYY-MM-DD>"
+main_page = "<organizer's main event page URL>"
+badge_page = "<badge sales URL>"
+dates = { fri = "YYYY-MM-DD", sat = "YYYY-MM-DD", sun = "YYYY-MM-DD" }
+
+# On Demand hours by day. "quick": Pack Rush and Coconut; "long": single-elim Draft and Constructed.
+[on_demand]
+quick = { fri = ["11:00", "19:00"], sat = ["11:00", "19:00"], sun = ["10:00", "17:00"] }
+long = { fri = ["11:00", "18:00"], sat = ["11:00", "18:00"], sun = ["10:00", "16:00"] }
+
+[[badge]]
+id = "c"
+name = "Competitor badge"
+cost = 85
+tix = 2400
+note = "Includes one main event, side event access and Prize Tix"
+
+[[badge]]
+id = "a"
+name = "Attendee badge"
+cost = 35
+tix = 2400
+note = "Side event access and Prize Tix"
+
+prize_wall = [["Booster pack", 600], ["Playmat", 18000]]
+
+# ---- Main event (kind = "main": entry comes with the badge) ----------------------
+[[side]]
+id = "m1"
+day = "fri"
+time = "10:00"
+name = "Main Event 1"
+kind = "main"
+format = "Core Constructed"
+cost = 0
+hours = 11
+rounds = 8
+bo = 3
+day2 = { day = "sat", time = "09:00", hours = 10, label = "Day 2 (7 rounds)" }
+day2_tix = 10000
+prizes = ["Cut to Day 2 at 18 points (6-2)", "Day 2: 10,000 Prize Tix + Be Prepared playmat", "Top 8 on Sunday 9:00 AM (Bo5)", "Top 32: NA Championship invite"]
+playhub = ""
+
+
+# ---- Youth (pays per round) -------------------------------------------------------
+[[side]]
+id = "y1"
+day = "sat"
+time = "10:30"
+name = "Youth Division (8–12)"
+kind = "main"
+format = "Core Constructed"
+cost = 0
+hours = 8
+rounds = 6
+bo = 3
+win = 2000
+loss = 1000
+day2 = { day = "sun", time = "11:00", hours = 4, label = "Top 8" }
+prizes = ["Swiss rounds depend on enrollment (6 assumed)", "Top 8 on Sunday 11:00 AM: Syndrome playmat"]
+playhub = ""
+
+
+# ---- Swiss side event --------------------------------------------------------------
+[[side]]
+id = "f5"
+day = "fri"
+time = "14:00"
+name = "Core Constructed"
+format = "Core Constructed"
+cost = 25
+hours = 3.5
+rounds = 3
+bo = 3
+part = 1800
+win = 1000
+
+
+# ---- Team event: cost is per team --------------------------------------------------
+[[side]]
+id = "f4"
+day = "fri"
+time = "13:00"
+name = "2v2 Team – Core Constructed"
+format = "Core Constructed"
+team = 2
+cost = 50
+hours = 3
+rounds = 3
+bo = 1
+part = 1800
+win = 1000
+
+
+# ---- Limited with packs --------------------------------------------------------------
+[[side]]
+id = "f11"
+day = "fri"
+time = "17:00"
+name = "Booster Draft – Hyperia City"
+format = "Limited"
+cost = 35
+hours = 4
+rounds = 3
+bo = 3
+part = 1200
+win = 1000
+packs = 4
+
+
+# ---- CCQ: per-round tix, top 8 on Sunday, placement tix ------------------------------
+[[side]]
+id = "s3"
+day = "sat"
+time = "10:00"
+name = "CCQ – Infinity Constructed"
+format = "Infinity Constructed"
+cost = 60
+hours = 8.5
+rounds = 8
+bo = 3
+win = 1200
+loss = 600
+day2 = { day = "sun", time = "09:30", hours = 3.5, label = "Top 8" }
+place = [["5th–8th", 4000], ["3rd/4th", 8000], ["2nd", 12000], ["1st", 16000]]
+prizes = ["Participation: Mother Knows Best promo", "Top 32: foil promo", "Top 8: playmat", "1st: Championship invite"]
+playhub = ""
+
+
+# ---- On demand: single elimination ---------------------------------------------------
+[[side]]
+id = "o3"
+day = "od"
+window = "long"
+name = "On Demand – 8 Player Single Elim Booster Draft – Hyperia City"
+format = "Limited"
+cost = 35
+hours = 4
+setup = 1
+rounds = 3
+bo = 3
+elim = true
+win = 1800
+loss = 600
+packs = 4
+

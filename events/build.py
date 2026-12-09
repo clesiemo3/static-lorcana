@@ -9,6 +9,7 @@ Events with `link` (Worlds) only get a card on the hub. Standard library only.
 import html
 import json
 import shutil
+import tomllib
 from datetime import datetime
 from pathlib import Path
 
@@ -16,6 +17,7 @@ from events.update import data_path, load_events
 
 HERE = Path(__file__).resolve().parent
 TEMPLATE = HERE / "template.html"
+PLANNER = HERE / "planner.js"
 HUB = HERE / "hub.html"
 SUBDIR = "events"
 KIND = {"ccq": "CCQ", "dlc": "DLC", "worlds": "Worlds"}
@@ -23,6 +25,22 @@ KIND = {"ccq": "CCQ", "dlc": "DLC", "worlds": "Worlds"}
 
 def esc(s) -> str:
     return html.escape(str(s or ""), quote=True)
+
+
+def script_json(obj) -> str:
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def planner(ev: dict) -> str:
+    """The Ticket planner's data and code, for events with side events
+    (events.toml `side = "side/<slug>.toml"`); empty otherwise."""
+    if not ev.get("side"):
+        return ""
+    with open(HERE / ev["side"], "rb") as f:
+        side = tomllib.load(f)
+    side["slug"] = ev["slug"]
+    return (f'<script id="side-data" type="application/json">{script_json(side)}</script>\n'
+            f"<script>\n{PLANNER.read_text(encoding='utf-8')}</script>")
 
 
 def build(out_dir: Path) -> Path:
@@ -42,14 +60,16 @@ def build(out_dir: Path) -> Path:
             payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
             (out / f"{ev['slug']}-data.json").write_text(payload, encoding="utf-8")
             (out / f"{ev['slug']}-version.json").write_text(json.dumps({"updated": data["updated"]}) + "\n", encoding="utf-8")
-            meta = {k: ev.get(k) for k in ("slug", "name", "kind", "location", "timezone", "start", "end", "streams")}
+            meta = {k: ev.get(k) for k in ("slug", "name", "kind", "location", "timezone", "start", "end", "streams", "pending")}
             meta.update(updated=data["updated"], data=f"{ev['slug']}-data.json", version=f"{ev['slug']}-version.json")
             desc = f"{ev['name']}: live standings, pairings, OMW% and tiebreakers" + (
-                ", ink meta and matchups" if ev.get("kind") == "dlc" else "") + ", with team tag search."
+                ", ink meta and matchups" if ev.get("kind") == "dlc" else "") + ", with team tag search" + (
+                ", and a Prize Tix planner for side events." if ev.get("side") else ".")
             page = (TEMPLATE.read_text(encoding="utf-8")
                     .replace("__TITLE__", esc(ev["name"]))
                     .replace("__DESCRIPTION__", esc(desc))
-                    .replace("__EVENT_META__", json.dumps(meta, ensure_ascii=False).replace("</", "<\\/")))
+                    .replace("__EVENT_META__", json.dumps(meta, ensure_ascii=False).replace("</", "<\\/"))
+                    .replace("__PLANNER__", planner(ev)))
             (out / href).write_text(page, encoding="utf-8")
         else:
             continue  # no data yet: update.py hasn't fetched it

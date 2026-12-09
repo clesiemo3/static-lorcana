@@ -148,6 +148,7 @@ h3.sec { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; col
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" hidden aria-label="Player"></aside>
 <button class="newdata" id="newdata" hidden>New results are in · Refresh</button>
+__PLANNER__
 <script id="event-meta" type="application/json">__EVENT_META__</script>
 <script>
 (async () => {
@@ -181,6 +182,8 @@ $('#title').textContent = META.name;
 $('#sub').textContent = [META.location, dates].filter(Boolean).join(' · ');
 $('#links').innerHTML = [
   ...D.divisions.map(d => `<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(D.divisions.length > 1 ? d.name : 'Play Hub')} ↗</a>`),
+  // Divisions not on Play Hub yet (events.toml `pending`).
+  ...(META.pending || []).length ? [`<span>Play Hub links coming: ${META.pending.map(esc).join(' · ')}</span><br>`] : [],
   ...(META.streams || []).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">📺 ${esc(s.name || 'Stream')} ↗</a>`),
 ].join('');
 const updated = new Date(D.updated).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
@@ -231,10 +234,24 @@ function model(div) {
       else if (m.w) out = m.w === me.uid ? 'W' : 'L';
       const games = m.w ? (m.w === me.uid ? [gw, gl] : [gl, gw]) : null;
       me.res.push({ m, opp, out, games });
-      if (out && !m.r.ph.elim) me.rec[out]++;
     }
     return m;
   });
+  // Records count Swiss rounds that are fully reported, so everyone has played
+  // the same number of rounds. A round in progress shows in pairings, not here.
+  let settled = -1;
+  for (const r of rounds) {
+    if (r.ph.elim || !r.ms.length) continue;
+    if (!r.ms.every(x => x.done)) break;
+    settled = r.i;
+  }
+  const recThrough = (p, ri) => {
+    const c = { W: 0, L: 0, D: 0 };
+    for (const x of p.res) if (x.out && !x.m.r.ph.elim && x.m.r.i <= ri) c[x.out]++;
+    return c;
+  };
+  for (const p of players.values()) p.rec = recThrough(p, settled);
+  const live = rounds.find(r => !r.ph.elim && r.ms.length && r.i > settled) || null;
   const st = div.standings;
   if (st) for (const row of st.rows) {
     const p = get(row[0]); if (!p) continue;
@@ -258,29 +275,36 @@ function model(div) {
   }
   const hasInks = Object.keys(div.inks).length > players.size * 0.3;
   const swissPhases = div.phases.map((p, i) => ({ ...p, i })).filter(p => !p.elim);
-  return { div, players, get, rounds, matches, ranked, st, cutRounds, cutPhase, hasInks, swissPhases, seeds: div.seeds || {} };
+  return { div, players, get, rounds, matches, ranked, st, settled, live, recThrough, cutRounds, cutPhase, hasInks, swissPhases, seeds: div.seeds || {} };
 }
 const MODELS = D.divisions.map(model);
 
 // ---- state & routing --------------------------------------------------------
-const TABS = [['standings', 'Standings'], ['pairings', 'Pairings'], ['meta', 'Meta'], ['top', 'Top cut'], ['watch', 'Watch']];
+// The Ticket planner (events/planner.js) is inlined only for events with side events.
+const PLAN = window.Planner || null;
+const TABS = [['standings', 'Standings'], ['pairings', 'Pairings'], ['meta', 'Meta'], ['top', 'Top cut'], ['plan', 'Ticket planner'], ['watch', 'Watch']];
 const state = { div: 0, tab: 'standings', q: localStorage.getItem('events-q') || '', p: null, r: null, mx: 'matches', feature: false };
 const M = () => MODELS[state.div];
-const tabsFor = m => TABS.filter(([k]) => k === 'standings' || (k === 'pairings' && m.matches.length)
-  || (k === 'meta' && m.hasInks && m.matches.length) || (k === 'top' && m.cutPhase && m.matches.length) || (k === 'watch' && (META.streams || []).length));
+// With no Play Hub divisions yet, M() is undefined and only the planner and streams show.
+const tabsFor = m => TABS.filter(([k]) => (k === 'standings' && m) || (k === 'pairings' && m?.matches.length)
+  || (k === 'meta' && m?.hasInks && m.matches.length) || (k === 'top' && m?.cutPhase && m.matches.length)
+  || (k === 'plan' && PLAN) || (k === 'watch' && (META.streams || []).length));
+const homeTab = () => tabsFor(M())[0]?.[0] || 'standings';
 function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
   const d = MODELS.findIndex(m => String(m.div.id) === h.get('d'));
   state.div = d >= 0 ? d : 0;
   const tabs = tabsFor(M()).map(([k]) => k);
-  state.tab = tabs.includes(h.get('tab')) ? h.get('tab') : 'standings';
+  state.tab = tabs.includes(h.get('tab')) ? h.get('tab') : homeTab();
+  if (PLAN && h.get('s')) PLAN.fromHash(h.get('s'));
   if (h.has('q')) state.q = h.get('q');
   state.p = h.get('p'); state.r = h.has('r') ? +h.get('r') : null;
 }
 function writeHash(push) {
   const h = new URLSearchParams();
   if (MODELS.length > 1) h.set('d', M().div.id);
-  if (state.tab !== 'standings') h.set('tab', state.tab);
+  if (state.tab !== homeTab() || state.tab === 'plan') h.set('tab', state.tab);  // plan links keep tab=plan once results exist
+  if (state.tab === 'plan') h.set('s', PLAN.code());
   if (state.tab === 'pairings' && state.r != null) h.set('r', state.r);
   if (state.p) h.set('p', state.p);
   const s = '#' + h.toString();
@@ -311,12 +335,12 @@ function standings() {
   const m = M(), q = qn();
   const rows = m.ranked.filter(matchesQ);
   const stRound = m.st ? m.rounds[m.st.round] : null;
-  const newer = stRound && m.matches.some(x => x.done && x.r.i > stRound.i && !x.r.ph.elim);
+  const newer = stRound && m.settled > stRound.i;
   const cuts = new Set(m.div.phases.filter(p => p.cut).map(p => p.cut));
   const started = m.matches.length > 0;
   const head = !started
     ? `<p class="note">${m.ranked.length} registered${m.div.capacity ? ` of ${m.div.capacity}` : ''}. Pairings and standings appear here once round 1 starts.</p>`
-    : `<p class="note">${m.div.status === 'complete' ? 'Final standings from Play Hub; records are Swiss.' : stRound ? `Play Hub standings after ${stRound.label.toLowerCase()}${newer ? '; records include results since then' : ''}.` : 'No standings yet: ordered by match points.'}${cuts.size ? ` Dashed line: top ${[...cuts].join(' / ')} cut.` : ''}${q ? ` · ${rows.length} match “${esc(state.q.trim())}”.` : ''}</p>`;
+    : `<p class="note">${m.div.status === 'complete' ? 'Final standings from Play Hub; records are Swiss.' : stRound ? `Play Hub standings after ${stRound.label.toLowerCase()}${newer ? `; records include results through ${m.rounds[m.settled].label.toLowerCase()}` : ''}.` : 'No standings yet: ordered by match points.'}${m.live ? ` ${esc(m.live.label)} is in progress; its results count once every table reports.` : ''}${cuts.size ? ` Dashed line: top ${[...cuts].join(' / ')} cut.` : ''}${q ? ` · ${rows.length} match “${esc(state.q.trim())}”.` : ''}</p>`;
   if (!rows.length) return `${head}<div class="card"><p class="empty">No players match “${esc(state.q.trim())}”.</p></div>`;
   const ink = m.hasInks;
   const body = rows.map(p => {
@@ -338,10 +362,12 @@ function standings() {
 function side(p, m, right) {
   if (!p) return `<div class="side${right ? ' r' : ''}"><i class="nm" style="color:var(--muted)">${m.bye ? 'Bye' : '—'}</i></div>`;
   const won = m.w === p.uid || (m.bye && p === m.a), lost = m.w && m.w !== p.uid;
-  const s = p.st;
+  const mod = M(), rec = mod.recThrough(p, m.r.i - 1);
+  // Rank only when the standings are the ones this round was paired from.
+  const s = mod.st && mod.st.round === m.r.i - 1 ? p.st : null;
   return `<div class="side${right ? ' r' : ''}${won ? ' won' : ''}${lost ? ' lost' : ''}">${avatar(p)}
     <span style="min-width:0"><span class="nm"><button class="linkish${hit(p) ? ' me' : ''}" data-p="${p.uid}">${esc(p.name)}</button></span><br>
-    <small>${inkDots(p.inks)} ${s?.rank ? '#' + s.rank + ' · ' : ''}${recStr(p.rec)}</small></span></div>`;
+    <small>${inkDots(p.inks)} ${s?.rank ? '#' + s.rank + ' · ' : ''}${recStr(rec)}</small></span></div>`;
 }
 function score(m) {
   if (m.bye) return '<span class="W">Bye</span>';
@@ -372,7 +398,7 @@ function pairings() {
   const done = r.ms.filter(x => x.done).length;
   return `<div class="bar" style="gap:8px 16px">${pills}
       <label style="font-size:.86rem;display:flex;gap:6px;align-items:center"><input type="checkbox" id="feat"${state.feature ? ' checked' : ''}> Feature matches only</label></div>
-    <p class="note">${esc(r.label)} · ${done} of ${r.ms.length} results in${q ? ` · ${ms.length} with “${esc(state.q.trim())}”` : ''}. Feature matches are the ones most likely on stream.</p>
+    <p class="note">${esc(r.label)} · ${done} of ${r.ms.length} results in${q ? ` · ${ms.length} with “${esc(state.q.trim())}”` : ''}. Records are going into the round. Feature matches are the ones most likely on stream.</p>
     <div class="card">${ms.map(x => `<div class="match">
       <span class="tb">${x.table != null ? 'T' + x.table : ''}${x.feature ? '<br><span class="tag">Feature</span>' : ''}</span>
       ${side(x.a, x, false)}<span class="sc">${score(x)}</span>${side(x.b, x, true)}</div>`).join('') || '<p class="empty">No matches.</p>'}</div>`;
@@ -517,7 +543,7 @@ function watch() {
 }
 
 function drawer() {
-  const p = state.p && M().players.get(state.p);
+  const p = state.p && M()?.players.get(state.p);
   $('#drawer').hidden = $('#scrim').hidden = !p;
   if (!p) return;
   const s = p.st;
@@ -542,7 +568,9 @@ function drawer() {
 
 function render() {
   renderDivs(); renderTabs();
-  const v = { standings, pairings, meta, top, watch }[state.tab] || standings;
+  $('.bar').style.display = state.tab === 'plan' || !MODELS.length ? 'none' : '';
+  if (!MODELS.length && !tabsFor(M()).length) { $('#view').innerHTML = '<p class="empty">Results appear here once the event is on Play Hub.</p>'; return; }
+  const v = { standings, pairings, meta, top, watch, plan: () => PLAN.view() }[state.tab] || standings;
   $('#view').innerHTML = v();
   drawer();
 }
@@ -559,7 +587,7 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-div],[data-tab],[data-p],[data-r],[data-mx],[data-close],#scrim');
   if (!t) return;
   if (t.id === 'scrim' || t.hasAttribute('data-close')) return go({ p: null });
-  if (t.dataset.div != null) return go({ div: +t.dataset.div, p: null, r: null, tab: tabsFor(MODELS[+t.dataset.div]).some(([k]) => k === state.tab) ? state.tab : 'standings' });
+  if (t.dataset.div != null) return go({ div: +t.dataset.div, p: null, r: null, tab: tabsFor(MODELS[+t.dataset.div]).some(([k]) => k === state.tab) ? state.tab : homeTab() });
   if (t.dataset.tab) return go({ tab: t.dataset.tab });
   if (t.dataset.r != null) return go({ r: +t.dataset.r });
   if (t.dataset.mx) { state.mx = t.dataset.mx; return render(); }
@@ -567,9 +595,11 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => { if (e.target.id === 'feat') { state.feature = e.target.checked; render(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.p) go({ p: null }); });
-window.addEventListener('popstate', () => { readHash(); render(); });
-window.addEventListener('hashchange', () => { readHash(); render(); });
-readHash(); writeHash(false); render();
+const sync = () => { readHash(); if (qEl.value !== state.q) qEl.value = state.q; render(); };
+window.addEventListener('popstate', sync);
+window.addEventListener('hashchange', sync);
+if (PLAN) PLAN.onChange = () => { writeHash(false); render(); };
+readHash(); qEl.value = state.q; writeHash(false); render();
 
 // ---- fresh data -------------------------------------------------------------
 if (D.status !== 'complete') {

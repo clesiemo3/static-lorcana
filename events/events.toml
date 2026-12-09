@@ -11,6 +11,9 @@
 #             start - 2h and end + 4h, until Play Hub marks every division complete.
 #   streams   [{ name, url }]: Twitch or YouTube links, embedded on the page.
 #   link      an existing page instead of a generated one (Worlds).
+#   pending   division names not on Play Hub yet, shown as "Play Hub soon" placeholders.
+#   side      side events for the Ticket planner tab: side/<slug>.toml (schema in that file).
+#             An event with side events gets a page before it has any Play Hub divisions.
 
 [[event]]
 slug = "ccq-collector-store-2026-12"
@@ -53,3 +56,18 @@ end = "2026-12-07T00:00:00+00:00"
 link = "../worlds-hub.html"
 streams = [{ name = "Disney Lorcana on Twitch", url = "https://www.twitch.tv/disneylorcana" }]
 divisions = []
+
+[[event]]
+slug = "dlc-tampa-2026"
+name = "DLC Tampa"
+kind = "dlc"
+location = "Tampa Convention Center, Tampa, FL"
+timezone = "America/New_York"
+start = "2026-12-18T15:00:00+00:00"
+end = "2026-12-21T01:00:00+00:00"
+streams = [{ name = "Disney Lorcana on Twitch", url = "https://www.twitch.tv/disneylorcana" }]
+# Not on Play Hub yet. When the links exist, run add.py with them (or add the
+# ids to `divisions` by hand) and delete the matching names from `pending`.
+divisions = []
+pending = ["Main Event 1", "Main Event 2", "CCQ", "Youth 13–17", "Youth 8–12"]
+side = "side/dlc-tampa-2026.toml"

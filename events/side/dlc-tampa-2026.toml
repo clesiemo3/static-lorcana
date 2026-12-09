@@ -1,0 +1,873 @@
+# Side events for DLC Tampa 2026, read by the Ticket planner tab on the event
+# page. Source: https://www.pastimesevents.com/dlc-tampa-2026-side-events/
+# (checked 2026-12-09). Times are local (Eastern). Edit by hand when Pastimes
+# changes the schedule; keep each id stable, because shared plan links use it.
+#
+#   id       stable short id (f = Friday, s = Saturday, u = Sunday, o = on demand,
+#            m/y = main event and youth divisions)
+#   day      fri | sat | sun | od (on demand: the player picks a day and time)
+#   time     start, 24h local
+#   cost     entry in USD. With team = N, entry is for the whole team and
+#            prizes are per player, so each player pays cost / N.
+#   hours    expected length: the midpoint of Pastimes' "Event Duration"
+#   rounds   Swiss rounds, or single-elimination rounds when elim = true
+#   part     participation Prize Tix; win / loss: Prize Tix per round won / lost
+#   setup    hours of a single-elimination event spent before round 1 (drafting)
+#   packs    booster packs included in the entry
+#   prizes   non-ticket prizes, shown as notes
+#   place    extra Prize Tix by top-cut finish, [label, tix] pairs
+#   day2     a second block if you advance (Day 2 or top cut): { day, time, hours, label }
+#   day2_tix Prize Tix for advancing (main event Day 2)
+#   window   on-demand only: which On Demand hours apply (quick or long)
+#   kind     "main" for main events and youth divisions (entry comes with the badge)
+#   playhub  Play Hub link once it exists (shown on the planner)
+
+source = "https://www.pastimesevents.com/dlc-tampa-2026-side-events/"
+checked = "2026-12-09"
+dates = { fri = "2026-12-18", sat = "2026-12-19", sun = "2026-12-20" }
+main_page = "https://www.pastimesevents.com/disneys-lorcana-challenge-series-tampa-2026/"
+badge_page = "https://events.leapevents.com/tickets/dlctampa2026"
+
+# On Demand hours by day (Pastimes main event page). "quick" is Pack Rush and
+# Coconut; "long" is the single-elimination Draft and Constructed events.
+# On Demand may pause to make room for scheduled events.
+[on_demand]
+quick = { fri = ["11:00", "19:00"], sat = ["11:00", "19:00"], sun = ["10:00", "17:00"] }
+long = { fri = ["11:00", "18:00"], sat = ["11:00", "18:00"], sun = ["10:00", "16:00"] }
+
+# A badge is needed for every side event. The planner adds the one you pick.
+[[badge]]
+id = "c"
+name = "Competitor badge"
+cost = 85
+tix = 2400
+note = "Includes one main event (ME1 or ME2), side event access and 2,400 Prize Tix"
+
+[[badge]]
+id = "a"
+name = "Attendee badge"
+cost = 35
+tix = 2400
+note = "Side event access and 2,400 Prize Tix"
+
+[[badge]]
+id = "y"
+name = "Youth Competitor badge"
+cost = 50
+tix = 0
+note = "Includes one youth division and a free Guardian entry"
+
+# Prize wall specials, in Prize Tix, for reference.
+prize_wall = [
+  ["Hyperia City booster", 600], ["Ursula promo (non-foil)", 2500], ["Be Prepared promo (non-foil)", 3000],
+  ["Gaston promo (non-foil)", 3500], ["Ursula pin", 4000], ["Madam Mim promo (non-foil)", 4500],
+  ["Illumineer's Trove", 5000], ["DLC hat", 5000], ["Ursula or Gaston DLC playmat", 18000],
+  ["Jumbo card", 20000], ["Uncut sheet, common (non-foil)", 60000], ["Uncut sheet, uncommon (non-foil)", 80000],
+  ["Uncut sheet, rare (non-foil)", 100000],
+]
+
+# ---- Main event and youth -----------------------------------------------------
+# Entry is part of the Competitor (or Youth Competitor) badge, so cost = 0 here.
+# Main events pay Prize Tix only for making Day 2: 10,000 tix and a playmat.
+# Hours are estimates (about 80 minutes a Bo3 round, with breaks).
+
+[[side]]
+id = "m1"
+day = "fri"
+time = "10:00"
+name = "Main Event 1"
+kind = "main"
+format = "Core Constructed"
+cost = 0
+hours = 11
+rounds = 8
+bo = 3
+day2 = { day = "sat", time = "09:00", hours = 10, label = "Day 2 (7 rounds)" }
+day2_tix = 10000
+prizes = ["Cut to Day 2 at 18 points (6-2)", "Day 2: 10,000 Prize Tix + Be Prepared playmat", "Top 8 on Sunday 9:00 AM (Bo5)", "Top 32: NA Championship invite"]
+playhub = ""
+
+[[side]]
+id = "m2"
+day = "sat"
+time = "09:30"
+name = "Main Event 2"
+kind = "main"
+format = "Core Constructed"
+cost = 0
+hours = 11
+rounds = 8
+bo = 3
+day2 = { day = "sun", time = "09:30", hours = 4, label = "Day 2 (3 rounds)" }
+day2_tix = 10000
+prizes = ["Cut to Day 2 at 18 points (6-2)", "Day 2: 10,000 Prize Tix + Be Prepared playmat", "No top cut; top 8: NA Championship invite"]
+playhub = ""
+
+[[side]]
+id = "y1"
+day = "sat"
+time = "10:30"
+name = "Youth Division (8–12)"
+kind = "main"
+format = "Core Constructed"
+cost = 0
+hours = 8
+rounds = 6
+bo = 3
+win = 2000
+loss = 1000
+day2 = { day = "sun", time = "11:00", hours = 4, label = "Top 8" }
+prizes = ["Swiss rounds depend on enrollment (6 assumed)", "Top 8 on Sunday 11:00 AM: Syndrome playmat"]
+playhub = ""
+
+[[side]]
+id = "y2"
+day = "sat"
+time = "11:00"
+name = "Youth Division (13–17)"
+kind = "main"
+format = "Core Constructed"
+cost = 0
+hours = 8
+rounds = 6
+bo = 3
+win = 2000
+loss = 1000
+day2 = { day = "sun", time = "11:00", hours = 4, label = "Top 8" }
+prizes = ["Swiss rounds depend on enrollment (6 assumed)", "Top 8 on Sunday 11:00 AM: Syndrome playmat"]
+playhub = ""
+
+# ---- Friday -----------------------------------------------------------------
+
+[[side]]
+id = "f1"
+day = "fri"
+time = "11:00"
+name = "Sealed Draft – Hyperia City"
+format = "Limited"
+cost = 65
+hours = 4.5
+rounds = 3
+bo = 3
+part = 1200
+win = 1000
+packs = 10
+prizes = ["Sealed round, draft round, then a final round with your merged pools"]
+
+[[side]]
+id = "f2"
+day = "fri"
+time = "12:00"
+name = "Entry Level Core Constructed"
+format = "Core Constructed"
+cost = 25
+hours = 3
+rounds = 3
+bo = 3
+part = 1800
+win = 1000
+
+[[side]]
+id = "f3"
+day = "fri"
+time = "12:00"
+name = "Booster Draft – Winterspell"
+format = "Limited"
+cost = 50
+hours = 4
+rounds = 3
+bo = 3
+part = 1200
+win = 1000
+packs = 4
+
+[[side]]
+id = "f4"
+day = "fri"
+time = "13:00"
+name = "2v2 Team – Core Constructed"
+format = "Core Constructed"
+team = 2
+cost = 50
+hours = 3
+rounds = 3
+bo = 1
+part = 1800
+win = 1000
+
+[[side]]
+id = "f5"
+day = "fri"
+time = "14:00"
+name = "Core Constructed"
+format = "Core Constructed"
+cost = 25
+hours = 3.5
+rounds = 3
+bo = 3
+part = 1800
+win = 1000
+
+[[side]]
+id = "f6"
+day = "fri"
+time = "14:00"
+name = "Super Sealed Deck (16 packs)"
+format = "Limited"
+cost = 100
+hours = 4.5
+rounds = 4
+bo = 3
+part = 1600
+win = 1000
+packs = 16
+
+[[side]]
+id = "f7"
+day = "fri"
+time = "15:00"
+name = "Team Trios – Core Constructed"
+format = "Core Constructed"
+team = 3
+cost = 75
+hours = 3.5
+rounds = 3
+bo = 3
+part = 1800
+win = 1000
+
+[[side]]
+id = "f8"
+day = "fri"
+time = "15:00"
+name = "8 Pack Sealed Deck – Chaos"
+format = "Limited"
+cost = 75
+hours = 4.5
+rounds = 3
+bo = 3
+part = 1200
+win = 1000
+packs = 8
+
+[[side]]
+id = "f9"
+day = "fri"
+time = "16:00"
+name = "Sealed Deck Spectacular – Hyperia City"
+format = "Limited"
+cost = 50
+hours = 4.5
+rounds = 4
+bo = 3
+part = 1600
+win = 1000
+packs = 6
+
+[[side]]
+id = "f10"
+day = "fri"
+time = "16:00"
+name = "2v2 Team – Core Constructed"
+format = "Core Constructed"
+team = 2
+cost = 50
+hours = 3
+rounds = 3
+bo = 1
+part = 1800
+win = 1000
+
+[[side]]
+id = "f11"
+day = "fri"
+time = "17:00"
+name = "Booster Draft – Hyperia City"
+format = "Limited"
+cost = 35
+hours = 4
+rounds = 3
+bo = 3
+part = 1200
+win = 1000
+packs = 4
+
+[[side]]
+id = "f12"
+day = "fri"
+time = "17:00"
+name = "Ink Sprint – Sealed Deck – Hyperia City"
+format = "Limited"
+cost = 40
+hours = 1.75
+rounds = 3
+bo = 1
+part = 600
+win = 1000
+packs = 6
+
+[[side]]
+id = "f13"
+day = "fri"
+time = "18:00"
+name = "Ink Sprint – Core Constructed"
+format = "Core Constructed"
+cost = 15
+hours = 1.75
+rounds = 3
+bo = 1
+part = 600
+win = 1000
+
+[[side]]
+id = "f14"
+day = "fri"
+time = "18:00"
+name = "Ink Sprint – Pack Rush – Hyperia City"
+format = "Limited"
+cost = 30
+hours = 1
+rounds = 2
+bo = 1
+part = 600
+win = 1000
+packs = 4
+
+# ---- Saturday ---------------------------------------------------------------
+
+[[side]]
+id = "s1"
+day = "sat"
+time = "09:00"
+name = "Villain Challenge: Gaston – Core Constructed"
+format = "Core Constructed"
+cost = 60
+hours = 6.5
+rounds = 6
+bo = 3
+win = 2000
+loss = 1000
+prizes = ["5 wins: Gaston non-foil promo", "6 wins: Gaston playmat"]
+
+[[side]]
+id = "s2"
+day = "sat"
+time = "09:30"
+name = "Sealed Deck Spectacular – Hyperia City"
+format = "Limited"
+cost = 50
+hours = 4.5
+rounds = 4
+bo = 3
+part = 1600
+win = 1000
+packs = 6
+
+[[side]]
+id = "s3"
+day = "sat"
+time = "10:00"
+name = "CCQ – Infinity Constructed"
+format = "Infinity Constructed"
+cost = 60
+hours = 8.5
+rounds = 8
+bo = 3
+win = 1200
+loss = 600
+day2 = { day = "sun", time = "09:30", hours = 3.5, label = "Top 8" }
+place = [["5th–8th", 4000], ["3rd/4th", 8000], ["2nd", 12000], ["1st", 16000]]
+prizes = ["Participation: Mother Knows Best promo", "Top 32: foil promo", "Top 8: playmat", "1st: Championship invite"]
+playhub = ""
+
+[[side]]
+id = "s4"
+day = "sat"
+time = "10:00"
+name = "Super Sealed Deck (16 packs)"
+format = "Limited"
+cost = 100
+hours = 4.5
+rounds = 4
+bo = 3
+part = 1600
+win = 1000
+packs = 16
+
+[[side]]
+id = "s5"
+day = "sat"
+time = "11:00"
+name = "Full Box Sealed – Hyperia City"
+format = "Limited"
+cost = 160
+hours = 4.5
+rounds = 3
+bo = 3
+part = 1200
+win = 1000
+packs = 24
+
+[[side]]
+id = "s6"
+day = "sat"
+time = "12:00"
+name = "Booster Draft – Attack of the Vine"
+format = "Limited"
+cost = 50
+hours = 4
+rounds = 3
+bo = 3
+part = 1200
+win = 1000
+packs = 4
+
+[[side]]
+id = "s7"
+day = "sat"
+time = "12:00"
+name = "Core Constructed"
+format = "Core Constructed"
+cost = 25
+hours = 3.5
+rounds = 3
+bo = 3
+part = 1800
+win = 1000
+
+[[side]]
+id = "s8"
+day = "sat"
+time = "13:00"
+name = "Entry Level Core Constructed"
+format = "Core Constructed"
+cost = 25
+hours = 3
+rounds = 3
+bo = 3
+part = 1800
+win = 1000
+
+[[side]]
+id = "s9"
+day = "sat"
+time = "13:00"
+name = "Team Trios – Full Box Sealed – Hyperia City"
+format = "Limited"
+team = 3
+cost = 165
+hours = 4.5
+rounds = 3
+bo = 3
+part = 1200
+win = 1000
+packs = 24
+
+[[side]]
+id = "s10"
+day = "sat"
+time = "14:00"
+name = "Sealed Deck – Hyperia City"
+format = "Limited"
+cost = 45
+hours = 4.5
+rounds = 3
+bo = 3
+part = 1200
+win = 1000
+packs = 6
+
+[[side]]
+id = "s11"
+day = "sat"
+time = "15:00"
+name = "2v2 Team – Core Constructed"
+format = "Core Constructed"
+team = 2
+cost = 50
+hours = 3
+rounds = 3
+bo = 1
+part = 1800
+win = 1000
+
+[[side]]
+id = "s12"
+day = "sat"
+time = "15:00"
+name = "8 Pack Sealed Deck – Chaos"
+format = "Limited"
+cost = 75
+hours = 4.5
+rounds = 3
+bo = 3
+part = 1200
+win = 1000
+packs = 8
+
+[[side]]
+id = "s13"
+day = "sat"
+time = "16:00"
+name = "Team Trios – Core Constructed"
+format = "Core Constructed"
+team = 3
+cost = 75
+hours = 3.5
+rounds = 3
+bo = 3
+part = 1800
+win = 1000
+
+[[side]]
+id = "s14"
+day = "sat"
+time = "16:00"
+name = "Infinity Constructed Spectacular"
+format = "Infinity Constructed"
+cost = 40
+hours = 4.5
+rounds = 4
+bo = 3
+part = 2000
+win = 2000
+
+[[side]]
+id = "s15"
+day = "sat"
+time = "17:00"
+name = "Ink Sprint – Sealed Deck – Hyperia City"
+format = "Limited"
+cost = 40
+hours = 1.75
+rounds = 3
+bo = 1
+part = 600
+win = 1000
+packs = 6
+
+[[side]]
+id = "s16"
+day = "sat"
+time = "17:30"
+name = "Ink Sprint – Core Constructed"
+format = "Core Constructed"
+cost = 15
+hours = 1.75
+rounds = 3
+bo = 1
+part = 600
+win = 1000
+
+[[side]]
+id = "s17"
+day = "sat"
+time = "18:00"
+name = "Ink Sprint – Pack Rush – Hyperia City"
+format = "Limited"
+cost = 30
+hours = 1
+rounds = 2
+bo = 1
+part = 600
+win = 1000
+packs = 4
+
+# ---- Sunday -----------------------------------------------------------------
+# The CCQ top 8 (Sunday 9:30 AM) is the CCQ's day2 block above.
+
+[[side]]
+id = "u1"
+day = "sun"
+time = "09:00"
+name = "Villain Challenge: Ursula – Core Constructed"
+format = "Core Constructed"
+cost = 60
+hours = 6.5
+rounds = 6
+bo = 3
+win = 2000
+loss = 1000
+prizes = ["5 wins: Ursula non-foil promo", "6 wins: Ursula playmat"]
+
+[[side]]
+id = "u2"
+day = "sun"
+time = "09:30"
+name = "Team Trios – Full Box Sealed – Hyperia City"
+format = "Limited"
+team = 3
+cost = 165
+hours = 4.5
+rounds = 3
+bo = 3
+part = 1200
+win = 1000
+packs = 24
+
+[[side]]
+id = "u3"
+day = "sun"
+time = "10:00"
+name = "Super Sealed Deck (16 packs)"
+format = "Limited"
+cost = 100
+hours = 4.5
+rounds = 4
+bo = 3
+part = 1600
+win = 1000
+packs = 16
+
+[[side]]
+id = "u4"
+day = "sun"
+time = "10:30"
+name = "2v2 Team – Core Constructed"
+format = "Core Constructed"
+team = 2
+cost = 50
+hours = 3
+rounds = 3
+bo = 1
+part = 1800
+win = 1000
+
+[[side]]
+id = "u5"
+day = "sun"
+time = "11:00"
+name = "Sealed Draft – Hyperia City"
+format = "Limited"
+cost = 65
+hours = 4.5
+rounds = 3
+bo = 3
+part = 1200
+win = 1000
+packs = 10
+prizes = ["Sealed round, draft round, then a final round with your merged pools"]
+
+[[side]]
+id = "u6"
+day = "sun"
+time = "11:00"
+name = "Pin Pursuit: Madam Mim – Core Constructed"
+format = "Core Constructed"
+cost = 60
+hours = 4.5
+rounds = 4
+bo = 3
+win = 2000
+loss = 1000
+prizes = ["Participation: Madam Mim pin", "4 wins: Madam Mim non-foil promo"]
+
+[[side]]
+id = "u7"
+day = "sun"
+time = "12:00"
+name = "Team Trios – Core Constructed"
+format = "Core Constructed"
+team = 3
+cost = 75
+hours = 3.5
+rounds = 3
+bo = 3
+part = 1800
+win = 1000
+
+[[side]]
+id = "u8"
+day = "sun"
+time = "12:00"
+name = "Infinity Constructed Spectacular"
+format = "Infinity Constructed"
+cost = 40
+hours = 4.5
+rounds = 4
+bo = 3
+part = 2000
+win = 2000
+
+[[side]]
+id = "u9"
+day = "sun"
+time = "13:00"
+name = "8 Pack Sealed Deck – Chaos"
+format = "Limited"
+cost = 75
+hours = 4.5
+rounds = 3
+bo = 3
+part = 1200
+win = 1000
+packs = 8
+
+[[side]]
+id = "u10"
+day = "sun"
+time = "13:00"
+name = "Entry Level Core Constructed"
+format = "Core Constructed"
+cost = 25
+hours = 3
+rounds = 3
+bo = 3
+part = 1800
+win = 1000
+
+[[side]]
+id = "u11"
+day = "sun"
+time = "14:00"
+name = "Full Box Sealed – Hyperia City"
+format = "Limited"
+cost = 160
+hours = 4.5
+rounds = 3
+bo = 3
+part = 1200
+win = 1000
+packs = 24
+
+[[side]]
+id = "u12"
+day = "sun"
+time = "14:00"
+name = "Booster Draft – Whispers in the Well"
+format = "Limited"
+cost = 50
+hours = 4
+rounds = 3
+bo = 3
+part = 1200
+win = 1000
+packs = 4
+
+[[side]]
+id = "u13"
+day = "sun"
+time = "15:00"
+name = "2v2 Team – Core Constructed"
+format = "Core Constructed"
+team = 2
+cost = 50
+hours = 3
+rounds = 3
+bo = 1
+part = 1800
+win = 1000
+
+[[side]]
+id = "u14"
+day = "sun"
+time = "15:00"
+name = "Super Sealed Deck (16 packs)"
+format = "Limited"
+cost = 100
+hours = 4.5
+rounds = 4
+bo = 3
+part = 1600
+win = 1000
+packs = 16
+
+[[side]]
+id = "u15"
+day = "sun"
+time = "16:00"
+name = "Ink Sprint – Sealed Deck – Hyperia City"
+format = "Limited"
+cost = 40
+hours = 1.75
+rounds = 3
+bo = 1
+part = 600
+win = 1000
+packs = 6
+
+[[side]]
+id = "u16"
+day = "sun"
+time = "16:30"
+name = "Ink Sprint – Core Constructed"
+format = "Core Constructed"
+cost = 15
+hours = 1.75
+rounds = 3
+bo = 1
+part = 600
+win = 1000
+
+[[side]]
+id = "u17"
+day = "sun"
+time = "17:00"
+name = "Ink Sprint – Pack Rush – Hyperia City"
+format = "Limited"
+cost = 30
+hours = 1
+rounds = 2
+bo = 1
+part = 600
+win = 1000
+packs = 4
+
+# ---- On demand --------------------------------------------------------------
+
+[[side]]
+id = "o1"
+day = "od"
+window = "quick"
+name = "On Demand – Coconut (multiplayer)"
+format = "Coconut"
+cost = 10
+hours = 1
+rounds = 1
+part = 1200
+prizes = ["Multiplayer pod; 1,200 Prize Tix each for playing. Fast pods finish well under the listed hour."]
+
+[[side]]
+id = "o2"
+day = "od"
+window = "quick"
+name = "On Demand – Pack Rush – Hyperia City"
+format = "Limited"
+cost = 20
+hours = 0.42
+rounds = 1
+bo = 1
+elim = true
+win = 1200
+loss = 600
+packs = 2
+
+[[side]]
+id = "o3"
+day = "od"
+window = "long"
+name = "On Demand – 8 Player Single Elim Booster Draft – Hyperia City"
+format = "Limited"
+cost = 35
+hours = 4
+setup = 1
+rounds = 3
+bo = 3
+elim = true
+win = 1800
+loss = 600
+packs = 4
+
+[[side]]
+id = "o4"
+day = "od"
+window = "long"
+name = "On Demand – 8 Player Single Elim Constructed"
+format = "Core or Infinity Constructed"
+cost = 25
+hours = 3
+rounds = 3
+bo = 3
+elim = true
+win = 2000
+loss = 1000
