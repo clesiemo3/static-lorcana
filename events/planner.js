@@ -280,7 +280,7 @@ function summary(P) {
 }
 
 // The event browser: every event with its value at the current win rate.
-const ui = { day: 'all', fmt: 'all', sort: 'time', fits: false, open: true };
+const ui = { day: 'all', fmt: 'all', sort: 'time', fits: false, open: true, share: false, shareName: '', shareTix: true };
 function browser(P) {
   const q = st.p / 100;
   const busy = P.blocks;
@@ -388,10 +388,11 @@ function view() {
     <button class="pill" data-pa="sheet">Copy for Google Sheets</button>
     <button class="pill" data-pa="csv">Download CSV</button>
     <a class="pill" href="https://sheets.new" target="_blank" rel="noopener">New Google Sheet ↗</a>
-    ${st.items.length ? '<button class="pill" data-pa="clear">Clear plan</button>' : ''}
+    ${st.items.length ? `<button class="pill" data-pa="share" aria-pressed="${ui.share}">Share image</button><button class="pill" data-pa="clear">Clear plan</button>` : ''}
     <span class="pl-muted" id="pl-msg" role="status"></span>
   </div>
   <div class="pl-share"><label class="pl-f pl-grow">Link to this plan <input readonly value="${esc(link)}" id="pl-link"></label><button class="pill" data-pa="copy">Copy link</button></div>
+  ${st.items.length ? sharePanel() : ''}
   <h3 class="pl-h">Events</h3>
   ${browser(P)}
   ${WALL.length ? `<h3 class="pl-h">Prize wall cart</h3>
@@ -407,6 +408,131 @@ function view() {
     <li>Schedule, prizes and On Demand availability can change, and On Demand may pause for scheduled events.</li></ul></details>
 </div>`;
 }
+
+// ---- share image ----------------------------------------------------------------
+// A 1080×1350 PNG of the plan (the scenario on screen), drawn on a canvas so it
+// looks the same everywhere: phones share it through the share sheet, desktops
+// download it. Nothing leaves the browser.
+const IMG = { W: 1080, H: 1350, pad: 72, bg: '#130e20', card: '#1e1732', text: '#f3eefb', muted: '#a8a0bd', line: '#2e2645',
+  gold: '#f0c35a', main: '#8d69e6', con: '#4d7bc4', lim: '#2f9a72', od: '#d9a520', custom: '#6e6685' };
+const kindOf = r => r.e?.kind === 'main' ? 'main' : r.e?.day === 'od' ? 'od' : r.it.id === 'c' ? 'custom' : /Limited/.test(r.e?.format) ? 'lim' : 'con';
+const shortName = s => s.replace(/^On Demand – /, '').replace(/ \(multiplayer\)$/, '');
+async function shareCanvas({ name = '', tix = true } = {}) {
+  await Promise.all(['700 84px Cinzel', '400 28px Inter', '600 28px Inter', '700 28px Inter'].map(f => document.fonts?.load(f).catch(() => {})));
+  const { W, H, pad } = IMG, c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  const font = (w, px, fam = 'Inter') => { g.font = `${w} ${px}px ${fam}, -apple-system, "Segoe UI", sans-serif`; };
+  const text = (s, x, y, color, align = 'left') => { g.fillStyle = color; g.textAlign = align; g.fillText(s, x, y); };
+  const fit = (s, max) => { if (g.measureText(s).width <= max) return s; while (s.length > 1 && g.measureText(s + '…').width > max) s = s.slice(0, -1); return s.trimEnd() + '…'; };
+  const rr = (x, y, w, h, r, color) => { g.fillStyle = color; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
+  const spaced = px => { if ('letterSpacing' in g) g.letterSpacing = px; };
+
+  // Background: deep purple with a soft glow behind the title.
+  g.fillStyle = IMG.bg; g.fillRect(0, 0, W, H);
+  const glow = g.createRadialGradient(W * .8, 40, 20, W * .8, 40, 700);
+  glow.addColorStop(0, 'rgba(141,105,230,.35)'); glow.addColorStop(1, 'rgba(141,105,230,0)');
+  g.fillStyle = glow; g.fillRect(0, 0, W, H);
+  g.fillStyle = IMG.gold; g.fillRect(0, 0, W, 8);
+
+  // Header
+  const d0 = new Date(SIDE.dates.fri + 'T12:00:00'), d2 = new Date(SIDE.dates.sun + 'T12:00:00');
+  const range = `${d0.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}–${d2.getDate()}, ${d2.getFullYear()}`;
+  font(700, 24); spaced('5px'); text('DISNEY LORCANA CHALLENGE', pad, 104, IMG.gold); spaced('0px');
+  font(700, 88, 'Cinzel'); text(SIDE.name || 'DLC', pad - 4, 196, IMG.text);
+  font(400, 30); text([range, SIDE.location?.split(',')[0]].filter(Boolean).join(' · '), pad, 246, IMG.muted);
+
+  const P = plan(st.sc), sm = scenarioMatters();
+  font(700, 36); text(fit(name.trim() ? `${name.trim()}'s weekend` : 'My weekend plan', W - pad * 2 - (sm ? 300 : 0)), pad, 322, IMG.text);
+  if (sm) {
+    const lab = st.sc === 'y' ? 'If I make Day 2' : 'If I miss Day 2';
+    font(700, 24); const w = g.measureText(lab).width + 40;
+    rr(W - pad - w, 290, w, 46, 23, st.sc === 'y' ? IMG.main : '#3a2f57'); text(lab, W - pad - w / 2, 322, IMG.text, 'center');
+  }
+
+  // Days: a mini timeline and a list of what's on.
+  const days = DAYS.map(d => ({ d, bs: P.blocks.filter(b => b.day === d).sort((a, b) => a.s - b.s) }));
+  const top = 372, bottom = H - (tix ? 268 : 120), rowH = 46, head = 92, gap = 22;
+  let maxRows = 8;
+  const need = m => days.reduce((a, x) => a + head + Math.max(1, Math.min(x.bs.length, m)) * rowH + gap, 0);
+  while (maxRows > 2 && need(maxRows) > bottom - top) maxRows--;
+  // Light plans: spread the spare room between the days (up to 48px each) and center the rest.
+  const spare = Math.max(0, bottom - top - need(maxRows));
+  const extra = Math.min(48, spare / days.length), y0 = top + (spare - extra * days.length) / 2;
+  let y = y0;
+  const t0 = 8 * 60, t1 = 23 * 60, bx = pad + 230, bw = W - pad - bx;
+  for (const { d, bs } of days) {
+    const dd = new Date(SIDE.dates[d] + 'T12:00:00');
+    font(700, 24); spaced('3px');
+    text(dd.toLocaleDateString('en-US', { weekday: 'long' }).toUpperCase(), pad, y + 30, IMG.gold); spaced('0px');
+    font(400, 22); text(dd.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), pad, y + 60, IMG.muted);
+    // Timeline: 8 AM to 11 PM.
+    rr(bx, y + 14, bw, 22, 11, IMG.card);
+    font(400, 18);
+    for (const h of [10, 14, 18, 22]) text(clock(h * 60).replace(':00', ''), bx + (h * 60 - t0) / (t1 - t0) * bw, y + 62, IMG.muted, 'center');
+    for (const b of bs) {
+      const x1 = bx + (Math.max(t0, b.s) - t0) / (t1 - t0) * bw, x2 = bx + (Math.min(t1, b.e) - t0) / (t1 - t0) * bw;
+      if (x2 > x1) rr(x1, y + 14, Math.max(6, x2 - x1), 22, 8, IMG[kindOf(b.r)]);
+    }
+    y += head;
+    if (!bs.length) { font(400, 26); text('Free day: On Demand and the prize wall', pad, y + 30, IMG.muted); y += rowH; }
+    bs.slice(0, maxRows).forEach((b, k) => {
+      const yy = y + k * rowH;
+      rr(pad, yy + 8, 8, 30, 4, IMG[kindOf(b.r)]);
+      font(600, 24); text(clock(b.s), pad + 24, yy + 32, IMG.muted);
+      const tag = b.r.e?.day === 'od' ? 'On demand' : b.r.e?.kind === 'main' && !b.d2 ? 'Main event' : '';
+      font(600, 28); const room = W - pad - (pad + 160) - (tag ? 170 : 0);
+      text(fit(shortName(b.label), room), pad + 160, yy + 33, IMG.text);
+      if (tag) { font(700, 18); spaced('2px'); text(tag.toUpperCase(), W - pad, yy + 31, IMG.muted, 'right'); spaced('0px'); }
+    });
+    if (bs.length > maxRows) { font(400, 22); text(`+${bs.length - maxRows} more`, pad + 160, y + maxRows * rowH + 24, IMG.muted); y += 30; }
+    y += Math.max(1, Math.min(bs.length, maxRows)) * rowH + gap + extra;
+    g.fillStyle = IMG.line; g.fillRect(pad, y - (gap + extra) / 2, W - pad * 2, 2);
+  }
+
+  // Totals
+  if (tix) {
+    const t = P.tot, sy = H - 236;
+    rr(pad, sy, W - pad * 2, 132, 24, IMG.card);
+    const cells = [['Expected Prize Tix', n0(t.tix)], ['Events', String(P.on.length)], ['Hours playing', hrs(t.hours)]];
+    const cw = (W - pad * 2) / cells.length;
+    cells.forEach(([l, v], k) => {
+      const cx = pad + cw * k + 36;
+      font(700, 18); spaced('2px'); text(l.toUpperCase(), cx, sy + 48, IMG.muted); spaced('0px');
+      font(700, 48); text(v, cx, sy + 104, k ? IMG.text : IMG.gold);
+    });
+  }
+  font(400, 22);
+  text('Plan your weekend: ' + (location.host + location.pathname).replace(/^www\./, ''), W / 2, H - 52, IMG.muted, 'center');
+  return c;
+}
+const shareFile = c => new Promise(res => c.toBlob(b => res(new File([b], `${SLUG}-plan.png`, { type: 'image/png' })), 'image/png'));
+async function drawPreview() {
+  const img = document.getElementById('pl-shareimg'); if (!img) return;
+  const c = await shareCanvas({ name: ui.shareName, tix: ui.shareTix });
+  if (document.getElementById('pl-shareimg') === img) img.src = c.toDataURL('image/png');
+}
+function sharePanel() {
+  if (!ui.share) return '';
+  setTimeout(drawPreview, 0);
+  return `<div class="card pad pl-sharebox">
+    <div class="pl-filters"><label class="pl-f pl-grow">Name or handle (optional) <input data-pu="shareName" value="${esc(ui.shareName)}" maxlength="40" placeholder="e.g. @you"></label>
+      <label class="pl-chk"><input type="checkbox" data-pu="shareTix"${ui.shareTix ? ' checked' : ''}> Show Prize Tix totals</label></div>
+    <img id="pl-shareimg" alt="Image of your weekend plan" width="1080" height="1350">
+    <div class="pl-actions"><button class="pill" data-pa="sharego">${navigator.canShare ? 'Share…' : 'Download PNG'}</button>${navigator.canShare ? '<button class="pill" data-pa="sharedl">Download PNG</button>' : ''}
+      <span class="pl-muted" style="font-size:.84rem">Shows the ${scenarioMatters() ? `"${st.sc === 'y' ? 'make Day 2' : 'miss Day 2'}" scenario` : 'plan'} as it is on screen.</span></div></div>`;
+}
+async function shareImage(download) {
+  const f = await shareFile(await shareCanvas({ name: ui.shareName, tix: ui.shareTix }));
+  if (!download && navigator.canShare?.({ files: [f] })) {
+    try { await navigator.share({ files: [f], title: `${SIDE.name} plan` }); } catch {}
+    return;
+  }
+  const url = URL.createObjectURL(f);
+  const l = Object.assign(document.createElement('a'), { href: url, download: f.name });
+  document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+Object.assign(window.Planner || (window.Planner = {}), { shareCanvas });
 
 // ---- export -----------------------------------------------------------------
 function sheetRows() {
@@ -484,6 +610,8 @@ document.addEventListener('click', ev => {
   const t = ev.target.closest('.planner [data-pa]');
   if (!t) return;
   const a = t.dataset.pa, i = +t.dataset.i;
+  if (a === 'share') { ui.share = !ui.share; return Planner.onChange?.(); }
+  if (a === 'sharego' || a === 'sharedl') return shareImage(a === 'sharedl');
   if (a === 'add') return addEvent(t.dataset.id, +t.dataset.m || null);
   if (a === 'rm') { st.items.splice(i, 1); return changed(); }
   if (a === 'sc') { st.sc = t.dataset.v; return changed(); }
@@ -512,7 +640,10 @@ document.addEventListener('input', ev => {
 document.addEventListener('change', ev => {
   const t = ev.target;
   if (!t.closest?.('.planner')) return;
-  if (t.dataset.pu) { ui[t.dataset.pu] = t.type === 'checkbox' ? t.checked : t.value; return Planner.onChange?.(); }
+  if (t.dataset.pu) {
+    ui[t.dataset.pu] = t.type === 'checkbox' ? t.checked : t.value;
+    return t.dataset.pu.startsWith('share') ? drawPreview() : Planner.onChange?.();
+  }
   if (t.dataset.ck) {
     const c = st.cart[+t.dataset.ci]; if (!c) return;
     c[t.dataset.ck] = t.dataset.ck === 'tix' ? Math.max(0, +t.value || 0) : t.value;
@@ -533,7 +664,7 @@ document.addEventListener('change', ev => {
   changed();
 });
 
-const Planner = window.Planner = { view, fromHash, code: () => encode(st), onChange: null };
+const Planner = Object.assign(window.Planner, { view, fromHash, code: () => encode(st), onChange: null });
 document.head.append(Object.assign(document.createElement('style'), { textContent: `
 .planner .pl-top { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
 .planner .pl-f { display: inline-flex; align-items: center; gap: 6px; font-size: .84rem; color: var(--muted); font-weight: 600; }
@@ -590,6 +721,8 @@ document.head.append(Object.assign(document.createElement('style'), { textConten
 .planner .pl-blk.clash { outline: 2px solid var(--loss); outline-offset: 1px; }
 .planner .pl-stats .v { font-variant-numeric: tabular-nums; }
 .planner .pl-cart { margin-bottom: 8px; }
+.planner .pl-sharebox img { display: block; width: 100%; max-width: 432px; height: auto; border-radius: 12px; margin: 10px 0; box-shadow: var(--shadow); background: #130e20; }
+.planner .pl-sharebox input:not([type=checkbox]) { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 4px 8px; flex: 1; min-width: 0; }
 .planner .pl-budget { display: flex; flex-wrap: wrap; gap: 8px 24px; font-variant-numeric: tabular-nums; }
 .planner .pl-budget div { display: flex; flex-direction: column; }
 .planner .pl-budget small { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }

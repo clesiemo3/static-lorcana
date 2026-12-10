@@ -38,7 +38,7 @@ def planner(ev: dict) -> str:
         return ""
     with open(HERE / ev["side"], "rb") as f:
         side = tomllib.load(f)
-    side["slug"] = ev["slug"]
+    side.update(slug=ev["slug"], name=ev["name"], location=ev.get("location"))
     return (f'<script id="side-data" type="application/json">{script_json(side)}</script>\n'
             f"<script>\n{PLANNER.read_text(encoding='utf-8')}</script>")
 
