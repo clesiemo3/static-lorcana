@@ -14,7 +14,7 @@ fetched again: a live refresh is a few requests per division.
 --ci starts from the published data (the deployed site is the cache between
 runs, so nothing needs committing during an event) and fetches an event only
 when it's live, when it has no data yet, or when its divisions changed.
-Standard library only, so CI needs no installs.
+Needs lorcana-common: run with `uv run` (CI sets it up with a deploy key).
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
-from rov_roster.lsa.api import ApiError, Client, event_url  # noqa: E402
+from lorcana_common.playhub import ApiError, Client, event_url  # noqa: E402
 
 CONFIG = HERE / "events.toml"
 DATA_DIR = HERE / "data"

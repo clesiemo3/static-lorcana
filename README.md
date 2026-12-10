@@ -98,8 +98,9 @@ Published tools are in `tools/`; drafts are in `draft_tools/`.
     other events with 30+ players. It writes `rov_roster/results.json`
     (commit it) and caches event downloads in `rov_roster/cache/`
     (gitignored). Events are only checked once, so reruns are quick.
-  - `rov_roster/lsa/` is copied unchanged from the standings-aggregator
-    project, and its cache files can be copied into `rov_roster/cache/events/`.
+  - `rov_roster/lsa/` holds the event cache and report from the standings-aggregator
+    project (whose cache files can be copied into `rov_roster/cache/events/`); Play Hub
+    calls go through the shared `lorcana-common` package.
   - Which finishes are highlighted (set championship 1st and 2nd at any size,
     top 4 with 12+ players, top 8 with 24+; CCQ
     top 32; DLC 6+ wins; LCQ 4+ wins; continental top 64; top 8 at other big

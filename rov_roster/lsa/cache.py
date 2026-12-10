@@ -14,8 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterator
 
-from .api import Client
-from .events import categorize
+from lorcana_common.playhub import Client, categorize
 
 SCHEMA_VERSION = 1
 DEFAULT_CACHE_DIR = Path(os.environ.get("LSA_CACHE_DIR", "cache"))

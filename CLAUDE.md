@@ -43,12 +43,11 @@ Public only; team-only pages go to `rov.jcm3.dev` instead. Every push to `main` 
   (1298647) and Infinity (1294133) events; `players.toml` holds full names.
 
 ## Play Hub client
-- Local scripts (`rov_roster/update.py`, `events/add.py`) use `lorcana-common`
-  (`lorcana_common.playhub`, `../lorcana-common`, git dependency in `pyproject.toml`; `uv run`
-  installs it). New Play Hub code should do the same.
-- The Actions scripts (`events/update.py`, `worlds_hub/update.py`) run on bare `python3` with no
-  installs and can't fetch the private repo, so they still use `rov_roster/lsa/` (an old copy of
-  `../standings-aggregator`'s package). `rov_roster/update.py` also uses its bundle cache and report.
+- All Play Hub calls go through `lorcana-common` (`lorcana_common.playhub`, `../lorcana-common`,
+  git dependency in `pyproject.toml`; `uv run` installs it). `rov_roster/lsa/` keeps only the
+  event-bundle cache and per-player report that `rov_roster/update.py` uses.
+- Actions fetch the private repo with a read-only deploy key: secret `LORCANA_COMMON_DEPLOY_KEY`
+  here, public half on `clesiemo3/lorcana-common`. Workflows run scripts with `uv run`.
 
 ## Gotchas
 - The build fetches TCGplayer prices over HTTPS; use `uv run` to avoid python.org cert errors.

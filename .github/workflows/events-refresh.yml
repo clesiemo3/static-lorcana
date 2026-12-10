@@ -31,14 +31,25 @@ jobs:
       GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v7
+      # lorcana-common is a private repo: a read-only deploy key (secret LORCANA_COMMON_DEPLOY_KEY,
+      # public half on clesiemo3/lorcana-common) lets uv fetch it. GitHub's host key is pinned.
+      - name: Deploy key for lorcana-common
+        env:
+          KEY: ${{ secrets.LORCANA_COMMON_DEPLOY_KEY }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" >> ~/.ssh/known_hosts
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked
       - run: |
           stop=$(( $(date +%s) + 330 * 60 ))
           while [ "$(date +%s)" -lt "$stop" ]; do
-            if ! python3 events/update.py --any-live; then
+            if ! uv run python3 events/update.py --any-live; then
               echo "No event is live; stopping."
               exit 0
             fi
             gh workflow run deploy.yml --ref main || echo "Couldn't start the deploy; trying again next time."
             sleep 600
           done
-          python3 events/update.py --any-live && gh workflow run events-refresh.yml --ref main || true
+          uv run python3 events/update.py --any-live && gh workflow run events-refresh.yml --ref main || true

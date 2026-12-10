@@ -27,7 +27,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
-from rov_roster.lsa.api import Client  # noqa: E402
+from lorcana_common.playhub import Client  # noqa: E402
 
 DATA = HERE / "data.json"
 MAIN_EVENT = 1294131
