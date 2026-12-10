@@ -19,6 +19,7 @@
 #   day2     a second block if you advance (Day 2 or top cut): { day, time, hours, label }
 #   day2_tix Prize Tix for advancing (main event Day 2)
 #   window   on-demand only: which On Demand hours apply (quick or long)
+#   paces    on-demand only: [label, minutes] choices for how long a run takes
 #   kind     "main" for main events and youth divisions (entry comes with the badge)
 #   playhub  Play Hub link once it exists (shown on the planner)
 
@@ -38,6 +39,7 @@ long = { fri = ["11:00", "18:00"], sat = ["11:00", "18:00"], sun = ["10:00", "16
 # A badge is needed for every side event. The planner adds the one you pick.
 [[badge]]
 id = "c"
+mains = ["m1", "m2"]  # main events this badge enters (the planner picks one)
 name = "Competitor badge"
 cost = 85
 tix = 2400
@@ -45,6 +47,7 @@ note = "Includes one main event (ME1 or ME2), side event access and 2,400 Prize 
 
 [[badge]]
 id = "a"
+mains = []  # main events this badge enters (the planner picks one)
 name = "Attendee badge"
 cost = 35
 tix = 2400
@@ -52,19 +55,78 @@ note = "Side event access and 2,400 Prize Tix"
 
 [[badge]]
 id = "y"
+mains = ["y1", "y2"]  # main events this badge enters (the planner picks one)
 name = "Youth Competitor badge"
 cost = 50
 tix = 0
 note = "Includes one youth division and a free Guardian entry"
 
-# Prize wall specials, in Prize Tix, for reference.
-prize_wall = [
-  ["Hyperia City booster", 600], ["Ursula promo (non-foil)", 2500], ["Be Prepared promo (non-foil)", 3000],
-  ["Gaston promo (non-foil)", 3500], ["Ursula pin", 4000], ["Madam Mim promo (non-foil)", 4500],
-  ["Illumineer's Trove", 5000], ["DLC hat", 5000], ["Ursula or Gaston DLC playmat", 18000],
-  ["Jumbo card", 20000], ["Uncut sheet, common (non-foil)", 60000], ["Uncut sheet, uncommon (non-foil)", 80000],
-  ["Uncut sheet, rare (non-foil)", 100000],
-]
+# Prize wall specials, in Prize Tix: the Ticket planner's shopping cart.
+# ids are stored in shared plan links, so keep them stable.
+[[prize]]
+id = "hc"
+name = "Hyperia City booster"
+tix = 600
+
+[[prize]]
+id = "pu"
+name = "Ursula promo (non-foil)"
+tix = 2500
+
+[[prize]]
+id = "pb"
+name = "Be Prepared promo (non-foil)"
+tix = 3000
+
+[[prize]]
+id = "pg"
+name = "Gaston promo (non-foil)"
+tix = 3500
+
+[[prize]]
+id = "pin"
+name = "Ursula pin"
+tix = 4000
+
+[[prize]]
+id = "pm"
+name = "Madam Mim promo (non-foil)"
+tix = 4500
+
+[[prize]]
+id = "trove"
+name = "Illumineer's Trove"
+tix = 5000
+
+[[prize]]
+id = "hat"
+name = "DLC hat"
+tix = 5000
+
+[[prize]]
+id = "mat"
+name = "Ursula or Gaston DLC playmat"
+tix = 18000
+
+[[prize]]
+id = "jumbo"
+name = "Jumbo card"
+tix = 20000
+
+[[prize]]
+id = "sc"
+name = "Uncut sheet, common (non-foil)"
+tix = 60000
+
+[[prize]]
+id = "su"
+name = "Uncut sheet, uncommon (non-foil)"
+tix = 80000
+
+[[prize]]
+id = "sr"
+name = "Uncut sheet, rare (non-foil)"
+tix = 100000
 
 # ---- Main event and youth -----------------------------------------------------
 # Entry is part of the Competitor (or Youth Competitor) badge, so cost = 0 here.
@@ -825,7 +887,9 @@ cost = 10
 hours = 1
 rounds = 1
 part = 1200
-prizes = ["Multiplayer pod; 1,200 Prize Tix each for playing. Fast pods finish well under the listed hour."]
+# Pastimes lists an hour; quick pods finish sooner. The planner offers each pace.
+paces = [["Fast pod", 30], ["Listed length", 60]]
+prizes = ["Multiplayer pod; 1,200 Prize Tix each for playing"]
 
 [[side]]
 id = "o2"

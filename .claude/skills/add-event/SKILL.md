@@ -111,13 +111,16 @@ file to copy). Put the copy at `events/side/<slug>.toml`, and point the event's
 The schema is documented at the top of the file:
 
 - Top-level keys: `source`, `checked`, `main_page`, `dates`, `on_demand` hours,
-  `badge` and `prize_wall`.
+  `[[badge]]` and `[[prize]]` (prize wall items for the planner's shopping cart).
+- Each badge lists the main events it enters in `mains`, e.g. Competitor
+  `["m1", "m2"]`, Youth `["y1", "y2"]`, Attendee `[]`. The planner allows one
+  main event and picks one from the chosen badge.
 - One `[[side]]` per event. Main events and youth divisions use
   `kind = "main"`, with `day2` and `day2_tix`.
 
 Rules that matter:
 
-- **ids are permanent**: f1… for Friday, s1… for Saturday, u1… for Sunday, o1…
+- **ids are permanent** (events, badges and prizes): f1… for Friday, s1… for Saturday, u1… for Sunday, o1…
   for On Demand, and m1, m2, y1, y2 for the main events. Shared plan links store
   these ids, so never renumber them. Add new ids at the end. To drop an event,
   delete its block; links that used it simply skip it.
@@ -130,6 +133,9 @@ Rules that matter:
   `setup` for drafting time.
 - Give On Demand events `day = "od"` and `window = "quick"` or `"long"`, matching
   the `[on_demand]` hours.
+- On Demand events that often run shorter than listed (Coconut) can have
+  `paces = [["Fast pod", 30], ["Listed length", 60]]`, so the planner offers
+  each pace.
 - Put CCQ top 8 money in `place` (label and tix pairs), and the Sunday top cut in
   `day2`.
 

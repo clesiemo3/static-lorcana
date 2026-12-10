@@ -130,8 +130,9 @@ Published tools are in `tools/`; drafts are in `draft_tools/`.
     planner** tab (`events/planner.js`). It lets a player build a weekend from
     side events, On Demand runs and their main event, and see the cost, Prize
     Tix, tix per dollar and per hour, with "make Day 2" and "don't" scenarios.
-    It exports to Google Sheets with live formulas, and a plan saves into its
-    link. `events/side/TEMPLATE.toml` documents the schema.
+    Picking a badge picks its main event (one at most). A prize wall cart
+    spends the planned tix. Plans export to Google Sheets with live formulas
+    and save into their link. `events/side/TEMPLATE.toml` documents the schema.
   - While an event is live (its dates from `events.toml`, minus 2 hours,
     plus 4, until Play Hub marks every division complete),
     `.github/workflows/events-refresh.yml` starts the deploy every 10 minutes

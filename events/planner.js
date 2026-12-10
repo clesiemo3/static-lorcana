@@ -26,7 +26,9 @@ const money = x => '$' + (Math.round(x * 100) / 100).toLocaleString(undefined, {
 const hrs = h => { const m = Math.round(h * 60); return m < 60 ? `${m}m` : `${Math.floor(m / 60)}h${m % 60 ? ' ' + (m % 60) + 'm' : ''}`; };
 
 // ---- state ------------------------------------------------------------------
-const blank = () => ({ p: 50, sc: 'n', badge: BADGES[0]?.id || '', items: [] });
+const blank = () => ({ p: 50, sc: 'n', badge: BADGES[0]?.id || '', items: [], cart: [] });
+const WALL = SIDE.prize || [];
+const PRIZE = Object.fromEntries(WALL.map(x => [x.id, x]));
 let st = blank();
 
 // Share code: base64url of a compact JSON array. Items are arrays with
@@ -35,26 +37,34 @@ function encode(s) {
   const items = s.items.map(it => {
     const a = [it.id, it.w ?? '', it.when || 'a', it.day || '', it.t || '', it.n || 1, it.pl ?? -1];
     if (it.id === 'c') a.push(it.name || '', it.hours || 0, it.cost || 0, it.tix || 0);
-    const dflt = [null, '', 'a', '', '', 1, -1];
+    else a.push(it.m || '');  // minutes per run, for events with paces
+    const dflt = [null, '', 'a', '', '', 1, -1, ''];
     if (it.id !== 'c') while (a.length > 1 && a[a.length - 1] === dflt[a.length - 1]) a.pop();
     return a;
   });
-  const json = JSON.stringify([1, s.p, s.sc, s.badge, items]);
+  const cart = s.cart.map(c => c.id === 'c' ? ['c', c.q, c.name || '', c.tix || 0] : [c.id, c.q]);
+  const json = JSON.stringify([1, s.p, s.sc, s.badge, items, ...(cart.length ? [cart] : [])]);
   return btoa(String.fromCharCode(...new TextEncoder().encode(json))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 function decode(code) {
   try {
     const bin = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
-    const [v, p, sc, badge, items] = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+    const [v, p, sc, badge, items, cart = []] = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
     if (v !== 1) return null;
-    return {
+    const r = {
       p: Math.max(0, Math.min(100, +p || 0)), sc: sc === 'y' ? 'y' : 'n', badge: BADGES.some(b => b.id === badge) ? badge : '',
       items: items.filter(a => a[0] === 'c' || EV[a[0]]).map(a => ({
         id: a[0], w: a[1] === '' || a[1] == null ? null : +a[1], when: ['a', 'y', 'n'].includes(a[2]) ? a[2] : 'a',
         day: a[3] || '', t: a[4] || '', n: Math.max(1, +a[5] || 1), pl: a[6] == null ? -1 : +a[6],
-        ...(a[0] === 'c' ? { name: String(a[7] || 'Custom'), hours: +a[8] || 0, cost: +a[9] || 0, tix: +a[10] || 0 } : {}),
+        ...(a[0] === 'c' ? { name: String(a[7] || 'Custom'), hours: +a[8] || 0, cost: +a[9] || 0, tix: +a[10] || 0 } : { m: +a[7] || null }),
       })),
+      cart: cart.filter(c => c[0] === 'c' || PRIZE[c[0]]).map(c => ({ id: c[0], q: Math.max(1, +c[1] || 1),
+        ...(c[0] === 'c' ? { name: String(c[2] || 'Other item'), tix: +c[3] || 0 } : {}) })),
     };
+    // At most one main event (older links could hold two): keep the first.
+    const firstMain = r.items.find(it => EV[it.id]?.kind === 'main');
+    r.items = r.items.filter(it => EV[it.id]?.kind !== 'main' || it === firstMain);
+    return r;
   } catch { return null; }
 }
 const KEY = `planner:${SLUG}`;
@@ -63,11 +73,6 @@ let lastCode = '';
 function fromHash(code) {
   if (code && code !== lastCode) { const s = decode(code); if (s) { st = s; lastCode = code; save(); } }
 }
-(() => {  // first load: the URL wins, then this browser's last plan
-  const h = new URLSearchParams(location.hash.slice(1)).get('s');
-  if (h) return fromHash(h);
-  try { const s = decode(localStorage.getItem(KEY) || ''); if (s) st = s; } catch {}
-})();
 
 // ---- maths ------------------------------------------------------------------
 const perPlayer = e => e.cost / (e.team || 1);
@@ -85,16 +90,37 @@ function record(e, q, w) {
   if (w != null) return { W: w, L: R - w, played: R };
   return { W: R * q, L: R * (1 - q), played: R };
 }
-function runOf(e, q, w) {
+function runOf(e, q, w, m) {
   const r = record(e, q, w);
   const tix = (e.part || 0) + r.W * (e.win || 0) + r.L * (e.loss || 0);
   const setup = e.setup || 0;
-  const hours = e.elim ? setup + (e.hours - setup) * r.played / (e.rounds || 1) : e.hours;
+  const base = m ? m / 60 : e.hours;  // a chosen pace (minutes per run) replaces the listed length
+  const hours = e.elim ? setup + (base - setup) * r.played / (e.rounds || 1) : base;
   return { ...r, tix, hours };
 }
 const advancing = it => !!EV[it.id]?.day2;
 const scenarioMatters = () => st.items.some(advancing);
 const active = (it, sc) => !scenarioMatters() || advancing(it) || it.when === 'a' || it.when === sc;
+
+// One main event (or youth division) at most, and it must suit the badge:
+// a Competitor badge enters ME1 or ME2, a Youth badge a youth division, an
+// Attendee badge none. Badges list theirs in `mains`.
+const isMain = id => EV[id]?.kind === 'main';
+const badgeOf = () => BADGES.find(b => b.id === st.badge);
+const mainItem = () => st.items.find(it => isMain(it.id));
+function setMain(id) {
+  const old = mainItem(), i = old ? st.items.indexOf(old) : -1;
+  st.items = st.items.filter(it => !isMain(it.id));
+  if (id) st.items.splice(Math.max(0, i), 0, { id, w: null, when: 'a', day: '', t: '', n: 1, pl: -1, m: null });
+  if (!st.items.some(advancing)) st.sc = 'n';
+}
+function setBadge(b) {
+  st.badge = b;
+  const mains = badgeOf()?.mains;
+  if (!mains) return;  // "Not counted": any one main event
+  const cur = mainItem();
+  if (!cur || !mains.includes(cur.id)) setMain(mains[0] || null);
+}
 
 // One item in one scenario: cost, tix (expected, floor, ceiling), hours and blocks.
 function calc(it, sc) {
@@ -105,7 +131,7 @@ function calc(it, sc) {
       blocks: [{ day: it.day || 'sat', s: start, e: start + (+it.hours || 0) * 60, label: it.name || 'Custom' }], extra: [] };
   }
   const e = EV[it.id], n = e.day === 'od' ? Math.max(1, it.n || 1) : 1;
-  const run = runOf(e, q, it.w), lo = runOf(e, 0, null), hi = runOf(e, 1, null);
+  const run = runOf(e, q, it.w, it.m), lo = runOf(e, 0, null, it.m), hi = runOf(e, 1, null, it.m);
   const out = { name: e.name, e, cost: perPlayer(e) * n, tix: run.tix * n, lo: lo.tix * n, hi: hi.tix * n, hours: run.hours * n, packs: (e.packs || 0) * n, blocks: [], extra: [] };
   const day = e.day === 'od' ? (it.day || 'sat') : e.day;
   const start = t2m(e.day === 'od' ? (it.t || odHours(e, day)[0]) : e.time);
@@ -146,6 +172,13 @@ function plan(sc) {
     hi: sum('hi') + (badge?.tix || 0), hours: sum('hours'), packs: sum('packs'), n: on.length };
   return { rows, on, blocks, tot, badge };
 }
+
+(() => {  // first load: the URL wins, then this browser's last plan
+  const h = new URLSearchParams(location.hash.slice(1)).get('s');
+  if (h) return fromHash(h);
+  try { const s = decode(localStorage.getItem(KEY) || ''); if (s) return void (st = s); } catch {}
+  setBadge(st.badge);  // a new plan starts with the default badge's main event
+})();
 
 // ---- views ------------------------------------------------------------------
 const recLabel = (e, w) => {
@@ -191,6 +224,7 @@ function rowHTML(r) {
       ctrls.push(`<label class="pl-f">Day ${daySelect(it, i)}</label>`,
         `<label class="pl-f">Start <input type="time" step="900" data-pk="t" data-i="${i}" value="${esc(it.t || o)}"></label>`,
         `<label class="pl-f">Runs <input type="number" min="1" max="30" data-pk="n" data-i="${i}" value="${it.n || 1}"></label>`);
+      if (e.paces) ctrls.push(`<label class="pl-f">Pace <select data-pk="m" data-i="${i}">${e.paces.map(([l, m]) => `<option value="${m}"${(it.m || e.hours * 60) === m ? ' selected' : ''}>${esc(l)} (${hrs(m / 60)})</option>`).join('')}</select></label>`);
     }
     ctrls.push(recordSelect(it, e, i));
     if (e.place && st.sc === 'y') ctrls.push(`<label class="pl-f">Top 8 finish <select data-pk="pl" data-i="${i}"><option value="-1">Not counted</option>${e.place.map(([l, t], k) => `<option value="${k}"${it.pl === k ? ' selected' : ''}>${esc(l)} (+${n0(t)})</option>`).join('')}</select></label>`);
@@ -241,7 +275,7 @@ function summary(P) {
     ${stat('Tix per $', t.cost ? n0(t.tix / t.cost) : '–')}
     ${stat('Hours playing', hrs(t.hours), t.hours ? `${n0(t.tix / t.hours)} tix/hr` : '')}
     ${stat('Packs opened', n0(t.packs), 'in event entries')}
-    ${stat('Prize wall', `≈ ${n0(t.tix / 600)} packs`, 'at 600 tix a Hyperia City pack')}
+    ${st.cart.length ? stat('After prize cart', n0(t.tix - cartTotal()), `${n0(cartTotal())} tix in the cart`) : stat('Prize wall', `≈ ${n0(t.tix / 600)} packs`, 'at 600 tix a Hyperia City pack')}
   </div>`;
 }
 
@@ -250,12 +284,12 @@ const ui = { day: 'all', fmt: 'all', sort: 'time', fits: false, open: true };
 function browser(P) {
   const q = st.p / 100;
   const busy = P.blocks;
-  let list = SIDE.side.map(e => {
-    const run = runOf(e, q, null), lo = runOf(e, 0, null), hi = runOf(e, 1, null);
+  let list = SIDE.side.flatMap(e => (e.paces || [[null, null]]).map(([pl, m]) => ({ e, pl, m: m === e.hours * 60 ? null : m }))).map(({ e, pl, m }) => {
+    const run = runOf(e, q, null, m), lo = runOf(e, 0, null, m), hi = runOf(e, 1, null, m);
     const day = e.day, s = e.day === 'od' ? null : t2m(e.time), end = s == null ? null : s + run.hours * 60;
     const fits = s == null || !busy.some(b => b.day === day && b.s < end && s < b.e);
     const cost = perPlayer(e);
-    return { e, run, lo, hi, cost, s, end, fits, tpd: cost ? run.tix / cost : 0, tph: run.hours ? run.tix / run.hours : 0 };
+    return { e, pl, m, run, lo, hi, cost, s, end, fits, tpd: cost ? run.tix / cost : 0, tph: run.hours ? run.tix / run.hours : 0 };
   });
   const added = new Set(st.items.map(it => it.id));
   list = list.filter(x => (ui.day === 'all' || (ui.day === 'main' ? x.e.kind === 'main' : x.e.day === ui.day && x.e.kind !== 'main'))
@@ -270,13 +304,13 @@ function browser(P) {
     const when = e.day === 'od' ? 'On demand' : `${DAY_SHORT[e.day]} ${clock(x.s)}`;
     return `<tr class="${x.fits ? '' : 'pl-busy'}">
       <td>${when}${e.day !== 'od' ? `<br><small class="pl-muted">to ~${clock(x.end)}</small>` : ''}</td>
-      <td class="pl-wrap"><b>${esc(e.name)}</b><br><small class="pl-muted">${esc([e.format, e.rounds ? `${e.rounds} ${e.elim ? 'single-elim ' : ''}rd${e.rounds > 1 ? 's' : ''}${e.bo ? ' Bo' + e.bo : ''}` : '', e.team ? `team of ${e.team}` : '', e.packs ? `${e.packs} packs` : ''].filter(Boolean).join(' · '))}</small></td>
+      <td class="pl-wrap"><b>${esc(e.name)}</b>${x.pl ? ` <span class="pl-tag od">${esc(x.pl)}, ${hrs(x.run.hours)}</span>` : ''}<br><small class="pl-muted">${esc([e.format, e.rounds ? `${e.rounds} ${e.elim ? 'single-elim ' : ''}rd${e.rounds > 1 ? 's' : ''}${e.bo ? ' Bo' + e.bo : ''}` : '', e.team ? `team of ${e.team}` : '', e.packs ? `${e.packs} packs` : ''].filter(Boolean).join(' · '))}</small></td>
       <td class="num">${e.kind === 'main' ? '<small class="pl-muted">badge</small>' : money(x.cost)}${e.team ? `<br><small class="pl-muted">${money(e.cost)}/team</small>` : ''}</td>
       <td class="pl-wrap"><small>${pay}</small></td>
       <td class="num">${n0(x.run.tix)}<br><small class="pl-muted">${n0(x.lo.tix)}–${n0(x.hi.tix)}</small></td>
       <td class="num">${x.cost ? n0(x.tpd) : '–'}</td>
       <td class="num">${x.tph ? n0(x.tph) : '–'}</td>
-      <td><button class="pl-add" data-pa="add" data-id="${e.id}">${added.has(e.id) && e.day !== 'od' ? 'Added' : '+ Add'}</button></td></tr>`;
+      <td><button class="pl-add" data-pa="add" data-id="${e.id}"${x.m ? ` data-m="${x.m}"` : ''}>${added.has(e.id) && e.day !== 'od' ? 'Added' : isMain(e.id) && mainItem() ? 'Switch' : '+ Add'}</button></td></tr>`;
   }).join('');
   return `<div class="pl-filters">
       <label class="pl-f">Day ${sel('day', [['all', 'All'], ['main', 'Main events'], ['fri', 'Friday'], ['sat', 'Saturday'], ['sun', 'Sunday'], ['od', 'On demand']])}</label>
@@ -287,6 +321,45 @@ function browser(P) {
     <p class="note">Prize Tix are expected values at a ${st.p}% win rate, with the 0-win floor and undefeated ceiling underneath. Team entries are split per player; prizes are per player.</p>
     <div class="card scroll"><table class="pl-table"><thead><tr><th>When</th><th>Event</th><th class="num">Cost</th><th>Payout</th><th class="num">Tix</th><th class="num">Tix/$</th><th class="num">Tix/hr</th><th></th></tr></thead>
     <tbody>${rows || '<tr><td colspan="8" class="empty">No events match.</td></tr>'}</tbody></table></div>`;
+}
+
+// ---- prize wall cart -----------------------------------------------------------
+const cartLine = c => c.id === 'c' ? { name: c.name || 'Other item', tix: +c.tix || 0 } : PRIZE[c.id];
+const cartTotal = () => st.cart.reduce((a, c) => a + (cartLine(c)?.tix || 0) * c.q, 0);
+const stepper = (k, v, q) => `<span class="pl-step"><button data-pa="cq" ${k}="${esc(v)}" data-d="-1" aria-label="One fewer">−</button><b>${q}</b><button data-pa="cq" ${k}="${esc(v)}" data-d="1" aria-label="One more">+</button></span>`;
+function wall(P) {
+  const total = cartTotal(), t = P.tot;
+  const qty = id => st.cart.find(c => c.id === id)?.q || 0;
+  const rows = WALL.map(x => {
+    const q = qty(x.id);
+    return `<tr class="${q ? 'pl-incart' : ''}"><td class="pl-wrap">${esc(x.name)}</td><td class="num">${n0(x.tix)}</td>
+      <td class="num">${q ? stepper('data-id', x.id, q) : `<button class="pl-add" data-pa="cq" data-id="${esc(x.id)}" data-d="1">+ Add</button>`}</td>
+      <td class="num">${q ? n0(x.tix * q) : ''}</td></tr>`;
+  }).join('');
+  const other = st.cart.map((c, ci) => c.id !== 'c' ? '' : `<tr class="pl-incart"><td class="pl-wrap"><input data-ck="name" data-ci="${ci}" value="${esc(c.name)}" aria-label="Item name"></td>
+      <td class="num"><input type="number" min="0" step="100" data-ck="tix" data-ci="${ci}" value="${+c.tix || 0}" aria-label="Prize Tix each"></td>
+      <td class="num">${stepper('data-ci', ci, c.q)}</td><td class="num">${n0((+c.tix || 0) * c.q)}</td></tr>`).join('');
+  const left = t.tix - total, leftLo = t.lo - total;
+  const pct = t.tix ? Math.min(100, total / t.tix * 100) : (total ? 100 : 0);
+  const scen = scenarioMatters() ? (st.sc === 'y' ? ' if you make Day 2' : ' if you don\'t make Day 2') : '';
+  const verdict = !total ? `Add prizes to see what your ${n0(t.tix)} expected Prize Tix${scen} buy.`
+    : left >= 0 ? `<b>${n0(left)}</b> tix left over at your expected haul${scen}. ${leftLo >= 0 ? `Even at the floor (${n0(t.lo)}) you can afford it all.` : `At the floor (${n0(t.lo)}) you'd be ${n0(-leftLo)} short.`}`
+    : `<b class="L">${n0(-left)}</b> tix short of your expected haul${scen}${t.hi >= total ? `; a ceiling run (${n0(t.hi)}) covers it.` : ', even with every match won.'}`;
+  return `<div class="card pad pl-cart">
+    <div class="pl-budget"><div><small>Cart</small><b>${n0(total)}</b></div><div><small>Expected tix</small><b>${n0(t.tix)}</b></div><div><small>Floor</small><b>${n0(t.lo)}</b></div><div><small>Ceiling</small><b>${n0(t.hi)}</b></div></div>
+    <div class="pl-bar"><span class="${left < 0 ? 'over' : ''}" style="width:${pct.toFixed(1)}%"></span></div>
+    <p class="note" style="margin:8px 0 0">${verdict}</p></div>
+  <div class="card scroll"><table class="pl-table"><thead><tr><th>Prize</th><th class="num">Prize Tix</th><th class="num">Qty</th><th class="num">Subtotal</th></tr></thead>
+    <tbody>${rows}${other}</tbody></table></div>
+  <div class="pl-actions"><button class="pill" data-pa="cother">+ Other item</button>${st.cart.length ? '<button class="pill" data-pa="cempty">Empty cart</button>' : ''}
+    <span class="pl-muted" style="font-size:.84rem">These are the specials Pastimes lists; the wall has more. Add others by name and price.</span></div>`;
+}
+
+function mainSelect() {
+  const mains = badgeOf()?.mains ?? SIDE.side.filter(e => e.kind === 'main').map(e => e.id);
+  if (!mains.length) return '';
+  const cur = mainItem()?.id || '';
+  return `<label class="pl-f">Main event <select data-pk="main"><option value="">None</option>${mains.map(id => `<option value="${id}"${cur === id ? ' selected' : ''}>${esc(EV[id].name)}</option>`).join('')}</select></label>`;
 }
 
 function view() {
@@ -303,6 +376,7 @@ function view() {
   <div class="card pad pl-top">
     <label class="pl-f">Win rate <input type="range" min="0" max="100" step="5" value="${st.p}" data-pk="p" aria-label="Win rate"> <b id="pl-p">${st.p}%</b></label>
     <label class="pl-f">Badge <select data-pk="badge"><option value="">Not counted</option>${BADGES.map(b => `<option value="${b.id}"${st.badge === b.id ? ' selected' : ''}>${esc(b.name)} (${money(b.cost)}${b.tix ? `, ${n0(b.tix)} tix` : ''})</option>`).join('')}</select></label>
+    ${mainSelect()}
     ${scen}
   </div>
   ${summary(P)}
@@ -320,9 +394,9 @@ function view() {
   <div class="pl-share"><label class="pl-f pl-grow">Link to this plan <input readonly value="${esc(link)}" id="pl-link"></label><button class="pill" data-pa="copy">Copy link</button></div>
   <h3 class="pl-h">Events</h3>
   ${browser(P)}
-  <details class="card pad pl-more"><summary>Prize wall</summary>
-    <table class="pl-table"><tbody>${(SIDE.prize_wall || []).map(([n, t]) => `<tr><td>${esc(n)}</td><td class="num">${n0(t)}</td></tr>`).join('')}</tbody></table>
-    <p class="note">Prize Tix are valid at this event only. Trading tix is allowed; buying and selling is not.</p></details>
+  ${WALL.length ? `<h3 class="pl-h">Prize wall cart</h3>
+  <p class="note">Spend your planned Prize Tix. Tix are valid at this event only; trading them is allowed, buying and selling is not.</p>
+  ${wall(P)}` : ''}
   <details class="card pad pl-more"><summary>Sources and assumptions</summary><ul class="note">
     <li>Side events and payouts: <a href="${esc(SIDE.source)}" target="_blank" rel="noopener">Pastimes side event schedule</a>, checked ${esc(SIDE.checked)}. Main events, badges, On Demand hours and the prize wall: <a href="${esc(SIDE.main_page)}" target="_blank" rel="noopener">Pastimes event page</a>.</li>
     <li>Lengths are the middle of Pastimes' listed duration. Main event lengths are estimates (about 80 minutes a round with breaks).</li>
@@ -347,7 +421,7 @@ function sheetRows() {
   for (const r of rows) {
     const b = r.blocks[0];
     if (r.it.id === 'c') { add([DAY_SHORT[b.day], clock(b.s), clock(b.e), r.name, 1, r.cost, 0, 0, 0, r.tix, 0, 0, 0, f.tix, f.cost, r.hours, f.tpd, f.tph, 'Custom']); continue; }
-    const e = r.e, n = e.day === 'od' ? Math.max(1, r.it.n || 1) : 1, run = runOf(e, q, r.it.w);
+    const e = r.e, n = e.day === 'od' ? Math.max(1, r.it.n || 1) : 1, run = runOf(e, q, r.it.w, r.it.m);
     const bonus = r.tix - run.tix * n;
     const rec = r.it.w != null ? recLabel(e, r.it.w) : `expected at ${st.p}%`;
     add([DAY_SHORT[b.day], clock(b.s), clock(b.e), e.name, n, +perPlayer(e).toFixed(2), e.rounds || 1, +run.W.toFixed(3), +run.L.toFixed(3), e.part || 0, e.win || 0, e.loss || 0, bonus, f.tix, f.cost, +(r.hours).toFixed(2), f.tpd, f.tph,
@@ -357,6 +431,17 @@ function sheetRows() {
   const last = out.length;
   add(['', '', '', `Total (${scenarioMatters() ? (st.sc === 'y' ? 'if I make Day 2' : 'if I don\'t make Day 2') + ', ' : ''}${st.p}% win rate)`, '', '', '', '', '', '', '', '', '',
     `=SUM(N2:N${last})`, `=SUM(O2:O${last})`, `=SUM(P2:P${last})`, r => `=IF(O${r}>0,N${r}/O${r},"")`, r => `=IF(P${r}>0,N${r}/P${r},"")`, `Plan: ${location.origin}${location.pathname}#tab=plan&s=${encode(st)}`]);
+  if (st.cart.length) {
+    // Prize wall cart: quantity in Runs (E), price in Participation (J), so the Prize Tix formula totals each line.
+    const totalRow = out.length;
+    add([]);
+    add(['', '', '', 'Prize wall cart', 'Qty', '', '', '', '', 'Tix each', '', '', '', 'Tix', '', '', '', '', '']);
+    const first = out.length + 1;
+    for (const c of st.cart) { const x = cartLine(c); add(['', '', '', x.name, c.q, '', '', '', '', x.tix, '', '', '', r => `=E${r}*J${r}`, '', '', '', '', '']); }
+    const lastCart = out.length;
+    add(['', '', '', 'Cart total', '', '', '', '', '', '', '', '', '', `=SUM(N${first}:N${lastCart})`]);
+    add(['', '', '', 'Tix left after the cart', '', '', '', '', '', '', '', '', '', r => `=N${totalRow}-N${r - 1}`]);
+  }
   return out;
 }
 const tsv = rows => rows.map(r => r.map(c => String(c).replace(/[\t\n]/g, ' ')).join('\t')).join('\n');
@@ -369,9 +454,15 @@ const say = m => { const el = document.getElementById('pl-msg'); if (el) { el.te
 
 // ---- events -----------------------------------------------------------------
 const changed = () => { save(); lastCode = encode(st); Planner.onChange?.(); };
-function addEvent(id) {
+function addEvent(id, m) {
   const e = EV[id];
-  const it = { id, w: null, when: 'a', day: '', t: '', n: 1, pl: -1 };
+  if (isMain(id)) {
+    const had = mainItem();
+    if (!badgeOf()?.mains || !badgeOf().mains.includes(id)) { const b = BADGES.find(b => b.mains?.includes(id)); if (b) st.badge = b.id; }
+    setMain(id); changed();
+    return say(`${had && had.id !== id ? `Switched from ${EV[had.id].name} to` : 'Added'} ${e.name}${badgeOf() ? ` (${badgeOf().name.toLowerCase()})` : ''}.`);
+  }
+  const it = { id, w: null, when: 'a', day: '', t: '', n: 1, pl: -1, m: m || null };
   if (e.day === 'od') {
     // The first day it would fit, starting from Friday, at that day's opening.
     const P = plan(st.sc);
@@ -380,7 +471,7 @@ function addEvent(id) {
   }
   if (st.items.some(advancing) && !e.day2) {
     // Anything during a Day 2 is a backup for not advancing.
-    const day = e.day === 'od' ? it.day : e.day, s = t2m(e.day === 'od' ? it.t : e.time), end = s + e.hours * 60;
+    const day = e.day === 'od' ? it.day : e.day, s = t2m(e.day === 'od' ? it.t : e.time), end = s + (it.m || e.hours * 60);
     const d2 = plan('y').blocks.filter(b => b.d2);
     if (d2.some(b => b.day === day && b.s < end && s < b.e)) it.when = 'n';
   }
@@ -393,11 +484,19 @@ document.addEventListener('click', ev => {
   const t = ev.target.closest('.planner [data-pa]');
   if (!t) return;
   const a = t.dataset.pa, i = +t.dataset.i;
-  if (a === 'add') return addEvent(t.dataset.id);
+  if (a === 'add') return addEvent(t.dataset.id, +t.dataset.m || null);
   if (a === 'rm') { st.items.splice(i, 1); return changed(); }
   if (a === 'sc') { st.sc = t.dataset.v; return changed(); }
   if (a === 'custom') { st.items.push({ id: 'c', name: 'Custom', day: 'sat', t: '12:00', hours: 1, cost: 0, tix: 0, when: 'a', n: 1, pl: -1, w: null }); return changed(); }
-  if (a === 'clear') { if (confirm('Clear this plan?')) { st = { ...blank(), badge: st.badge, p: st.p }; changed(); } return; }
+  if (a === 'cq') {
+    const d = +t.dataset.d, c = t.dataset.ci != null ? st.cart[+t.dataset.ci] : st.cart.find(x => x.id === t.dataset.id);
+    if (c) { c.q += d; if (c.q <= 0) st.cart.splice(st.cart.indexOf(c), 1); }
+    else if (d > 0 && PRIZE[t.dataset.id]) st.cart.push({ id: t.dataset.id, q: 1 });
+    return changed();
+  }
+  if (a === 'cother') { st.cart.push({ id: 'c', name: 'Other item', tix: 1000, q: 1 }); return changed(); }
+  if (a === 'cempty') { st.cart = []; return changed(); }
+  if (a === 'clear') { if (confirm('Clear this plan? Your prize cart stays.')) { st = { ...blank(), badge: st.badge, p: st.p, cart: st.cart }; changed(); } return; }
   if (a === 'copy') return copy(document.getElementById('pl-link').value, 'Link copied.');
   if (a === 'sheet') return copy(tsv(sheetRows()), 'Copied. Paste into cell A1 of a Google Sheet; totals and ratios are live formulas.');
   if (a === 'csv') {
@@ -414,13 +513,20 @@ document.addEventListener('change', ev => {
   const t = ev.target;
   if (!t.closest?.('.planner')) return;
   if (t.dataset.pu) { ui[t.dataset.pu] = t.type === 'checkbox' ? t.checked : t.value; return Planner.onChange?.(); }
+  if (t.dataset.ck) {
+    const c = st.cart[+t.dataset.ci]; if (!c) return;
+    c[t.dataset.ck] = t.dataset.ck === 'tix' ? Math.max(0, +t.value || 0) : t.value;
+    return changed();
+  }
   const k = t.dataset.pk; if (!k) return;
   if (k === 'p') st.p = +t.value;
-  else if (k === 'badge') st.badge = t.value;
+  else if (k === 'badge') setBadge(t.value);
+  else if (k === 'main') setMain(t.value || null);
   else {
     const it = st.items[+t.dataset.i]; if (!it) return;
     const v = t.value;
     if (k === 'w') it.w = v === '' ? null : +v;
+    else if (k === 'm') it.m = +v === EV[it.id].hours * 60 ? null : +v || null;
     else if (k === 'pl' || k === 'n' || k === 'hours' || k === 'cost' || k === 'tix') it[k] = k === 'n' ? Math.max(1, +v || 1) : +v || 0;
     else it[k] = v;
   }
@@ -483,6 +589,20 @@ document.head.append(Object.assign(document.createElement('style'), { textConten
 .planner .pl-blk.custom { background: var(--muted); color: var(--surface); }
 .planner .pl-blk.clash { outline: 2px solid var(--loss); outline-offset: 1px; }
 .planner .pl-stats .v { font-variant-numeric: tabular-nums; }
+.planner .pl-cart { margin-bottom: 8px; }
+.planner .pl-budget { display: flex; flex-wrap: wrap; gap: 8px 24px; font-variant-numeric: tabular-nums; }
+.planner .pl-budget div { display: flex; flex-direction: column; }
+.planner .pl-budget small { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+.planner .pl-budget b { font-size: 1.1rem; }
+.planner .pl-bar { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-top: 10px; }
+.planner .pl-bar span { display: block; height: 100%; background: var(--win); border-radius: 999px; }
+.planner .pl-bar span.over { background: var(--loss); }
+.planner tr.pl-incart td { background: var(--accent-soft); }
+.planner .pl-step { display: inline-flex; align-items: center; gap: 8px; }
+.planner .pl-step button { width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font-weight: 700; }
+.planner .pl-step b { min-width: 1.2em; text-align: center; }
+.planner .pl-cart + .card input { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 7px; padding: 3px 6px; width: 100%; min-width: 120px; }
+.planner .pl-cart + .card input[type=number] { width: 90px; min-width: 0; }
 @media (max-width: 600px) { .planner .pl-nums { width: 100%; justify-content: space-between; } }
 ` }));
 })();

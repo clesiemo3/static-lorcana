@@ -19,6 +19,7 @@
 #   day2     a second block if you advance (Day 2 or top cut): { day, time, hours, label }
 #   day2_tix Prize Tix for advancing (main event Day 2)
 #   window   on-demand only: which On Demand hours apply (quick or long)
+#   paces    on-demand only: [label, minutes] choices for how long a run takes
 #   kind     "main" for main events and youth divisions (entry comes with the badge)
 #   playhub  Play Hub link once it exists (shown on the planner)
 
@@ -35,6 +36,7 @@ long = { fri = ["11:00", "18:00"], sat = ["11:00", "18:00"], sun = ["10:00", "16
 
 [[badge]]
 id = "c"
+mains = ["m1"]  # main events this badge enters (the planner picks one)
 name = "Competitor badge"
 cost = 85
 tix = 2400
@@ -42,12 +44,22 @@ note = "Includes one main event, side event access and Prize Tix"
 
 [[badge]]
 id = "a"
+mains = []  # main events this badge enters (the planner picks one)
 name = "Attendee badge"
 cost = 35
 tix = 2400
 note = "Side event access and Prize Tix"
 
-prize_wall = [["Booster pack", 600], ["Playmat", 18000]]
+# Prize wall items for the planner's shopping cart. Keep ids stable (plan links store them).
+[[prize]]
+id = "pack"
+name = "Booster pack"
+tix = 600
+
+[[prize]]
+id = "mat"
+name = "Playmat"
+tix = 18000
 
 # ---- Main event (kind = "main": entry comes with the badge) ----------------------
 [[side]]
