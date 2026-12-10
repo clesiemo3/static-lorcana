@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(gh run list *)",
+      "Bash(gh run view *)",
+      "Bash(gh run watch *)",
+      "Bash(gh workflow list *)",
+      "Bash(gh workflow run deploy.yml)",
+      "Bash(uv run python3 scripts/build.py)",
+      "Bash(uv run python3 scripts/build.py *)",
+      "Bash(uv run -q python3 scripts/build.py)",
+      "Bash(uv run -q python3 scripts/build.py *)"
+    ],
+    "deny": [
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(rm -rf *)",
+      "Bash(gcloud secrets *)"
+    ]
+  }
+}
