@@ -5,7 +5,7 @@
 # Identical copies live in each Lorcana repo's scripts/ folder so every repo
 # stands alone (its launchd plist and install script need nothing outside it).
 # If you change one, copy it to the others:
-#   ilumineers-digest, rov-team-digest, static-lorcana, duels-scout
+#   illumineers-digest, rov-team-digest, static-lorcana, duels-scout
 #
 # Usage: run-job.sh [options] <name> -- <command> [args...]
 #
