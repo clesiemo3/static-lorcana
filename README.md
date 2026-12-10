@@ -79,6 +79,12 @@ Published tools are in `tools/`; drafts are in `draft_tools/`.
     `scripts/install-schedule.sh --uninstall`. The log is
     `~/Library/Logs/static-lorcana-events.log`. If the Mac is asleep at 9:30,
     it runs on wake.
+  - launchd starts it through `scripts/run-job.sh`, which first checks that the
+    Claude token works (it loads the keychain token the digests use) and that
+    Lorcana Player, disneylorcana.com and GitHub answer. You get a macOS
+    notification when it finishes or fails; a failure retries Tuesday 9:30. The
+    log tail and a one-line-per-run `status.log` are in
+    `~/Library/Logs/lorcana-jobs/`.
 
 - **Rules of Villainy Roster** (`rov_roster/`, generated): the competitive
   team's results, with team totals, a highlight reel and a tab per player.
