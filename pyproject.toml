@@ -1,0 +1,14 @@
+[project]
+name = "static-lorcana"
+version = "0.1.0"
+description = "Public Lorcana tools on GitHub Pages (generator scripts)"
+requires-python = ">=3.11"
+dependencies = [
+    "lorcana-common",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+lorcana-common = { git = "ssh://git@github.com/clesiemo3/lorcana-common.git", rev = "v0.1.0" }

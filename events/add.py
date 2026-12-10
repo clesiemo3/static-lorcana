@@ -22,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
 from events.update import CONFIG, load_events  # noqa: E402
-from rov_roster.lsa.api import Client, parse_event_id  # noqa: E402
+from lorcana_common.playhub import Client, parse_event_id  # noqa: E402
 
 
 def slugify(s: str) -> str:

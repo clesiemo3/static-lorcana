@@ -35,12 +35,20 @@ Public only; team-only pages go to `rov.jcm3.dev` instead. Every push to `main` 
   >6 vanished events), launchd Monday 9:30 (`scripts/install-schedule.sh`), log
   `~/Library/Logs/static-lorcana-events.log`. `../rov-team-digest` reads this file.
 - RoV roster: `rov_roster/team.toml`, `uv run python3 rov_roster/update.py`, commit
-  `results.json`. `rov_roster/lsa/` is copied unchanged from `../standings-aggregator`.
+  `results.json`.
   Highlight thresholds live in `rov_roster/build.py`.
 - For Sale: edit `for_sale/inventory.toml` (`qty = 0` when sold); prices from tcgcsv.com,
   refreshed by the daily deploy run. Commit `tcgplayer_lookup.json`.
 - Worlds Hub: results from the core main event (1294131), decklists from the Super Sealed
   (1298647) and Infinity (1294133) events; `players.toml` holds full names.
+
+## Play Hub client
+- Local scripts (`rov_roster/update.py`, `events/add.py`) use `lorcana-common`
+  (`lorcana_common.playhub`, `../lorcana-common`, git dependency in `pyproject.toml`; `uv run`
+  installs it). New Play Hub code should do the same.
+- The Actions scripts (`events/update.py`, `worlds_hub/update.py`) run on bare `python3` with no
+  installs and can't fetch the private repo, so they still use `rov_roster/lsa/` (an old copy of
+  `../standings-aggregator`'s package). `rov_roster/update.py` also uses its bundle cache and report.
 
 ## Gotchas
 - The build fetches TCGplayer prices over HTTPS; use `uv run` to avoid python.org cert errors.

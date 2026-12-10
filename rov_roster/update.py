@@ -28,9 +28,15 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
-from rov_roster.lsa.api import Client, event_url  # noqa: E402
+from lorcana_common.playhub import (  # noqa: E402
+    NAME_SEARCHES,
+    SIDE_EVENT_RE,
+    TEMPLATE_CATEGORIES,
+    Client,
+    categorize,
+    event_url,
+)
 from rov_roster.lsa.cache import Cache  # noqa: E402
-from rov_roster.lsa.events import NAME_SEARCHES, SIDE_EVENT_RE, TEMPLATE_CATEGORIES, categorize  # noqa: E402
 from rov_roster.lsa.report import EventView, _local_date, _parse_record  # noqa: E402
 
 TEAM = HERE / "team.toml"

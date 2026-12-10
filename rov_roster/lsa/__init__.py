@@ -1,5 +1,7 @@
-"""Copied unchanged from the standings-aggregator project (src/lorcana_standings/).
+"""Frozen copy of the standings-aggregator package (src/lorcana_standings/), from before it moved
+to lorcana-common.
 
-Play Hub client (api), premier-event categories (events), the per-event cache
-(cache) and per-player stats for one event (report). Keep in sync by copying.
+The GitHub Actions scripts (events/update.py, worlds_hub/update.py) use `api` here because they
+run on bare python3 and can't install the private lorcana-common repo. rov_roster/update.py uses
+`cache` and `report`. New code should use lorcana_common.playhub instead.
 """
